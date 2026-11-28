@@ -73,10 +73,19 @@ def whiten(im, thresh=234):
     f=((mn[band]-lo)/(thresh-lo))[:,None]; out[band]=a[band]*(1-f)+255.0*f
     return Image.fromarray(np.clip(out,0,255).astype('uint8'))
 
-def validate(im, aspect):
+def validate(im, aspect, dark=False):
     """Return (ok, reason). Re-roll only on hard failures: wrong orientation/aspect,
-    or a PERVASIVE background wash (even the whitest corner is tinted). Mild tint is
-    left to the save-whiten pass, so good images (e.g. content near a corner) still pass."""
+    or a background that is wrong for the mode.
+
+    dark=False (scene art, white background): re-roll on a PERVASIVE grey wash (even the
+    whitest corner is tinted). Mild tint is left to the save-whiten pass, so good images
+    (e.g. content near a corner) still pass.
+
+    dark=True (v3 THUMBNAIL, full-bleed dark background): the check is INVERTED. A dark
+    thumbnail legitimately has dark corners, so the grey-wash rule would reject every
+    correct image — it burned 3 Pro re-rolls on the S&P 500 thumbnail (27 Nov 2026) before
+    this was fixed. Instead, re-roll when the model has reverted to a WHITE/light
+    background, which is the real v3 failure mode and the channel's proven CTR killer."""
     w,h=im.size
     ratio=max(w,h)/min(w,h)
     if abs(w-h) < 0.08*max(w,h):  return False, f'square {w}x{h}'
@@ -86,11 +95,17 @@ def validate(im, aspect):
     a=np.asarray(im.convert('RGB'))
     corners=[a[:40,:40],a[:40,-40:],a[-40:,:40],a[-40:,-40:]]
     mins=[int(c.reshape(-1,3).mean(0).min()) for c in corners]
+    if dark:
+        # Every corner must be genuinely dark; if the lightest corner is bright the
+        # background is white/light -> wrong standard, re-roll.
+        if max(mins) > 150:
+            return False, f'background not dark (v3 requires full-bleed dark) corners min={mins}'
+        return True, 'ok'
     if max(mins) < 232:           # whitest corner still tinted -> pervasive wash
         return False, f'pervasive grey wash corners min={mins}'
     return True, 'ok'
 
-def gen_one(prompt, aspect, model, anchor_parts, retries=2):
+def gen_one(prompt, aspect, model, anchor_parts, retries=2, dark=False):
     body_parts=[{"text": prompt+"\n\n"+WHITE_LINE+"\n"+MONEY_LINE+"\n"+TEXT_LINE+"\n"+MONKEY_LINE}]+anchor_parts
     payload={"contents":[{"parts":body_parts}],
              "generationConfig":{"responseModalities":["IMAGE"],
@@ -108,12 +123,14 @@ def gen_one(prompt, aspect, model, anchor_parts, retries=2):
             if attempt<retries: continue
             raise RuntimeError('no image in response')
         im=Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGB')
-        ok,reason=validate(im, aspect)
+        ok,reason=validate(im, aspect, dark=dark)
         if ok:
-            return whiten(im), attempt
+            # whiten() flattens near-white to pure #FFFFFF — right for white-background
+            # scene art, meaningless (and wrong in principle) on a dark v3 thumbnail.
+            return (im if dark else whiten(im)), attempt
         print(f'      re-roll ({reason})')
-    # final attempt failed validation -> return last with whiten, flag
-    return whiten(im), -1
+    # final attempt failed validation -> return last, flag
+    return (im if dark else whiten(im)), -1
 
 def parse_prompts(path):
     txt=open(path,encoding='utf-8').read()
@@ -148,12 +165,26 @@ def main():
     for nm in [x for x in a.anchors.split(',') if x.strip()]:
         mime,b64=load_anchor_b64(nm.strip(),at)
         anchors.append({"inline_data":{"mime_type":mime,"data":b64}})
-    print(f'{len(anchors)} anchor(s); model={a.model}; aspect={a.aspect}')
+    # --thumbnail always runs on Pro at 16:9 regardless of --model/--aspect, so report
+    # what will ACTUALLY be used (the banner used to print the unused Flash default).
+    print(f'{len(anchors)} anchor(s); model={PRO if a.thumbnail else a.model}; '
+          f'aspect={"16:9" if a.thumbnail else a.aspect}'
+          f'{"; dark-background validation (v3 thumbnail)" if a.thumbnail else ""}')
     if a.thumbnail:
-        prompt=open(a.prompts,encoding='utf-8').read().strip()
-        im,att=gen_one(prompt,'16:9',PRO,anchors)
-        p=os.path.join(a.out_dir,'thumbnail.jpg'); im.save(p,quality=92)
-        print(f'thumbnail -> {p} ({im.size}) {"OK" if att>=0 else "VALIDATION FAILED - review"}')
+        # Accept EITHER a single prompt or a numbered multi-prompt file, so a set of
+        # Test & Compare variants can be generated in one run. The whole file used to be
+        # read as one prompt, which silently fused several variants into one image.
+        try:
+            prompts=parse_prompts(a.prompts)
+        except Exception:
+            prompts=[]
+        if len(prompts)<2:
+            prompts=[open(a.prompts,encoding='utf-8').read().strip()]
+        for i,prompt in enumerate(prompts,1):
+            im,att=gen_one(prompt,'16:9',PRO,anchors,dark=True)
+            name='thumbnail.jpg' if i==1 else f'thumbnail-{i}.jpg'
+            p=os.path.join(a.out_dir,name); im.save(p,quality=92)
+            print(f'{name} -> {p} ({im.size}) {"OK" if att>=0 else "VALIDATION FAILED - review"}')
         return
     prompts=parse_prompts(a.prompts)
     only=set(int(x) for x in a.only.split(',') if x.strip()) if a.only else None
