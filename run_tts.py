@@ -17,6 +17,9 @@ TOKEN_FILE      = "/home/user/ClaudeCode/token.json"
 TTS_MODEL       = "gemini-2.5-flash-preview-tts"
 VOICE           = "Orus"
 CHUNK_WORDS     = 150    # small balanced chunks hold Flash's natural ~165 wpm pace
+# Absolute pace ceiling in words per minute. Shipped episodes sit at 164-171 wpm; this
+# caps the pace_lock ceiling so a uniformly fast batch can't ship faster than the norm.
+ABSOLUTE_WPM_CEILING = 170
 # Only Pro follows a prepended pace instruction without speaking it aloud.
 # Flash voices the line and rushes anyway, so the prefix is Pro-only (see tts_chunk).
 PACE_INSTRUCTION = ("Narrate the following in a calm, measured, unhurried pace, like a "
@@ -256,8 +259,17 @@ def pace_lock(chunk_paths, word_counts):
         with wave.open(path, "rb") as wf:
             dur = wf.getnframes() / wf.getframerate()
         wpms.append(words / (dur / 60.0) if dur else 0)
-    target = sorted(wpms)[len(wpms) // 2]  # median — ceiling, not floor
+    median = sorted(wpms)[len(wpms) // 2]
+    # The median alone is a RELATIVE ceiling: when the whole batch comes back fast it
+    # enforces consistency at the wrong absolute speed. The 14 Dec 2026 salary episode
+    # produced a batch of 161-209 wpm (median 188) and shipped at 179 wpm — ~7% faster
+    # than every other episode (164-171) and far too brisk for number-dense narration.
+    # Cap the ceiling at the channel's proven pace so that can't recur.
+    target = min(median, ABSOLUTE_WPM_CEILING)
     print(f"  Pace per chunk (wpm): {[round(w) for w in wpms]}")
+    if target < median:
+        print(f"  Batch median {round(median)} wpm is above the {ABSOLUTE_WPM_CEILING} wpm "
+              f"channel ceiling — using {ABSOLUTE_WPM_CEILING} wpm instead.")
     print(f"  Ceiling: {round(target)} wpm — fast chunks slowed, slow chunks untouched...")
     out_paths = []
     for path, wpm in zip(chunk_paths, wpms):
