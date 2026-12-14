@@ -45,6 +45,18 @@ TEXT_LINE=("TEXT STYLE: any text, words, numbers, labels or arrows written on th
 MONKEY_LINE=("MASCOT CONSISTENCY: whenever the Monkey appears, it ALWAYS wears its signature bright GREEN business suit "
              "with a matching green tie and a gold 'M' lapel badge, exactly matching the reference image. "
              "NEVER change the suit to grey, blue, brown or any other colour.")
+# v3 THUMBNAIL standard (26 Nov 2026) is a FULL-BLEED DARK background. WHITE_LINE/TEXT_LINE above
+# are written for white scene art and directly contradict it — sending WHITE_LINE on a thumbnail
+# tells the model "pure white background" while validate(dark=True) re-rolls anything light, so the
+# two fight each other and burn Pro re-rolls. Use these instead in thumbnail mode.
+DARK_LINE=("Full-bleed DARK saturated background (deep navy, charcoal, teal, maroon or purple) that fills the entire "
+           "frame edge to edge. NEVER a white, light or pale background — it must read dark at thumbnail size. "
+           "No whiteboard object, no frame, no border, no outline box and no rounded corners: "
+           "the artwork bleeds straight to all four edges.")
+DARK_TEXT_LINE=("TEXT STYLE: all on-canvas text is bold condensed sans-serif BLOCK CAPITALS in a SINGLE solid colour — "
+                "WHITE on the dark background, or WHITE inside a solid BRIGHT RED highlight box for the punch line. "
+                "NEVER black text (invisible on dark), never multicoloured, rainbow or per-letter-different-colour "
+                "lettering, no outline or glow. Keep all lettering clean, huge and legible at small sizes.")
 
 t=json.load(open(TOKEN))
 KEY=t.get('gemini_tts_api_key') or t.get('gemini_api_key')
@@ -106,7 +118,9 @@ def validate(im, aspect, dark=False):
     return True, 'ok'
 
 def gen_one(prompt, aspect, model, anchor_parts, retries=2, dark=False):
-    body_parts=[{"text": prompt+"\n\n"+WHITE_LINE+"\n"+MONEY_LINE+"\n"+TEXT_LINE+"\n"+MONKEY_LINE}]+anchor_parts
+    bg_line  = DARK_LINE if dark else WHITE_LINE
+    txt_line = DARK_TEXT_LINE if dark else TEXT_LINE
+    body_parts=[{"text": prompt+"\n\n"+bg_line+"\n"+MONEY_LINE+"\n"+txt_line+"\n"+MONKEY_LINE}]+anchor_parts
     payload={"contents":[{"parts":body_parts}],
              "generationConfig":{"responseModalities":["IMAGE"],
                                  "imageConfig":{"aspectRatio":aspect}}}
