@@ -16,7 +16,9 @@ Batches of 10 then sleeps 60s (rate limits).
 Usage:
   python3 gen_images_api.py <prompts_file> <out_dir> --slug salary --aspect 16:9 \
       [--model gemini-2.5-flash-image] [--anchors Monkey-mascot.webp,Sarah.webp] \
-      [--thumbnail]  (single prompt -> thumbnail.jpg, forces Pro + 16:9)
+      [--thumbnail]  (prompt file -> thumbnail.jpg, forces Pro + 16:9;
+                      defaults to the v4 PACKED-WHITE Wealth Logic layout.
+                      add --dark for the old v3 full-bleed dark look)
 
 Prompts file = the 04-image-prompts.txt / short-image-prompts.txt format:
 an optional header, a '===' divider, then one blank-line-separated prompt per scene,
@@ -186,8 +188,11 @@ def main():
     ap.add_argument('--anchors',default='Monkey.webp')
     ap.add_argument('--suffix',default='')   # e.g. _short
     ap.add_argument('--thumbnail',action='store_true')
-    # --light: white-background thumbnail in the packed Wealth Logic manner.
-    # Only meaningful with --thumbnail (the v3 dark look stays the default).
+    # Thumbnail background. v4 (Sham, 15 Dec 2026): the PACKED-WHITE Wealth Logic
+    # layout is the DEFAULT, so --thumbnail alone now produces it. --dark opts back
+    # into the old v3 full-bleed dark look for a specific episode. --light is kept
+    # as an accepted no-op so older commands/notes don't break.
+    ap.add_argument('--dark',action='store_true')
     ap.add_argument('--light',action='store_true')
     ap.add_argument('--only',default='')      # comma scene numbers to (re)gen only
     # Flash image (Nano Banana) Tier-1 limit is 500 RPM / 500K TPM / 2000 RPD — huge.
@@ -211,7 +216,7 @@ def main():
     # what will ACTUALLY be used (the banner used to print the unused Flash default).
     print(f'{len(anchors)} anchor(s); model={PRO if a.thumbnail else a.model}; '
           f'aspect={"16:9" if a.thumbnail else a.aspect}'
-          f'{("; light/white-background validation (packed WL style)" if a.light else "; dark-background validation (v3 thumbnail)") if a.thumbnail else ""}')
+          f'{("; dark-background validation (v3)" if a.dark else "; packed-white validation (v4 Wealth Logic default)") if a.thumbnail else ""}')
     if a.thumbnail:
         # Accept EITHER a single prompt or a numbered multi-prompt file, so a set of
         # Test & Compare variants can be generated in one run. The whole file used to be
@@ -223,7 +228,7 @@ def main():
         if len(prompts)<2:
             prompts=[open(a.prompts,encoding='utf-8').read().strip()]
         for i,prompt in enumerate(prompts,1):
-            im,att=gen_one(prompt,'16:9',PRO,anchors,dark=not a.light,light=a.light)
+            im,att=gen_one(prompt,'16:9',PRO,anchors,dark=a.dark,light=not a.dark)
             name='thumbnail.jpg' if i==1 else f'thumbnail-{i}.jpg'
             p=os.path.join(a.out_dir,name); im.save(p,quality=92)
             print(f'{name} -> {p} ({im.size}) {"OK" if att>=0 else "VALIDATION FAILED - review"}')

@@ -1,5 +1,39 @@
 # PROMPTS.md — AI Thumbnail Prompt System (LOCKED TEMPLATE)
 
+## ⚠️ v4 — PACKED-WHITE WEALTH LOGIC LAYOUT IS NOW THE DEFAULT (Sham, 15 Dec 2026)
+
+**This supersedes the v3 "FULL-BLEED DARK — NEVER white" template below. Use v4 for every new thumbnail unless Sham asks for dark on that specific episode.**
+
+Why it changed: I pulled and VIEWED the actual thumbnails of the biggest performers on our topic. **Wealth Logic's 640,227-view salary-ranking winner is WHITE-background.** The v3 claim that white was a proven CTR killer was inferred from our own 1.3–2.7% CTR measured at near-zero impressions, which cannot support it. The real variable is **frame fill and text size**, not colour — his white is almost entirely covered. (Honest caveat, stated once: Damien's 477k UK version of the same topic is dark with no text at all, so dark clearly also works. Sham's direction is to copy Wealth Logic, so v4 is the default.)
+
+### The v4 locked composition
+- **Pure white background, but the frame is PACKED edge to edge** — huge type across the top, character floor-to-ceiling on one side, illustrated band across the bottom. **Leave NO large bare areas.** Empty white is the killer, not white.
+- **Text fills roughly the TOP 45%, edge to edge:** setup line in MASSIVE solid **BLACK** condensed block-caps; punch line in **WHITE** caps inside a **solid bright RED rectangle**. Impact/Anton poster type, never hand-drawn. Our old thumbnails' text was about half the size his is — go bigger than feels right.
+- **Monkey floor-to-ceiling down one third** of the frame, green suit + gold 'M', one strong expression, whole head in frame.
+- **A LABELLED bottom band** — this is the part we kept missing. Whatever device the episode uses (a ranking ladder, two options, a timeline), **give it real labels on dark navy plates**, e.g. `BOTTOM 10% / LOWER 25% / MEDIAN / UPPER 25% / TOP 10%`. Generic unlabelled silhouettes communicate nothing; his labels let a viewer place themselves in under a second.
+- **ONE thick curved red arrow** pointing at the beat that matters. A Union Jack and a pale grey landmark silhouette are good UK furniture.
+- **Numbers: label plates carry WORDS/percentages only; the single £ figure lives in the red box.** This sidesteps the model's multi-number scrambling entirely.
+- Say **"plain generic banknotes showing only a £ symbol and no portrait of any person"** or the model draws the monarch on them.
+- £ only, never $/€. No company/person names. Never spoil which option wins.
+
+### The v4 template (fill the `[CAPS]` slots)
+
+```
+A YouTube thumbnail in bold 2D cartoon poster style on a pure white background, 16:9 landscape, with the frame packed edge to edge and no large empty areas. ACROSS THE TOP, filling roughly the top 45% of the frame edge to edge: the words '[SETUP LINE]' in MASSIVE bold condensed black block capitals on the first line, and directly beneath it the exact words '[PUNCH LINE]' spelled letter for letter in white block capitals inside a solid bright red highlight rectangle that spans the width of the text. ON THE LEFT, running floor to ceiling and filling the left third of the frame: Monkey, the green-suited cartoon mascot from the reference image, drawn large in clean bold black line art, [POSE], expression [EXPRESSION]. ACROSS THE BOTTOM, occupying the lower band of the frame: [LABELLED VISUAL DEVICE], each element sitting on a small dark navy label plate containing short white block-capital text reading in order '[LABEL 1]', '[LABEL 2]', '[LABEL 3]', '[LABEL 4]', '[LABEL 5]'. A single thick curved red arrow sweeps down from the text above and points at [TARGET]. A small Union Jack flag on a pole stands at the far right edge, and a faint pale grey silhouette of [UK LANDMARK] sits behind. Use plain generic British banknotes showing only a £ symbol and no portrait of any person. Do not write any other numbers anywhere on the image. Bold colourful hand-drawn illustration.
+```
+
+### Generating it
+`python3 gen_images_api.py <prompts> <out> --slug X --thumbnail --anchors Monkey.webp` — **`--thumbnail` now defaults to this packed-white mode.** Pass `--dark` only for a deliberate v3 dark thumbnail. The validator follows the flag, so the two no longer fight each other.
+
+**Pro still occasionally drops a small word from a text string** (it rendered "COMPARED THE UK?" instead of "COMPARED TO THE UK?"). **READ every rendered word before shipping and re-roll on a typo** — a clean exit code is not a check.
+
+### Naming — the uploader depends on it
+The live thumbnail must be the Drive file named **exactly `thumbnail`**. Every other candidate is `thumbnail-variant-…`. `upload_youtube.py` prefers the exact name and only falls back to a contains-match.
+
+---
+
+## v3 (dark full-bleed) — superseded 15 Dec 2026, kept for reference
+
 ## The one template — use it verbatim (Sham-approved, 30 Oct 2026)
 
 Every thumbnail prompt is written from the **single locked template** below. It replicates the proven Wealth Logic layout with our monkey mascot as the host. **Do not invent new layouts, do not use the old "clean white background / hand-drawn marker" style, do not clutter the background.** Readability beats busyness — if a viewer can't read it in half a second in the feed, it loses.
