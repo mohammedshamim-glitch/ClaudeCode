@@ -485,8 +485,17 @@ def main():
         yt_url    = f"https://www.youtube.com/watch?v={video_id}"
         yt_studio = f"https://studio.youtube.com/video/{video_id}/edit"
 
-        # Upload thumbnail if present in episode folder
-        thumb_file = next((f for f in items if f["mimeType"].startswith("image/") and "thumbnail" in f["name"].lower()), None)
+        # Upload thumbnail if present in episode folder.
+        # An episode folder normally holds SEVERAL thumbnails (the live one plus
+        # Test & Compare variants: thumbnail-variant-b, -c, ...). A bare "contains
+        # thumbnail" match picks whichever Drive happens to list first, so the wrong
+        # variant could go live. The live thumbnail is the file named exactly
+        # "thumbnail" (optionally with an extension) -- prefer that, and only fall
+        # back to a contains-match when no exact-named file exists.
+        images = [f for f in items if f["mimeType"].startswith("image/")]
+        def _stem(n): return os.path.splitext(n.lower())[0].strip()
+        thumb_file = (next((f for f in images if _stem(f["name"]) == "thumbnail"), None)
+                      or next((f for f in images if "thumbnail" in f["name"].lower()), None))
         if thumb_file:
             print("\nUploading thumbnail...")
             thumb_ext  = ".png" if "png" in thumb_file.get("mimeType", "") else ".jpg"
