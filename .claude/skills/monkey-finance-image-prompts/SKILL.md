@@ -98,6 +98,7 @@ Read all prompts as a sequence. Check:
 - [ ] Monkey written as just "Monkey" — no suit colour specified
 - [ ] Scene numbers at start of each line, all content in one paragraph
 - [ ] Central 60% / 20% border instruction present in every image prompt
+- [ ] **Policy sweep (Flow refuses prompts silently-ish — do this BEFORE handoff)**: regex the finished file for TORSO/ANATOMY words on a person (stomach, chest, belly, waist, torso, thigh, hip, skin, bare, body), objects held or aimed AT a person (mirror/anything 'up toward her'), depictions of children ('child figures' -> a labelled family icon), and distress words (crying, tears, dead, blood). Express emotion through FACE and HANDS only; point props at OBJECTS, never at a person's face. Reword even harmless hits ('dead centre', 'tears a payslip') — a naive keyword filter does not read context.
 - [ ] **Character expressions**: every named character scene has a contextually appropriate facial expression — anxious/worried for setbacks, confident/relieved for wins, surprised for reveals, thoughtful for realisations
 
 ---
