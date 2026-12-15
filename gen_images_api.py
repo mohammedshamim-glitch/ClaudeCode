@@ -57,6 +57,23 @@ DARK_TEXT_LINE=("TEXT STYLE: all on-canvas text is bold condensed sans-serif BLO
                 "WHITE on the dark background, or WHITE inside a solid BRIGHT RED highlight box for the punch line. "
                 "NEVER black text (invisible on dark), never multicoloured, rainbow or per-letter-different-colour "
                 "lettering, no outline or glow. Keep all lettering clean, huge and legible at small sizes.")
+# LIGHT thumbnail mode (--thumbnail --light), added 15 Dec 2026 after viewing the actual
+# thumbnails of the two biggest performers on our topic: Wealth Logic's 640k salary-ranking
+# winner is WHITE-background, while Damien's 477k UK version of the SAME topic is dark with
+# no text. Background colour is not the causal variable; what the white winner does is PACK
+# the frame (huge type, character floor-to-ceiling, labelled illustration band) so almost no
+# bare white shows. WHITE_LINE/TEXT_LINE above are written for white SCENE art and are far too
+# mild for a thumbnail, so use these instead when generating a white-background thumbnail.
+LIGHT_LINE=("Pure flat #FFFFFF white background, but the frame is PACKED edge to edge — huge type across the top, "
+            "the character running floor-to-ceiling on one side, and an illustrated band across the bottom, so almost "
+            "no empty white shows. Leave NO large bare areas of background anywhere. "
+            "No whiteboard object, no frame, no border, no outline box and no rounded corners: "
+            "the artwork bleeds straight to all four edges.")
+LIGHT_TEXT_LINE=("TEXT STYLE: all on-canvas text is MASSIVE bold condensed sans-serif BLOCK CAPITALS (Impact/Anton-style "
+                 "poster type) filling roughly the top 45% of the frame edge to edge. The setup line is SOLID BLACK; "
+                 "the punch line is WHITE inside a SOLID BRIGHT RED highlight rectangle. "
+                 "NEVER multicoloured, rainbow or per-letter-different-colour lettering, no outline, no glow, "
+                 "never hand-drawn or sketchy. Clean, typographic and legible at small sizes.")
 
 t=json.load(open(TOKEN))
 KEY=t.get('gemini_tts_api_key') or t.get('gemini_api_key')
@@ -85,7 +102,7 @@ def whiten(im, thresh=234):
     f=((mn[band]-lo)/(thresh-lo))[:,None]; out[band]=a[band]*(1-f)+255.0*f
     return Image.fromarray(np.clip(out,0,255).astype('uint8'))
 
-def validate(im, aspect, dark=False):
+def validate(im, aspect, dark=False, light=False):
     """Return (ok, reason). Re-roll only on hard failures: wrong orientation/aspect,
     or a background that is wrong for the mode.
 
@@ -113,13 +130,21 @@ def validate(im, aspect, dark=False):
         if max(mins) > 150:
             return False, f'background not dark (v3 requires full-bleed dark) corners min={mins}'
         return True, 'ok'
+    if light:
+        # Deliberately permissive: a PACKED white thumbnail legitimately has artwork
+        # running into its corners, so the scene-art grey-wash rule below would re-roll
+        # good images. Only catch the real failure mode — the model reverting to the
+        # dark v3 look when a white one was asked for.
+        if max(mins) < 150:
+            return False, f'background not light (--light asked for white) corners min={mins}'
+        return True, 'ok'
     if max(mins) < 232:           # whitest corner still tinted -> pervasive wash
         return False, f'pervasive grey wash corners min={mins}'
     return True, 'ok'
 
-def gen_one(prompt, aspect, model, anchor_parts, retries=2, dark=False):
-    bg_line  = DARK_LINE if dark else WHITE_LINE
-    txt_line = DARK_TEXT_LINE if dark else TEXT_LINE
+def gen_one(prompt, aspect, model, anchor_parts, retries=2, dark=False, light=False):
+    bg_line  = LIGHT_LINE      if light else (DARK_LINE      if dark else WHITE_LINE)
+    txt_line = LIGHT_TEXT_LINE if light else (DARK_TEXT_LINE if dark else TEXT_LINE)
     body_parts=[{"text": prompt+"\n\n"+bg_line+"\n"+MONEY_LINE+"\n"+txt_line+"\n"+MONKEY_LINE}]+anchor_parts
     payload={"contents":[{"parts":body_parts}],
              "generationConfig":{"responseModalities":["IMAGE"],
@@ -137,7 +162,7 @@ def gen_one(prompt, aspect, model, anchor_parts, retries=2, dark=False):
             if attempt<retries: continue
             raise RuntimeError('no image in response')
         im=Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGB')
-        ok,reason=validate(im, aspect, dark=dark)
+        ok,reason=validate(im, aspect, dark=dark, light=light)
         if ok:
             # whiten() flattens near-white to pure #FFFFFF — right for white-background
             # scene art, meaningless (and wrong in principle) on a dark v3 thumbnail.
@@ -161,6 +186,9 @@ def main():
     ap.add_argument('--anchors',default='Monkey.webp')
     ap.add_argument('--suffix',default='')   # e.g. _short
     ap.add_argument('--thumbnail',action='store_true')
+    # --light: white-background thumbnail in the packed Wealth Logic manner.
+    # Only meaningful with --thumbnail (the v3 dark look stays the default).
+    ap.add_argument('--light',action='store_true')
     ap.add_argument('--only',default='')      # comma scene numbers to (re)gen only
     # Flash image (Nano Banana) Tier-1 limit is 500 RPM / 500K TPM / 2000 RPD — huge.
     # Sequential gen uses <1% of that, so default to a tiny courtesy pause, not 60s.
@@ -183,7 +211,7 @@ def main():
     # what will ACTUALLY be used (the banner used to print the unused Flash default).
     print(f'{len(anchors)} anchor(s); model={PRO if a.thumbnail else a.model}; '
           f'aspect={"16:9" if a.thumbnail else a.aspect}'
-          f'{"; dark-background validation (v3 thumbnail)" if a.thumbnail else ""}')
+          f'{("; light/white-background validation (packed WL style)" if a.light else "; dark-background validation (v3 thumbnail)") if a.thumbnail else ""}')
     if a.thumbnail:
         # Accept EITHER a single prompt or a numbered multi-prompt file, so a set of
         # Test & Compare variants can be generated in one run. The whole file used to be
@@ -195,7 +223,7 @@ def main():
         if len(prompts)<2:
             prompts=[open(a.prompts,encoding='utf-8').read().strip()]
         for i,prompt in enumerate(prompts,1):
-            im,att=gen_one(prompt,'16:9',PRO,anchors,dark=True)
+            im,att=gen_one(prompt,'16:9',PRO,anchors,dark=not a.light,light=a.light)
             name='thumbnail.jpg' if i==1 else f'thumbnail-{i}.jpg'
             p=os.path.join(a.out_dir,name); im.save(p,quality=92)
             print(f'{name} -> {p} ({im.size}) {"OK" if att>=0 else "VALIDATION FAILED - review"}')
