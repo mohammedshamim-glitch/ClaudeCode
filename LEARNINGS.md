@@ -240,3 +240,38 @@ option the same day — the free tier caps at roughly 13 chunks and a full episo
 
 **Always measure `words / (duration/60)` on the merged file and state the number.** The per-chunk
 log looks healthy ("natural pace kept") even when the overall result is 12 wpm under target.
+
+---
+
+## ⏳ PENDING — the character-count rule contradicts itself in four places
+
+Found 16 Dec 2026 when Sham asked why the housing episode has four named characters.
+**Left as is on his instruction ("leave as is for now") — do NOT change any of these
+without his say-so, but reconcile them before a future episode casts characters.**
+
+| Where | What it says |
+|---|---|
+| `CLAUDE.md` → Non-Negotiable Operating Rules → Script | "0–4 per episode, never more than 4" |
+| `mf-2-script/references/CHARACTERS.md` line 3 | "Two per episode" |
+| `mf-2-script/references/CHARACTERS.md` line 53 | "0, 1, 2, or 3 — never more than 3" |
+| `CLAUDE.md` → Doctrine → 2026-11-22 SEO audit | "NEVER do 3-way, 2 characters max" |
+
+The doctrine line is the only one backed by evidence: the 3-way Day Trader episode
+retained **7.7%**, while the 2-character comparisons hold at 46–61%. It should outrank
+the looser rule, and did not — the housing episode was cast to the "never more than 4"
+line and shipped with Tom, James, Emma and Aisha.
+
+**Why that episode is not the Day Trader failure mode**, for the record: Day Trader raced
+three characters on one axis simultaneously. The housing episode has one protagonist
+(Tom, 13 scenes) plus three sequential single-beat illustrations that never share the
+screen — James 36–38, Emma 44–52, Aisha 95–103. Each exists because Tom structurally
+cannot be them (no second salary, parents without £30,000, and he bought rather than rented).
+
+**The real cost is thin characters, not confusion.** James gets 2 scenes and Aisha 3. A
+character on screen for ~15 seconds is a name to remember with no retention payoff; both
+could have been unnamed ("a couple on two average salaries") at zero loss.
+
+**When reconciling, the open question for Sham is:** a hard 2 named characters, or 2 named
+plus unnamed extras for one-beat illustrations? Note that renaming after TTS is expensive —
+spoken names mean re-recording `narration.mp3`, re-running aeneas and editing the affected
+prompts, i.e. Stages 4 and 5 again. **Cast the episode at Stage 2, not later.**
