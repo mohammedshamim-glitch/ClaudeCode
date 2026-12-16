@@ -17,16 +17,26 @@ Each stage is a Claude Code skill, invokable as a slash command.
 
 ## Slash Commands
 
-| Command | What it does |
-|---|---|
-| `/monkey-finance-pipeline` | Run the full pipeline end-to-end with approval gates |
-| `/monkey-finance-trends` | Trend research, competitor analysis, content recommendations |
-| `/monkey-finance-scriptwriter` | Write a broadcast-ready narration script |
-| `/monkey-finance-tts` | Generate narration audio via Gemini TTS |
-| `/monkey-finance-image-prompts` | Generate Grok image prompts + Ken Burns movement file |
-| `/monkey-finance-video-creator` | Assemble images + audio into a finished MP4 |
-| `/monkey-finance-seo-thumbnail` | Generate SEO title, description, tags, and thumbnail prompt |
-| `/monkey-finance-youtube-upload` | Upload the finished video to YouTube with full metadata |
+Type `/mf` to see them all. They are numbered in pipeline order.
+
+| Command | Stage | What it does |
+|---|---|---|
+| `/mf-1-trends` | 1 | Research trends and pick the next video topic |
+| `/mf-2-script` | 2 | Write the narration script from a topic or competitor source |
+| `/mf-3-images` | 3 | Generate the scene image prompts (`04-image-prompts.txt`) for Flow |
+| `/mf-4-tts` | 4 | Generate `narration.mp3` from the clean script (Gemini TTS) |
+| `/mf-5-seo` | 5 | Build the SEO package: title, description, tags, chapters, thumbnail prompt |
+| `/mf-6-video` | 6 | Run aeneas timings and assemble the final MP4 with subtitles |
+| `/mf-7-upload` | 7 | Upload to YouTube with SEO, thumbnail and scheduling |
+| `/mf-pipeline` | all | Run the full 10-stage pipeline end to end, with an approval gate after each stage |
+
+Stages 8–10 (bespoke Short, wrap-up, analytics) have no command yet — ask for
+them directly.
+
+**Commands vs skills.** The commands above are shortcuts *you* type. The
+**skills** in `.claude/skills/` hold the detailed instructions and load
+automatically when a task calls for them; they keep their full
+`monkey-finance-*` names. Each command points at its matching skill.
 
 ---
 

@@ -36,7 +36,7 @@ Full process from topic idea to published YouTube video + Short.
 
 **Goal:** Find the best topic for the next video.
 
-Run Claude Code and invoke `/monkey-finance-trends` — it will:
+Run Claude Code and invoke `/mf-1-trends` — it will:
 - Pull live data from competitor channels via yt-dlp
 - Search for trending and evergreen finance topics
 - Score each opportunity and recommend the top pick
@@ -51,7 +51,7 @@ Run Claude Code and invoke `/monkey-finance-trends` — it will:
 
 **Goal:** Write the full narration script (1,900–2,100 words; one visual beat per scene, ~5–29 words, no fixed target).
 
-Invoke `/monkey-finance-scriptwriter` with the approved topic and content brief.
+Invoke `/mf-2-script` with the approved topic and content brief.
 
 The scriptwriter will:
 - Write a 1,900–2,100 word narration using the 4-pass method
@@ -69,7 +69,7 @@ The scriptwriter will:
 
 **Goal:** Generate one image prompt per narration scene (1:1 — no merging, no re-splitting, no sub-scenes).
 
-Invoke `/monkey-finance-image-prompts` pointing at the clean narration script.
+Invoke `/mf-3-images` pointing at the clean narration script.
 
 Rules:
 - One prompt per scene — no merging, no grouping
@@ -129,7 +129,7 @@ pip install aeneas
 
 **Goal:** Create the complete click package: titles, description, tags, chapters, thumbnail brief.
 
-Invoke `/monkey-finance-seo-thumbnail` — it will:
+Invoke `/mf-5-seo` — it will:
 - Engineer 3 title variants (primary + 2 A/B tests)
 - Write the 300–500 word description (front-loaded, keyword-rich)
 - Generate tags (10–12), hashtags (3–5), and chapters from `audio_timings_new.csv`
