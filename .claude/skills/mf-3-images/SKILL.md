@@ -239,7 +239,7 @@ Every `04-image-prompts.txt` must begin with this block, followed by a divider l
 ```
 INSTRUCTIONS FOR FLOW (read first):
 - Create each image using the character references provided (Monkey mascot + any named characters). Keep every character on-model and consistent across all scenes.
-- Generate in BATCHES OF 10 scenes at a time.
+- Generate in BATCHES OF 10 scenes at a time, and KEEP GOING straight through every batch until all scenes are done. Do NOT stop and ask for approval between batches — no authorisation is needed to start the next one.
 - After each batch, rename the generated images to match the scene number at the start of each prompt below (001, 002, 003 ...). Use a leading zero-padded number, e.g. 001_[slug], 002_[slug].
 - All money shown must be in UK pounds (£) only. Never use $ or €.
 - 16:9 landscape.
