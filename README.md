@@ -52,6 +52,7 @@ duplicate** — see the guard section in `CLAUDE.md`.
 | `generate_timings.py` | **aeneas** forced alignment → `audio_timings_new.csv` (run as `/usr/bin/python3.11`) |
 | `create_video_kb.py` | Assemble images + audio into 1080p MP4 with Ken Burns effects (**always `--subs`**) |
 | `create_short_vertical.py` | Build the bespoke 1080×1920 vertical Short |
+| `image_prep.py` | Shared background whitening used by both assemblers — do not duplicate it |
 | `run_tts.py` | Gemini TTS narration generation with pace-lock |
 | `gen_images_api.py` | API image generation — **off by default**, only on explicit authorisation |
 | `upload_youtube.py` | Upload finished video to YouTube with SEO metadata |

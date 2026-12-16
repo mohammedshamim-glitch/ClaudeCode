@@ -163,39 +163,13 @@ KB_ZOOM_MAX_DUR = 8.0   # zoom-in only on scenes ≤ this duration; longer scene
 # that the AI placed hard against an edge. This is the deterministic fix for edge-cropping.
 SAFE_FRAC       = 0.82
 
-def whiten_bg_adaptive(im):
-    """Flatten a grey/blue background wash to pure #FFFFFF.
-
-    Flow and the Gemini image models sometimes return an off-white background
-    (measured as low as 208 on the salary episode). pad_white_safe() then insets
-    that onto a PURE white canvas, so the frame renders as a visible grey box
-    inside a white border — the same defect that was fixed for Shorts in Oct 2026
-    but never for the main assembler.
-
-    The fixed 238 threshold used by create_short_vertical.whiten_bg misses a deep
-    wash, so measure the actual background from the border ring and apply a levels
-    gain that lifts it to 255, then flatten what is left. Content keeps its detail
-    (a gain of ~1.13 leaves dark line work dark); only the paper goes white.
-    """
-    import numpy as np
-    from PIL import Image as _Img
-    a = np.asarray(im).astype('float32')
-    if a.ndim != 3:
-        return im
-    mn = a.min(axis=2)
-    ring = np.concatenate([mn[:3, :].ravel(), mn[-3:, :].ravel(),
-                           mn[:, :3].ravel(), mn[:, -3:].ravel()])
-    bg = float(np.median(ring))
-    if bg >= 250 or bg < 150:      # already clean, or not a white-paper image
-        return im
-    out = np.clip(a * (255.0 / bg), 0, 255)
-    mn2 = out.min(axis=2)
-    out[mn2 >= 248] = 255.0
-    lo = 234.0                      # soft ramp so anti-aliased edges don't halo
-    band = (mn2 >= lo) & (mn2 < 248)
-    f = ((mn2[band] - lo) / (248 - lo))[:, None]
-    out[band] = out[band] * (1 - f) + 255.0 * f
-    return _Img.fromarray(np.clip(out, 0, 255).astype('uint8'))
+# Background whitening is SHARED with create_short_vertical.py — see image_prep.py.
+# Flow and the Gemini image models sometimes return an off-white background
+# (measured as low as 208 on the salary episode). pad_white_safe() then insets that
+# onto a PURE white canvas, so the frame renders as a visible grey box inside a white
+# border. Do not re-add a local copy of this function: the two assemblers each having
+# their own is exactly why the Short kept the bug after the main one was fixed.
+from image_prep import whiten_bg_adaptive, measure_bg
 
 
 def pad_white_safe(src, dst, w, h):

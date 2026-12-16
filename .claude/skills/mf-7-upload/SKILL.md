@@ -125,11 +125,18 @@ Actions needed:
 
 ## ⚠️ Binding guardrails — these override anything above
 
-**Verify the authenticated channel is "Monkey See Money" BEFORE uploading**
-(`GET /youtube/v3/channels?part=snippet&mine=true`) — stop and re-authenticate if it is anything else.
-After upload: **add the video to the Investments playlist** (`PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ`) — Shorts are
-not added — and **create the go-live comment auto-post task** (`create_trigger`, `create_new_session_on_fire`,
-`run_once_at`, ~10 min after the latest go-live time). Don't wait to be asked.
+**The channel check and the playlist insert are AUTOMATED as of 16 Dec 2026 — do NOT do them by hand.**
+`upload_youtube.py` calls `verify_channel()` before uploading a single byte and aborts unless the
+authenticated channel is "Monkey See Money"; it then adds the video to the Investments playlist
+(`PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ`) idempotently. **Pass `--short` for a Short** — Shorts are never added
+to the playlist, and the flag also prints the Studio Related-video reminder.
+
+Read the run's closing summary before reporting success: it prints the verified channel and the playlist
+result. `⚠ Playlist: FAILED` means it still needs doing by hand. If the channel check stops the run,
+re-authenticate — never work around it.
+
+Still manual, and you must not wait to be asked: **create the go-live comment auto-post task**
+(`create_trigger`, `create_new_session_on_fire`, `run_once_at`, ~10 min after the latest go-live time).
 Set `defaultLanguage`/`defaultAudioLanguage` to `en-GB`. No SRT — YouTube auto-generates.
 For a Short: remind Sham to set the Related video in Studio (API cannot), and schedule the Short ~2h AFTER the
 main, never before.

@@ -24,6 +24,13 @@ PUBLISH_HOUR_UK   = 16     # 4:00pm UK time
 MIN_DAYS_BUFFER   = 2      # minimum days between upload and publish
 BEST_WEEKDAY      = 2      # Wednesday (Mon=0 … Sun=6)
 
+# The ONLY channel this script may ever upload to. Checked against the live API
+# before a single byte is sent — a stale or re-authorised token pointing at any
+# other channel aborts the run. See verify_channel().
+EXPECTED_CHANNEL  = "Monkey See Money"
+# Every main video joins the Investments playlist. Shorts do NOT — pass --short.
+PLAYLIST_INVESTMENTS = "PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ"
+
 
 def get_scheduled_publish_time():
     """
@@ -94,6 +101,91 @@ def get_youtube_token():
     tokens["youtube_access_token"] = r.json()["access_token"]
     save_tokens(tokens)
     return tokens["youtube_access_token"]
+
+def verify_channel(yt_token):
+    """Abort unless the authenticated channel is EXPECTED_CHANNEL.
+
+    MANDATORY pre-upload gate. This was a standing manual rule from October 2026
+    — the operator was expected to remember to run the check by hand before every
+    upload. Automated here so it cannot be skipped: a token that has been
+    re-authorised against a different Google account would otherwise publish this
+    episode to the wrong channel, and an upload cannot be moved afterwards.
+
+    Returns the channel title on success; exits non-zero on any mismatch, and on
+    any failure to confirm the identity at all. Never assume success on an error:
+    an unverified channel is a hard stop, not a warning.
+    """
+    try:
+        r = requests.get(
+            "https://www.googleapis.com/youtube/v3/channels",
+            params={"part": "snippet", "mine": "true"},
+            headers={"Authorization": f"Bearer {yt_token}"},
+            timeout=30,
+        )
+    except Exception as e:
+        print(f"ERROR: Could not reach the YouTube API to verify the channel: {e}")
+        print("       Refusing to upload without confirming the destination channel.")
+        sys.exit(1)
+
+    if not r.ok:
+        print(f"ERROR: Channel verification failed ({r.status_code}): {r.text[:200]}")
+        print("       Refusing to upload without confirming the destination channel.")
+        sys.exit(1)
+
+    items = r.json().get("items", [])
+    if not items:
+        print("ERROR: The authenticated account has no YouTube channel.")
+        print("       Re-authenticate with: python3 setup_youtube_auth.py")
+        sys.exit(1)
+
+    title = items[0]["snippet"]["title"]
+    if title.strip() != EXPECTED_CHANNEL:
+        print(f"ERROR: Wrong channel — authenticated as {title!r}, expected {EXPECTED_CHANNEL!r}.")
+        print("       STOPPING. Re-authenticate with: python3 setup_youtube_auth.py")
+        sys.exit(1)
+    return title
+
+def add_to_playlist(yt_token, video_id, playlist_id):
+    """Add the uploaded video to a playlist, skipping it if it is already there.
+
+    upload_youtube.py historically did not do this, so every episode since
+    October 2026 needed a manual playlistItems.insert afterwards. Idempotent, so
+    a re-run will not create a duplicate entry.
+    """
+    try:
+        r = requests.get(
+            "https://www.googleapis.com/youtube/v3/playlistItems",
+            params={"part": "snippet", "playlistId": playlist_id,
+                    "videoId": video_id, "maxResults": 1},
+            headers={"Authorization": f"Bearer {yt_token}"}, timeout=30,
+        )
+        if r.ok and r.json().get("items"):
+            print(f"  ✓ Already in playlist — nothing to do")
+            return True
+    except Exception:
+        pass   # the insert below is the real check
+
+    try:
+        r = requests.post(
+            "https://www.googleapis.com/youtube/v3/playlistItems",
+            params={"part": "snippet"},
+            headers={"Authorization": f"Bearer {yt_token}",
+                     "Content-Type": "application/json"},
+            json={"snippet": {"playlistId": playlist_id,
+                              "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+            timeout=30,
+        )
+    except Exception as e:
+        print(f"  ⚠ Playlist insert failed: {e}")
+        print(f"     ACTION NEEDED: add the video to the playlist manually in Studio")
+        return False
+
+    if r.ok:
+        print(f"  ✓ Added to playlist {playlist_id}")
+        return True
+    print(f"  ⚠ Playlist insert failed ({r.status_code}): {r.text[:160]}")
+    print(f"     ACTION NEEDED: add the video to the playlist manually in Studio")
+    return False
 
 # ── Drive helpers ─────────────────────────────────────────────────────────────
 def drive_list_all(token, folder_id):
@@ -390,11 +482,17 @@ def youtube_resumable_upload(yt_token, video_path, metadata):
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python3 upload_youtube.py <episode_folder_id>")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    if len(args) < 1:
+        print("Usage: python3 upload_youtube.py <episode_folder_id> [--short] [--no-playlist]")
+        print("  --short        this is a Short: skip the Investments playlist")
+        print("  --no-playlist  skip the playlist insert for any other reason")
         sys.exit(1)
 
-    folder_id = sys.argv[1]
+    folder_id = args[0]
+    # Shorts are never added to the Investments playlist (standing rule).
+    add_playlist = not ({"--short", "--no-playlist"} & flags)
 
     publish_at = get_scheduled_publish_time()
     # UK display time (match the scheduler's clock-change-aware offset)
@@ -409,6 +507,11 @@ def main():
     print("Authenticating...")
     drive_token = get_drive_token()
     yt_token    = get_youtube_token()
+
+    # MANDATORY pre-upload gate — must pass before anything is uploaded.
+    channel = verify_channel(yt_token)
+    print(f"  ✓ Channel:   {channel}")
+
     folder_name = drive_get_name(drive_token, folder_id)
     print(f"  ✓ Episode:   {folder_name}")
     print(f"  ✓ Scheduled: {uk_time.strftime('%A %d %B %Y at %I:%M%p')} {uk_label}")
@@ -485,6 +588,14 @@ def main():
         yt_url    = f"https://www.youtube.com/watch?v={video_id}"
         yt_studio = f"https://studio.youtube.com/video/{video_id}/edit"
 
+        # Add to the Investments playlist (main videos only, never Shorts).
+        playlist_ok = None
+        if add_playlist:
+            print("\nAdding to the Investments playlist...")
+            playlist_ok = add_to_playlist(yt_token, video_id, PLAYLIST_INVESTMENTS)
+        else:
+            print("\n  → Playlist skipped (--short/--no-playlist)")
+
         # Upload thumbnail if present in episode folder.
         # An episode folder normally holds SEVERAL thumbnails (the live one plus
         # Test & Compare variants: thumbnail-variant-b, -c, ...). A bare "contains
@@ -551,11 +662,20 @@ def main():
 
         print(f"\n{'='*60}")
         print(f"  ✓ Upload complete!")
+        print(f"  ✓ Channel:     {channel}")
         print(f"  ✓ Video ID:    {video_id}")
         print(f"  ✓ Watch URL:   {yt_url}")
         print(f"  ✓ Studio URL:  {yt_studio}")
         print(f"  ✓ Scheduled:   {uk_time.strftime('%A %d %B %Y at %I:%M%p')} {uk_label}")
+        if playlist_ok is True:
+            print(f"  ✓ Playlist:    Investments")
+        elif playlist_ok is False:
+            print(f"  ⚠ Playlist:    FAILED — add it manually in Studio")
+        else:
+            print(f"  → Playlist:    skipped (Short)")
         print(f"\n  ACTION NEEDED: Go to Studio → Comments → pin the comment posted above")
+        if "--short" in flags:
+            print(f"  ACTION NEEDED: Studio → set the Related video on this Short (no API for it)")
         print(f"{'='*60}\n")
 
     finally:

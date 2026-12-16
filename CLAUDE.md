@@ -115,7 +115,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 ### Verification gates — stop if any of these fail
 - **Clean script blank-line check:** `03-narration-script-clean.txt` paragraph count MUST equal the structured script scene count. A mismatch cascades into broken timing.
 - **aeneas row count:** CSV rows == clean-script paragraphs == image count. If any disagree, STOP and report. To fix an N+1 CSV, find and merge the *split* scene — never the last two rows blindly.
-- **Pre-upload channel check (mandatory):** `GET /youtube/v3/channels?part=snippet&mine=true` must return **"Monkey See Money"** before every `upload_youtube.py` run. Anything else → stop and re-authenticate.
+- **Pre-upload channel check — now AUTOMATED in `upload_youtube.py`** (16 Dec 2026). `verify_channel()` calls `GET /youtube/v3/channels?part=snippet&mine=true` before a single byte is uploaded and aborts unless it returns **"Monkey See Money"**; it also aborts if it cannot confirm the identity at all. No manual check needed. If it stops you, re-authenticate — do not bypass it.
 - **Verify Drive folder IDs at session start** before saving anything — never trust a cached ID.
 - **Frame-verify every assembled video/Short** (ffmpeg-extract 2–3 frames and LOOK) before sending to Sham. A clean exit code does not mean the right images were used.
 
@@ -151,7 +151,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 ### Upload & YouTube admin
 - **`create_video_kb.py` requires `--subs`.** Never run it without.
 - **Trading 212 referral block + disclosure line in EVERY long-form description**, placed before "Not financial advice". **Shorts never get it.** The disclosure line is mandatory (YouTube/ASA).
-- **Add every main video to the Investments playlist** (`PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ`) via `playlistItems.insert` — `upload_youtube.py` still does not do this. Shorts are NOT added.
+- **Investments playlist — now AUTOMATED in `upload_youtube.py`** (16 Dec 2026). Every main video is added to `PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ` automatically and idempotently (a re-run will not duplicate). **Shorts are NOT added — pass `--short`**, which also prints the Studio Related-video reminder. Check the run's closing summary: a failed insert prints `⚠ Playlist: FAILED` and must then be done by hand.
 - **Create the go-live comment auto-post task for every scheduled video/Short** (`create_trigger`, `create_new_session_on_fire`, `run_once_at`), firing ~10 min after the LATEST go-live time. The API cannot comment on private videos and cannot pin at all. Don't wait to be asked.
 - **Shorts: set the Related video in Studio** — Studio-only, no API. Always remind Sham, and include the reminder in the go-live task.
 - **Short titles = curiosity gap, NEVER a stat.** Schedule the Short ~2h AFTER the main, never before (the Short links to the main).
@@ -208,6 +208,7 @@ Educational `PL1tiFvtxzWKO53p5UfH70HeX33jJKFzAD` · Songs · Football.
 | `run_tts.py` | Gemini TTS narration + pace-lock |
 | `gen_images_api.py` | API image generation with validation + auto re-roll (OFF by default) |
 | `create_video_kb.py` | Assembles images + audio into MP4 with Ken Burns effects |
+| `image_prep.py` | **Shared** background whitening for BOTH assemblers — never re-add a local copy |
 | `create_short_vertical.py` | Builds the bespoke 1080×1920 vertical Short |
 | `create_sample.py` | 30-second preview render (`--crossfade`, `--output=`) |
 | `upload_youtube.py` | Uploads to YouTube with SEO metadata + thumbnail + scheduling |
