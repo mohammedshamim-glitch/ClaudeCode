@@ -149,7 +149,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 - **The live thumbnail is the file named exactly `thumbnail`.** Every other candidate must be `thumbnail-variant-…`.
 
 ### Upload & YouTube admin
-- **`create_video_kb.py` requires `--subs`.** Never run it without.
+- **`create_video_kb.py` requires `--subs` — now ENFORCED** (16 Dec 2026). It aborts without it, and aborts when no timings CSV is in Drive rather than silently rendering equal splits. Escape hatches `--no-subs` / `--equal-splits` exist for throwaway test renders only and must never produce a shipped video.
 - **Trading 212 referral block + disclosure line in EVERY long-form description**, placed before "Not financial advice". **Shorts never get it.** The disclosure line is mandatory (YouTube/ASA).
 - **Investments playlist — now AUTOMATED in `upload_youtube.py`** (16 Dec 2026). Every main video is added to `PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ` automatically and idempotently (a re-run will not duplicate). **Shorts are NOT added — pass `--short`**, which also prints the Studio Related-video reminder. Check the run's closing summary: a failed insert prints `⚠ Playlist: FAILED` and must then be done by hand.
 - **Create the go-live comment auto-post task for every scheduled video/Short** (`create_trigger`, `create_new_session_on_fire`, `run_once_at`), firing ~10 min after the LATEST go-live time. The API cannot comment on private videos and cannot pin at all. Don't wait to be asked.

@@ -512,13 +512,26 @@ def main():
 
     if not args:
         print("Usage: python3 create_video_kb.py <episode_folder_id> [output_filename] [--no-kb] [--subs]")
-        print("  --no-kb   Render all scenes as static (no Ken Burns effects)")
-        print("  --subs    Burn karaoke-style word-highlight subtitles into the video")
+        print("  --no-kb          Render all scenes as static (no Ken Burns effects)")
+        print("  --subs           Burn karaoke-style word-highlight subtitles (REQUIRED for final output)")
+        print("  --equal-splits   Render without a timings CSV. BANNED for final output — test renders only.")
         sys.exit(1)
 
     folder_id  = args[0]
     use_kb     = "--no-kb" not in flags
     use_subs   = "--subs" in flags
+    allow_equal_splits = "--equal-splits" in flags
+
+    # --subs is non-negotiable for final output, but it used to be a silent
+    # default-off: forgetting it rendered a complete, clean-exiting video with no
+    # subtitles, and the only way to notice was to watch the file. Require an
+    # explicit choice instead.
+    if not use_subs and "--no-subs" not in flags:
+        print("ERROR: --subs is required. Karaoke subtitles are mandatory on every")
+        print("  episode, and omitting the flag silently renders a video without them.")
+        print(f"  Run: python3 create_video_kb.py {folder_id} --subs")
+        print("  Override for a throwaway test render only: --no-subs")
+        sys.exit(1)
 
     print("Authenticating with Google Drive...")
     token = get_access_token()
@@ -580,9 +593,23 @@ def main():
     print(f"  ✓ Found narration.mp3")
     if timings_file:
         print(f"  ✓ Found {timings_file['name']} — will use per-scene durations")
+    elif allow_equal_splits:
+        print(f"  ⚠ No timings CSV found — EQUAL SPLITS, forced by --equal-splits")
+        print(f"    This output is NOT shippable. Test renders only.")
     else:
-        print(f"  ⚠ No timings CSV found — falling back to equal splits")
-        print(f"    Run generate_timings.py first for accurate scene durations")
+        # Equal splits are a BANNED fallback: aeneas forced alignment is mandatory
+        # for final output, and this path used to warn and then render anyway — a
+        # silent quality downgrade, and it also skipped the whole sequencing
+        # validation block below (which only runs `if timings_file:`), so a wrong
+        # image count went unchecked too. Both failures were invisible in a clean
+        # exit code. Hard stop instead.
+        print(f"\nERROR: No timings CSV found (audio_timings_new.csv / auto_timings.csv).")
+        print(f"  Equal splits are a BANNED fallback for final output — aeneas forced")
+        print(f"  alignment is mandatory, and without the CSV the image/row count gate")
+        print(f"  cannot run either.")
+        print(f"  Fix: /usr/bin/python3.11 generate_timings.py {folder_id}")
+        print(f"  Override for a throwaway test render only: --equal-splits")
+        sys.exit(1)
     if kb_file:
         print(f"  ✓ Found 05-kb-movements.txt — KB effects will follow the file")
     else:

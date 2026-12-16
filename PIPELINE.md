@@ -154,7 +154,7 @@ Invoke `/mf-5-seo` — it will:
 Images must be in Drive under an `Images` subfolder, numbered sequentially (1, 2, 3... matching narration scenes).
 
 ```bash
-python3 /home/user/ClaudeCode/create_video_kb.py <episode_folder_id>
+python3 /home/user/ClaudeCode/create_video_kb.py <episode_folder_id> --subs
 ```
 
 This applies Ken Burns effects (zoom/pan) to every 2nd scene (50% of scenes, skipping scene 0), with crossfade transitions between scenes.
