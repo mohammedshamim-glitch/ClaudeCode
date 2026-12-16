@@ -99,7 +99,15 @@ This skill works from any of:
 
 ## Process
 
-**Step 1 — Read all three reference files**
+**Step 1 — Read ONLY what this run needs (token rule, overrides "read everything")**
+- **Run 1 (packaging gate):** `THUMBNAIL.md` + `PROMPTS.md`. Skip `SEO.md` except the title section.
+- **Run 2 (Stage 5):** `SEO.md` only — and `grep` it for the description template, tag pyramid and
+  chapter rules rather than reading all 371 lines. Never open `THUMBNAIL.md`/`PROMPTS.md` on run 2;
+  the thumbnail is already done.
+- **Before writing `06-seo-metadata.txt`, read the LAST shipped episode's copy first** and match its
+  format exactly. It is `[SECTION]` bracket style because that is what `parse_seo_metadata()` in
+  `upload_youtube.py` reliably parses — `====` headers silently return an empty title and turn the
+  research notes into tags. Checking first costs one small read; getting it wrong costs a full rewrite.
 
 **Step 2 — Identify the video's core promise**
 One sentence: what does the viewer get from watching this? This becomes the spine of both the title and thumbnail.

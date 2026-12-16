@@ -187,6 +187,21 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 
 ## Token Efficiency — Always Apply
 
+**⚠️ These are BINDING, not advisory, and they OVERRIDE a skill that says "read all reference
+files" (Sham, 16 Dec 2026 — he asked why they were ignored).** Three failures from one session,
+so they are named here rather than left general:
+- **Read the format of the last shipped file BEFORE writing a new one.** `06-seo-metadata.txt` was
+  written with `====` headers, then rewritten from scratch for `[SECTION]` style. One small read
+  would have avoided writing the whole file twice.
+- **`grep` the section you need out of a reference file; never full-read it for two sections.**
+  All 371 lines of `SEO.md` were read for the description template and the chapter rules.
+- **ONE SESSION PER STAGE, not one per episode.** A whole-episode session re-sends its entire
+  history every turn. The 16 Dec housing session reached a 38.9 MB transcript and compacted once,
+  so its history was paid for, paid again to summarise, then paid for alongside the summary. This
+  is the single largest source of waste — larger than every other item here combined.
+- **Keep replies short.** A long reply is re-sent as input on every later turn, so verbosity
+  compounds for the rest of the session. Tables and one-line status beat prose.
+
 - **Skills**: Only invoke a skill when actually executing a full pipeline stage. Never invoke one just to answer an informational question about it.
 - **File reads**: Read only the specific section or file needed. `grep` to find the relevant lines before committing to a full read.
 - **Companion files**: Read `LEARNINGS.md` / `EPISODES.md` / `COMPETITORS.md` only when the task needs them — never all three by default.
