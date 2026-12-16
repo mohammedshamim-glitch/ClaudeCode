@@ -89,6 +89,28 @@ These rules apply on every task, every session, without being asked:
 - **2026-10-26 (baseline):** Shorts = 74% of views; Browse/Home-feed ≈ 0% (packaging not earning cold pushes); audience 80% non-UK; Search footprint is AI-ETF only; Suggested traffic is random (no topical authority); best retainers are character-driven comparisons (PCP 63% / Gold 56% / EV 52%), explainers die (SpaceX 9% / Day Trader 10%). Doctrine 1–5 above set from this.
 - **2026-11-22 (full SEO audit):** 90d = 1,137 views, +4 net subs, 15 subs total. **Browse still ≈ 0** — packaging earns no cold pushes, so CTR is the ceiling (Studio-only metric). **Shorts = 57% of views and the ONLY real reach engine**: the curiosity-gap car Short = 668 views vs the stat-led silver Short = 4 (167×) — PROVES Shorts titles must be a curiosity-gap claim, NEVER a stat. Traffic mix: Shorts 57% / Search 19% / Related 11% (Related retains best at 50.4%). **Retention is a STRENGTH, distribution is the bottleneck**: Annuity 61%, Gold 58%, Renting 51%, EV 46% — the 2-character real-math format works when watched; the 3-way Day Trader died (7.7% — NEVER do 3-way, 2 characters max). Weak cold opens leak hard (AI ETF hook 0.75 → 0.40 by 10%): the first ~5 seconds must land. **ACTION taken:** retitled 3 live videos to exact-match search phrases + keyword-first description line 1 (xMNH7IbnieQ, yLurssP98bg, Wvc7R9xXaMY). Validated next-video candidates: SIPP vs ISA, Lifetime ISA vs Pension, S&P 500 vs All-World ETF, Premium Bonds vs Cash ISA, £100k salary trap.
 
+### 🎯 SOURCE CHANNEL IS WEALTH LOGIC — SETTLED (Sham, 16 Dec 2026)
+
+**Wealth Logic (`UCZ-H-n8fa7NqReTRKe7ByEg`) is THE source channel. Imitate it, UK-twisted.**
+Their content is US-based; the job every episode is a faithful UK version of a proven
+Wealth Logic video — same format, same branding language, same thumbnail layout, UK
+figures and UK products.
+
+- **STOP all research on Damien Talks Money.** Sham's explicit instruction, 16 Dec 2026.
+  Do not pull his channel, do not cite him as a source for a topic or a title, do not
+  propose his phrasing. Existing references in `LEARNINGS.md`/`EPISODES.md` are history —
+  leave them, but do not act on them. (Noted honestly, once, because it was established
+  earlier the same day: the data shows Damien *originates* these formats and Wealth Logic
+  copies them days later — so imitating Wealth Logic means imitating a copier. Sham has
+  heard this and chosen Wealth Logic. It is settled; do not re-raise it.)
+- **Thumbnails replicate the Wealth Logic LAYOUT exactly** — this is already the v4
+  packed-white standard. Replicate the *composition* (frame fill, massive black condensed
+  caps, white punch line in a solid red box, host figure down one third, labelled bottom
+  band, one thick curved red arrow), never their actual artwork, and Monkey always takes
+  their host's place. See the `mf-5-seo` skill's `PROMPTS.md` (v4 section).
+- **Titles mirror their templates** but keep the UK exact-match search phrase in the first
+  40 chars (Doctrine 3) — that is our one real SEO edge, since they cannot rank for UK terms.
+
 ### ⚠️ Two doctrine tensions currently UNRESOLVED — do not quietly settle either
 Both are raised by the 15 Dec competitor pull (full evidence in `COMPETITORS.md`).
 Flag them to Sham when they bear on a decision; **do not change doctrine without his say-so.**
