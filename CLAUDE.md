@@ -21,6 +21,27 @@ Three companion files hold the detail. **Read them on demand, not by default:**
 if it changes what every future session must do. Episode status goes in
 `EPISODES.md`. Competitor data goes in `COMPETITORS.md`. Keep this file lean.
 
+### ⚠️ ALWAYS use THIS project's skills — never the `anthropic-skills:` ones
+
+Five **outdated duplicates** of the monkey-finance skills sync down from Sham's
+claude.ai account and appear in the skill list prefixed `anthropic-skills:`
+(e.g. `anthropic-skills:monkey-finance-scriptwriter`). They live in
+`~/.claude/skills/synced/…`, **were last updated in April–May 2026**, and
+contain rules that directly contradict the current pipeline:
+
+| The stale copy says | The actual current rule |
+|---|---|
+| scriptwriter: "exactly 25-word scenes" | 5–29 words, **no fixed target** |
+| image-prompts: "sub-scenes (~25 words each)" | one visual beat per scene |
+| image-prompts: "green suit monkey ONLY in first and final scenes" | Monkey in **60–80%** of scenes, never specify suit colour |
+| image-prompts: "outputs both static image prompts AND video prompts" | `04-image-prompts.txt` only; `05-video-prompts.txt` is **deprecated** |
+| pipeline: tracks `state.json`, 6 stages | 10 stages, no state file |
+
+**Rule: always invoke the unprefixed project skill** (`monkey-finance-trends`,
+not `anthropic-skills:monkey-finance-trends`). If a prefixed one loads, stop
+and switch. Sham is removing the five plugins from his account; until that is
+done both sets will keep appearing in the `/monkey` list.
+
 ---
 
 ## Fix the Root Cause First — Non-Negotiable
