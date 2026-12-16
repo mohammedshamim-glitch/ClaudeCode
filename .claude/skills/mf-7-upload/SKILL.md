@@ -1,5 +1,5 @@
 ---
-name: monkey-finance-youtube-upload
+name: mf-7-upload
 description: >
   Stage 7 of the Monkey Finance pipeline — uploads a finished episode to YouTube with full SEO
   metadata, thumbnail and scheduling applied. Use when Sham asks to upload a video, publish an
@@ -120,3 +120,16 @@ Actions needed:
 | Video MP4 not found | Run Stage 6 (video assembly) first |
 | 403 on upload | Check channel permissions; re-authenticate |
 | Title parse fails | Check PRIMARY section format in `06-seo-metadata.txt` — must have `Primary:` on its own line |
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+**Verify the authenticated channel is "Monkey See Money" BEFORE uploading**
+(`GET /youtube/v3/channels?part=snippet&mine=true`) — stop and re-authenticate if it is anything else.
+After upload: **add the video to the Investments playlist** (`PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ`) — Shorts are
+not added — and **create the go-live comment auto-post task** (`create_trigger`, `create_new_session_on_fire`,
+`run_once_at`, ~10 min after the latest go-live time). Don't wait to be asked.
+Set `defaultLanguage`/`defaultAudioLanguage` to `en-GB`. No SRT — YouTube auto-generates.
+For a Short: remind Sham to set the Related video in Studio (API cannot), and schedule the Short ~2h AFTER the
+main, never before.

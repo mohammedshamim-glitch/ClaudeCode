@@ -21,13 +21,17 @@ Three companion files hold the detail. **Read them on demand, not by default:**
 if it changes what every future session must do. Episode status goes in
 `EPISODES.md`. Competitor data goes in `COMPETITORS.md`. Keep this file lean.
 
-### ⚠️ ALWAYS use THIS project's skills — never the `anthropic-skills:` ones
+### ⚠️ The project's skills are the `mf-*` ones — never the `monkey-finance-*` ones
 
-Five **outdated duplicates** of the monkey-finance skills sync down from Sham's
-claude.ai account and appear in the skill list prefixed `anthropic-skills:`
-(e.g. `anthropic-skills:monkey-finance-scriptwriter`). They live in
-`~/.claude/skills/synced/…`, **were last updated in April–May 2026**, and
-contain rules that directly contradict the current pipeline:
+**This project's eight skills are named `mf-1-trends` … `mf-pipeline`** and live in
+`.claude/skills/`. They are the only correct source. Invoke them as `/mf-1-trends`,
+`/mf-2-script`, and so on.
+
+Anything still called `monkey-finance-*` is a **stale duplicate**. Five sync down from
+Sham's claude.ai account and appear prefixed `anthropic-skills:` (e.g.
+`anthropic-skills:monkey-finance-scriptwriter`). They live in `~/.claude/skills/synced/…`,
+**were last updated in April–May 2026**, and contain rules that directly contradict the
+current pipeline:
 
 | The stale copy says | The actual current rule |
 |---|---|
@@ -37,10 +41,12 @@ contain rules that directly contradict the current pipeline:
 | image-prompts: "outputs both static image prompts AND video prompts" | `04-image-prompts.txt` only; `05-video-prompts.txt` is **deprecated** |
 | pipeline: tracks `state.json`, 6 stages | 10 stages, no state file |
 
-**Rule: always invoke the unprefixed project skill** (`monkey-finance-trends`,
-not `anthropic-skills:monkey-finance-trends`). If a prefixed one loads, stop
-and switch. Sham is removing the five plugins from his account; until that is
-done both sets will keep appearing in the `/monkey` list.
+**Rule: the project skill is always the `mf-*` one.** If anything named
+`monkey-finance-*` or `anthropic-skills:monkey-finance-*` loads, **stop and switch** —
+it is the stale April–May copy. Sham is removing the five plugins from his account;
+until that is done they will keep appearing in the skill list, but the naming now makes
+them impossible to confuse with ours. The project's own duplicates were deleted on
+16 Dec 2026, so nothing unprefixed should remain.
 
 ---
 
@@ -121,7 +127,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 ### Images
 - **NEVER generate images via the API** — Flow is the default, and Sham generates them himself. The only exception is when Sham explicitly authorises the API *in that same message*. Do not offer the API repeatedly.
 - **When the API IS authorised:** use `gen_images_api.py` (never hand-roll), default to Flash (`gemini-2.5-flash-image`) unless Sham says "Pro", and **generate a sample FIRST, view it, get sign-off, then batch.**
-- **Always invoke the `monkey-finance-image-prompts` skill** before writing any prompt. Never guess the format.
+- **Always invoke the `mf-3-images` skill** before writing any prompt. Never guess the format.
 - **£ only — never $ or €.** Single solid colour on-canvas text (black default, red for a key stat) — **never rainbow or per-letter colours.**
 - **Write "Monkey"** — capital M, no article, and never a suit colour in scene prompts (Flow anchors it; the API route injects the green suit in text).
 - **No real people's names** in any prompt — generators reject them. **No channel branding** on canvas, ever, including the final scene.

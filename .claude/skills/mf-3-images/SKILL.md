@@ -1,9 +1,8 @@
 ---
-name: monkey-finance-image-prompts
+name: mf-3-images
 description: >
   State-of-the-art image prompt generator for Monkey Finance whiteboard animation videos.
-  Generates one eye-catching, 
-  narrative-aligned prompts ready for Grok text-to-image generation (Stage 3 of the pipeline).
+  Generates one eye-catching, narrative-aligned prompt per narration scene, ready for Grok text-to-image generation (Stage 3 of the pipeline).
   Outputs static image prompts only (04-image-prompts.txt). Each prompt ties 
   directly to the script moment, extracts statistics for on-canvas visualisation, and respects 
   strict character and style rules (the monkey mascot appears in many scenes — target ~60–80%; write just "Monkey", never a suit colour).
@@ -283,3 +282,17 @@ Then confirm: *"Stage 3 complete — {scene_count} image prompts (1 per narratio
 ---
 
 *Visual rules & colour palette: `references/VISUAL-RULES.md` · Scene types & formulas: `references/SCENE-TYPES.md` · Annotated examples: `references/PROMPT-EXAMPLES.md`*
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+One prompt per narration scene, 1:1, consecutively numbered.
+Only `04-image-prompts.txt` is produced — `05-video-prompts.txt` and `05-kb-movements.txt` are **DEPRECATED**;
+do not generate them.
+**£ only — never $ or €.** Single solid colour on-canvas text, never rainbow or per-letter colours.
+Write **"Monkey"** — capital M, no article, and never a suit colour.
+No real people's names, and no channel branding on canvas, ever, including the final scene.
+Sweep the finished file for Flow policy triggers (torso/anatomy words, objects aimed at a person, children,
+distress words) before handoff — a regex pass takes seconds and beats a refusal 53 images into a batch.
+Do **NOT** ask Sham to generate the images yet — that handoff comes after Stage 5.

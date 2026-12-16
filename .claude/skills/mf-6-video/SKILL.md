@@ -1,5 +1,5 @@
 ---
-name: monkey-finance-video-creator
+name: mf-6-video
 description: >
   Stage 6 of the Monkey Finance pipeline — runs aeneas forced alignment and assembles the episode
   images plus narration into a finished 1920x1080 MP4 with Ken Burns motion, crossfades and
@@ -121,3 +121,15 @@ Image sort order: by scene number in filename (e.g. `scene_001`, `scene_002`).
 - **PIL box clipping**: Box bottom uses raw `bb[3]` from `font.getbbox()`, not `bb[3] - bb[1]`.
 - **trashed=false in Drive queries**: `create_video_kb.py` queries must include `trashed=false` or deleted files inflate the image count.
 - **Re-run aeneas after every TTS regeneration**: If `narration.mp3` is regenerated, `audio_timings_new.csv` must be regenerated too — never reuse the old CSV.
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+**aeneas is mandatory** — run it as `/usr/bin/python3.11 generate_timings.py <folder_id>`.
+Proportional and Whisper fallbacks are BANNED for final output; if aeneas fails, FIX the environment.
+**Verify CSV rows == clean-script paragraphs == image count before assembling.** If any disagree, STOP and
+report. To fix an N+1 CSV, find and merge the *split* scene — never the last two rows blindly.
+Assemble with `create_video_kb.py <folder_id> --subs` — **never without `--subs`**.
+**Frame-verify the output** (ffmpeg-extract 2–3 frames and LOOK) before sending it to Sham. A clean exit code
+does not mean the right images were used.

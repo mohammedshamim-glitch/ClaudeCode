@@ -1,5 +1,5 @@
 ---
-name: monkey-finance-scriptwriter
+name: mf-2-script
 description: >
   Elite scriptwriting skill for the Monkey Finance YouTube channel. Produces
   fully-written, broadcast-ready narration scripts engineered for maximum retention,
@@ -192,3 +192,16 @@ Then automatically:
 ---
 
 *Voice & tone: `references/VOICE.md` · Structure & pacing: `references/STRUCTURE.md` · Retention science: `references/RETENTION.md`*
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+Extract the competitor transcript FIRST and save it as `00-source-transcript-[channel]-original.txt` —
+this is **mandatory, not optional**. Writing from scratch when a proven source exists is a process failure.
+Output `02-narration-script-structured.txt` and `03-narration-script-clean.txt` (1,900–2,100 words).
+**Verify the clean-script paragraph count equals the structured scene count before finishing** — a mismatch
+cascades into broken timing at Stage 5.
+Characters come from the fixed roster only (Emma, Tom, Sarah, James, Aisha), 0–4 per episode, never a new one.
+**Never Emma + Sarah in the same episode** until Sarah's reference is redrawn.
+The spoken subscribe CTA and sign-off are mandatory — each outro line is its own scene.

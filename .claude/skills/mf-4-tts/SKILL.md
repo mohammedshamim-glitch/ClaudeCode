@@ -1,5 +1,5 @@
 ---
-name: monkey-finance-tts
+name: mf-4-tts
 description: >
   Stage 4 of the Monkey Finance pipeline — converts the clean narration script from Google Drive
   into narration.mp3 using Gemini TTS, with pace-lock applied, and uploads it back to the episode
@@ -78,3 +78,12 @@ After upload, confirm with Sham:
 > *"Stage 4 complete. `narration.mp3` uploaded to Drive. Ready to move to Stage 5 (timings + SEO)?"*
 
 Wait for Sham's go-ahead before proceeding.
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+Check Drive for an existing `tts_chunks/` before generating.
+**Measure the ABSOLUTE output pace** (`words / (duration/60)`) against previous episodes before accepting the
+file — target ~165–171 wpm, and `ABSOLUTE_WPM_CEILING = 170` in `run_tts.py`.
+**Re-run aeneas after EVERY TTS regeneration** — the old CSV will be misaligned.

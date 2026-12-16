@@ -1,5 +1,5 @@
 ---
-name: monkey-finance-pipeline
+name: mf-pipeline
 description: >
   Full end-to-end video production orchestrator for the Monkey Finance channel.
   Runs all 10 pipeline stages in order — from trend research to finished MP4 — with
@@ -448,3 +448,18 @@ Save a brief `09-analytics-review.md` to the episode Drive folder with:
 ---
 
 *Individual skill docs: `monkey-finance-trends` · `monkey-finance-scriptwriter` · `monkey-finance-image-prompts` · `monkey-finance-seo-thumbnail` · `monkey-finance-tts` · `monkey-finance-video-creator`*
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+Ten stages, in this fixed order:
+1 Trend research → 2 Script → 3 Image prompts → 4 TTS → 5 aeneas timings + SEO → 6 Video assembly →
+7 Upload → 8 Short → 9 Wrap-up → 10 Analytics.
+
+**Approval gate after EVERY stage except 8→9.** Never skip a stage, never run them out of order.
+**Send Sham the Drive link at every gate** — never report a stage complete without the clickable link.
+Stages 4 and 5 depend only on the clean script, so they run in parallel with image generation; assembly runs
+the moment images land.
+There is **no `state.json`** — do not look for one or create one.
+Can also start from any stage if the earlier work is already done.

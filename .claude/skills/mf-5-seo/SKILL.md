@@ -1,5 +1,5 @@
 ---
-name: monkey-finance-seo-thumbnail
+name: mf-5-seo
 description: >
   World-class YouTube SEO + Thumbnail skill for the Monkey Finance channel.
   Produces a complete click-optimisation package: SEO-engineered title, full video
@@ -182,3 +182,16 @@ Before delivering, verify:
 ---
 
 *SEO architecture: `references/SEO.md` · Thumbnail design: `references/THUMBNAIL.md` · AI prompt formulas: `references/PROMPTS.md`*
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+Take chapter timestamps from the REAL `audio_timings_new.csv`, never estimated.
+Put the exact-match search phrase in the first 40 characters of the title **and** as the first words of
+description line 1 (Doctrine 3). Read the finished title back literally and check it describes a real thing —
+never bolt "UK" onto a non-UK asset.
+Include the Trading 212 referral block + disclosure line — **long-form only, never Shorts**.
+Never spoil the verdict on a comparison thumbnail. Read every rendered word before shipping.
+**Ask whether a Short is wanted BEFORE building the Short assets.**
+Verify the file parses with `upload_youtube.py` before finishing.

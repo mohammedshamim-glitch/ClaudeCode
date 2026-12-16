@@ -1,5 +1,5 @@
 ---
-name: monkey-finance-trends
+name: mf-1-trends
 description: >
   Full YouTube Growth Strategist + SEO Expert skill for the Monkey Finance channel.
   Use this skill whenever Sham asks about trending finance topics, what video to make next,
@@ -178,3 +178,12 @@ Deliver a clean **Trend Report** structured as:
 ---
 
 *Research process: `references/RESEARCH.md`. Scoring rubric: `references/SCORING.md`. Brief format: `references/BRIEF_TEMPLATE.md`.*
+
+---
+
+## ⚠️ Binding guardrails — these override anything above
+
+Read `COMPETITORS.md` first for the current competitor position — do not re-derive it.
+Obey the Channel Growth Doctrine in `CLAUDE.md`; where doctrine and this skill disagree, **doctrine wins**.
+Validate real search demand before committing a topic — no clever titles nobody searches.
+Stop at the recommendation. Do **NOT** start Stage 2.
