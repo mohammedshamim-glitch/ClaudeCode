@@ -206,3 +206,37 @@ what Stage 4 is.
 part-built under the old numbering.
 
 **Status: NOT STARTED.** Sham paused all work immediately after the Stage 3 image prompts were saved.
+
+## TTS pace-lock has a CEILING but no FLOOR — found 16 Dec 2026
+
+The housing episode's narration came back at **152.6 wpm (13:46 for 2,099 words)**, against the
+channel's proven 165–171 wpm band. Sham accepted it, but the cause is a real gap in `run_tts.py`
+and it will recur.
+
+**The mechanism.** `pace_lock()` computes `target = min(median, ABSOLUTE_WPM_CEILING)` where the
+median is the median of this batch's own chunk paces. That line exists to stop a uniformly FAST
+batch shipping fast (the 26 Nov incident: 161–209 wpm, median 188, shipped at 179). It does its job
+in that direction. But it is one-sided:
+
+| Batch comes back | median | target used | result |
+|---|---|---|---|
+| Fast (26 Nov) | 188 | **170** (capped) | protected ✓ |
+| Slow (16 Dec) | **157** | **157** (median wins) | fast chunks dragged DOWN to 157 ✗ |
+
+This batch's chunk paces were `[147, 136, 177, 156, 156, 155, 159, 143, 157, 178, 145, 171, 176, 195]`.
+Six chunks were slowed to 157; the seven already below it were kept at their natural pace by design
+("never speed slow ones up"). So the slow chunks set the median, the median became the ceiling, and
+the only chunks that could have pulled the average back toward the band were the ones that got
+slowed. A slow batch makes itself slower.
+
+**The fix (NOT applied — needs Sham's say-so, since it changes the "never speed up" design rule):**
+clamp the target from both ends, e.g. `target = min(max(median, ABSOLUTE_WPM_FLOOR), ABSOLUTE_WPM_CEILING)`
+with a floor around 160, and allow a modest speed-up (cap ~1.12x) when the whole batch is slow.
+Pitch-preserving `atempo` is already used in the other direction, so the tooling is there.
+
+**Interim workaround if a slow batch ships again:** a single global `atempo` on the merged file
+(152.6 → 168 wpm is 1.101x) takes seconds and costs no TTS quota. Regenerating usually is NOT an
+option the same day — the free tier caps at roughly 13 chunks and a full episode uses ~14.
+
+**Always measure `words / (duration/60)` on the merged file and state the number.** The per-chunk
+log looks healthy ("natural pace kept") even when the overall result is 12 wpm under target.

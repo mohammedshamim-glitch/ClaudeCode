@@ -13,6 +13,23 @@ fresh episode.
 References, Completed archive) — they are needed every session.
 
 ## Current state (16 Dec 2026)
+- **IN BUILD:** `2026-12-16 — UK House Prices vs Average Salary` →
+  folder `11W-SzpgA45PWWaAkXoH9qNKoACtlXkfj`. UK adaptation of Wealth Logic
+  `xRjVEdl9350` ("How Are Americans Affording $500,000 Homes on Average
+  Salaries?", 262,740 views).
+  **Title (locked, vidIQ 95/100):** *UK House Prices vs Average Salary — How Is
+  Anyone Buying?*
+  **Done:** packaging gate (title + `thumbnail`, £300K + SOLD board) · source
+  transcript · script (2,099 words / 127 scenes) · 127 image prompts +
+  `00b-character-references.txt` · `narration.mp3`.
+  **Not done:** aeneas timings · rest of SEO · Flow images · assembly · upload ·
+  Short (not yet asked for).
+  **Characters:** Tom (single earner), James (two salaries), Emma (family money),
+  Aisha (renter-investor). No Sarah.
+  **Known deviations, both approved by Sham:** thumbnail says £300K while the
+  script says £273,000 (ONS UK average; Lloyds Nov = £297,055) — *"that's
+  absolutely fine, leave as is"*. Narration shipped at **152.6 wpm / 13:46**,
+  below the 165–171 band — *"accept as is"*.
 - **Last shipped:** `2026-12-14 — Average UK Salary 2026` → YT `ELNNdlxXkyY`,
   scheduled **Wed 23 Dec 2026 16:00Z**. Go-live comment task
   `trig_01E8rtYqgSKtYHz2vtMFAVvb` fires 23 Dec 16:10 UTC. Remaining manual
