@@ -173,7 +173,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 ### Upload & YouTube admin
 - **`create_video_kb.py` requires `--subs` — now ENFORCED** (16 Dec 2026). It aborts without it, and aborts when no timings CSV is in Drive rather than silently rendering equal splits. Escape hatches `--no-subs` / `--equal-splits` exist for throwaway test renders only and must never produce a shipped video.
 - **Trading 212 referral block + disclosure line in EVERY long-form description**, placed before "Not financial advice". **Shorts never get it.** The disclosure line is mandatory (YouTube/ASA).
-- **Investments playlist — now AUTOMATED in `upload_youtube.py`** (16 Dec 2026). Every main video is added to `PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ` automatically and idempotently (a re-run will not duplicate). **Shorts are NOT added — pass `--short`**, which also prints the Studio Related-video reminder. Check the run's closing summary: a failed insert prints `⚠ Playlist: FAILED` and must then be done by hand.
+- **Playlists — now AUTOMATED in `upload_youtube.py`** (16 Dec 2026), idempotently (a re-run will not duplicate). **Always pass `--topic=invest` or `--topic=property`**: a main video then joins The Real Math (UK) *and* that topic list — two memberships, not one, because each is another surface the video can be found on (Doctrine 4). Pass **`--short`** for a Short: topic list only, never The Real Math, and it prints the Studio Related-video reminder. Without `--topic` the script warns and files it under The Real Math alone. Check the closing summary — a failed insert prints `⚠ Playlist: FAILED` and must then be done by hand.
 - **Create the go-live comment auto-post task for every scheduled video/Short** (`create_trigger`, `create_new_session_on_fire`, `run_once_at`), firing ~10 min after the LATEST go-live time. The API cannot comment on private videos and cannot pin at all. Don't wait to be asked.
 - **Shorts: set the Related video in Studio** — Studio-only, no API. Always remind Sham, and include the reminder in the go-live task.
 - **Short titles = curiosity gap, NEVER a stat.** Schedule the Short ~2h AFTER the main, never before (the Short links to the main).
@@ -216,8 +216,19 @@ Live infrastructure only. **Per-episode folder and video IDs are in `EPISODES.md
 `Aisha.webp`, `James.webp`, `Emma.jpg` (Emma is `.jpg`, the rest `.webp`).
 Pass these exact names to `gen_images_api.py --anchors`.
 
-**Playlists:** Investments `PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ` ·
-Educational `PL1tiFvtxzWKO53p5UfH70HeX33jJKFzAD` · Songs · Football.
+**Playlists — the 3-category system (Sham, 16 Dec 2026).** Every main video goes in
+**The Real Math (UK)** plus **one** topic list. Shorts get the topic list only.
+
+| Playlist | ID | Holds |
+|---|---|---|
+| **The Real Math (UK)** — flagship/catch-all | `PLWBCBsmk0mFM` | every long-form + comparison Shorts |
+| **Investing, ISAs & Pensions (UK)** | `PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ` | funds, ISAs, SIPPs, retirement, money habits & generations |
+| **Property, Cars & Tax (UK)** | `PLM1B23emIJg0` | houses, mortgages, rent vs buy, car finance, Budget, tax traps |
+
+The Investing list is the **renamed** old "Investments" playlist — the ID is unchanged, so
+every earlier reference still resolves. `Educational` (`PL1tiFvtxzWKO53p5UfH70HeX33jJKFzAD`)
+is now fully redundant (all 3 members sit in the Investing list). `video editing`, `Football`
+and `Songs` are already private.
 
 ---
 

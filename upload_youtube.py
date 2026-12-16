@@ -28,8 +28,21 @@ BEST_WEEKDAY      = 2      # Wednesday (Mon=0 … Sun=6)
 # before a single byte is sent — a stale or re-authorised token pointing at any
 # other channel aborts the run. See verify_channel().
 EXPECTED_CHANNEL  = "Monkey See Money"
-# Every main video joins the Investments playlist. Shorts do NOT — pass --short.
-PLAYLIST_INVESTMENTS = "PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ"
+# The 3-playlist category system (16 Dec 2026). Mirrors Wealth Logic's approach:
+# a video sits in SEVERAL playlists, not one, because each membership is another
+# surface it can be found on. Their 234 videos hold 919 playlist memberships.
+#   * every main video ALWAYS joins The Real Math (UK) — the flagship/catch-all
+#   * plus ONE topic list, chosen with --topic
+# Shorts join the topic list only, never The Real Math — pass --short.
+PLAYLIST_REAL_MATH   = "PLWBCBsmk0mFM"
+PLAYLIST_INVESTING   = "PL1tiFvtxzWKNzL9L4EPrXt4M9ytEmv-KZ"  # renamed from "Investments"; id kept stable
+PLAYLIST_PROPERTY    = "PLM1B23emIJg0"
+TOPIC_PLAYLISTS = {
+    "invest":   ("Investing, ISAs & Pensions (UK)", PLAYLIST_INVESTING),
+    "property": ("Property, Cars & Tax (UK)",       PLAYLIST_PROPERTY),
+}
+# Back-compat alias — older notes and scripts refer to this name.
+PLAYLIST_INVESTMENTS = PLAYLIST_INVESTING
 
 
 def get_scheduled_publish_time():
@@ -485,14 +498,33 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     if len(args) < 1:
-        print("Usage: python3 upload_youtube.py <episode_folder_id> [--short] [--no-playlist]")
-        print("  --short        this is a Short: skip the Investments playlist")
-        print("  --no-playlist  skip the playlist insert for any other reason")
+        print("Usage: python3 upload_youtube.py <episode_folder_id> [--topic=invest|property]")
+        print("                                 [--short] [--no-playlist]")
+        print("  --topic=invest    also add to Investing, ISAs & Pensions (UK)")
+        print("  --topic=property  also add to Property, Cars & Tax (UK)")
+        print("  --short           a Short: topic list only, never The Real Math")
+        print("  --no-playlist     skip every playlist insert")
         sys.exit(1)
 
     folder_id = args[0]
-    # Shorts are never added to the Investments playlist (standing rule).
-    add_playlist = not ({"--short", "--no-playlist"} & flags)
+    is_short  = "--short" in flags
+    add_playlist = "--no-playlist" not in flags
+
+    topic = next((f.split("=", 1)[1] for f in flags if f.startswith("--topic=")), None)
+    if topic and topic not in TOPIC_PLAYLISTS:
+        print(f"ERROR: unknown --topic={topic!r}. Choose one of: {', '.join(TOPIC_PLAYLISTS)}")
+        sys.exit(1)
+
+    # Build the target list: The Real Math for every main video, plus the topic list.
+    targets = []
+    if add_playlist:
+        if not is_short:
+            targets.append(("The Real Math (UK)", PLAYLIST_REAL_MATH))
+        if topic:
+            targets.append(TOPIC_PLAYLISTS[topic])
+    if add_playlist and not topic:
+        print("  ⚠ No --topic given — this video will go in The Real Math only.")
+        print("    Pass --topic=invest or --topic=property for the second membership.")
 
     publish_at = get_scheduled_publish_time()
     # UK display time (match the scheduler's clock-change-aware offset)
@@ -588,13 +620,15 @@ def main():
         yt_url    = f"https://www.youtube.com/watch?v={video_id}"
         yt_studio = f"https://studio.youtube.com/video/{video_id}/edit"
 
-        # Add to the Investments playlist (main videos only, never Shorts).
-        playlist_ok = None
-        if add_playlist:
-            print("\nAdding to the Investments playlist...")
-            playlist_ok = add_to_playlist(yt_token, video_id, PLAYLIST_INVESTMENTS)
+        # Add to every playlist that fits (see the TOPIC_PLAYLISTS note at the top).
+        playlist_results = []
+        if targets:
+            print("\nAdding to playlists...")
+            for pname, pid_ in targets:
+                print(f"  {pname}:")
+                playlist_results.append((pname, add_to_playlist(yt_token, video_id, pid_)))
         else:
-            print("\n  → Playlist skipped (--short/--no-playlist)")
+            print("\n  → Playlists skipped (--no-playlist)")
 
         # Upload thumbnail if present in episode folder.
         # An episode folder normally holds SEVERAL thumbnails (the live one plus
@@ -667,14 +701,12 @@ def main():
         print(f"  ✓ Watch URL:   {yt_url}")
         print(f"  ✓ Studio URL:  {yt_studio}")
         print(f"  ✓ Scheduled:   {uk_time.strftime('%A %d %B %Y at %I:%M%p')} {uk_label}")
-        if playlist_ok is True:
-            print(f"  ✓ Playlist:    Investments")
-        elif playlist_ok is False:
-            print(f"  ⚠ Playlist:    FAILED — add it manually in Studio")
-        else:
-            print(f"  → Playlist:    skipped (Short)")
+        if not playlist_results:
+            print(f"  → Playlists:   skipped")
+        for pname, ok in playlist_results:
+            print(("  ✓ Playlist:    " if ok else "  ⚠ Playlist:    FAILED — add manually — ") + pname)
         print(f"\n  ACTION NEEDED: Go to Studio → Comments → pin the comment posted above")
-        if "--short" in flags:
+        if is_short:
             print(f"  ACTION NEEDED: Studio → set the Related video on this Short (no API for it)")
         print(f"{'='*60}\n")
 
