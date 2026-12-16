@@ -21,9 +21,17 @@ References, Completed archive) — they are needed every session.
   Anyone Buying?*
   **Done:** packaging gate (title + `thumbnail`, £300K + SOLD board) · source
   transcript · script (2,099 words / 127 scenes) · 127 image prompts +
-  `00b-character-references.txt` · `narration.mp3`.
-  **Not done:** aeneas timings · rest of SEO · Flow images · assembly · upload ·
-  Short (not yet asked for).
+  `00b-character-references.txt` · `narration.mp3` · aeneas timings
+  (`audio_timings_new.csv`, 127 rows, 825.48s vs 825.55s audio — gate PASS,
+  127 rows == 127 scenes == 127 prompts) · `06-seo-metadata.txt`
+  (`1GvqVrokEdQMmy8d2jvQbi_GzyvFpf1Mb`, 13 chapters off the real timings,
+  12 tags, T212 block, validated against `parse_seo_metadata()`).
+  **Not done:** Flow images (127) · assembly · upload (`--topic=property`).
+  **NO SHORT** — Sham, 16 Dec. Stage 8 skipped. Third episode running without
+  one; Shorts are 57–74% of all channel views, so long-form-only means the only
+  proven reach engine is idle. Flagged once, his call.
+  **Scheduling dependency:** the description links `ELNNdlxXkyY`, private until
+  23 Dec 16:00Z. Schedule this episode after that or strip that line.
   **Characters:** Tom (single earner), James (two salaries), Emma (family money),
   Aisha (renter-investor). No Sarah.
   **Known deviations, both approved by Sham:** thumbnail says £300K while the
