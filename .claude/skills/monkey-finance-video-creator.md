@@ -1,3 +1,12 @@
+---
+name: monkey-finance-video-creator
+description: >
+  Stage 6 of the Monkey Finance pipeline — runs aeneas forced alignment and assembles the episode
+  images plus narration into a finished 1920x1080 MP4 with Ken Burns motion, crossfades and
+  karaoke word-highlight subtitles. Use when Sham asks to assemble the video, build the MP4,
+  render the episode, or run Stage 6.
+---
+
 # Monkey Finance — Video Creator Skill
 
 Assemble images and narration audio from a Drive episode folder into a finished 1920×1080 MP4 with Ken Burns motion, crossfade transitions, and karaoke-style word-highlight subtitles.

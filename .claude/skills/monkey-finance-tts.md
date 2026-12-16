@@ -1,3 +1,11 @@
+---
+name: monkey-finance-tts
+description: >
+  Stage 4 of the Monkey Finance pipeline — converts the clean narration script from Google Drive
+  into narration.mp3 using Gemini TTS, with pace-lock applied, and uploads it back to the episode
+  folder. Use when Sham asks to generate the narration, make the audio, run TTS, or run Stage 4.
+---
+
 # Monkey Finance TTS — Audio Generation Skill
 
 Convert the clean narration script from Google Drive into an MP3 using Gemini TTS, then upload it back to the episode Drive folder automatically.

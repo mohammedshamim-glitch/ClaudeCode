@@ -1,3 +1,12 @@
+---
+name: monkey-finance-youtube-upload
+description: >
+  Stage 7 of the Monkey Finance pipeline — uploads a finished episode to YouTube with full SEO
+  metadata, thumbnail and scheduling applied. Use when Sham asks to upload a video, publish an
+  episode, schedule the upload, run Stage 7, or says "upload it". Verifies the authenticated
+  channel is Monkey See Money before uploading.
+---
+
 # Monkey Finance — YouTube Upload Skill
 
 Upload a finished Monkey Finance episode to YouTube with full SEO metadata automatically applied.
