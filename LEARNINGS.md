@@ -166,3 +166,43 @@ if it changes what every future session must do.
 - **KB movement file**: Old `05-kb-movements.txt` has verbose descriptions — `movement_to_effect_idx()` should return `None` for unrecognised text and fall back to cycling, not default to pan left to right.
 - **Monkey action rule**: Every monkey scene must show the monkey mid-action with a prop (pressing button, holding umbrella, looking through binoculars, etc.). Never just standing. Enforced in VISUAL-RULES.md and SKILL.md.
 - **create_short_vertical.py used WRONG episode's images — FIXED (Sham caught it, 23 Oct 2026)**: Two compounding bugs: (1) the segment loop read a HARDCODED filename `{i:03d}_short.jpg`, but Flow exports name files `001_short_<timestamp>.jpg`, so the real images were ignored; (2) the WORK dir `/tmp/.../short_build` was PERSISTENT and never cleared, so it silently used leftover `001_short.jpg..009_short.jpg` from the PREVIOUS episode's Short (EV images landed in the ISA Short with ISA audio). FIX applied: the script now `shutil.rmtree(WORK)` at start AND maps segments to the ACTUAL sorted downloaded filenames (`imgnames[i-1]`). LESSON: ALWAYS ffmpeg-extract 2-3 frames from an assembled Short/video and VIEW them before sending to Sham — never trust "built OK". A clean exit code does not mean the right images were used.
+
+## ⏳ PENDING — Renumber the pipeline stages (raised by Sham, 16 Dec 2026)
+
+**The problem Sham hit, in his words:** *"I'm a bit confused with the stages because stage one, then
+you got one B, then two, then three, then four, but then now you're saying stage three is the image
+prompt."*
+
+He is right, and it is a real defect rather than a presentation quibble. When packaging was inserted
+as **1b** on 16 Dec 2026 the new step was bolted on rather than numbered in, so the ordinal of every
+later stage now disagrees with its position in the run:
+
+| Spoken as | Actually the | Step |
+|---|---|---|
+| Stage 1 | 1st | Trend |
+| Stage **1b** | 2nd | Packaging gate (title + thumbnail) |
+| Stage 2 | 3rd | Script |
+| Stage 3 | 4th | Image prompts |
+| Stage 4 | 5th | TTS |
+| Stage 5 | 6th | aeneas timings + rest of SEO |
+| Stage 6 | 7th | Assembly |
+| Stage 7 | 8th | Upload |
+| Stage 8 | 9th | Short |
+| Stage 9 | 10th | Wrap-up |
+| Stage 10 | 11th | Analytics |
+
+**The fix:** renumber to a clean 1–11 with packaging as Stage 2, in ONE sweep across `CLAUDE.md`,
+`PIPELINE.md`, `README.md`, `EPISODES.md` and all eight `mf-*` skill files (several of which carry
+the stage number in their own `SKILL.md` body and binding-guardrail block). Grep for `Stage 1b`,
+`Stage 2`, `Stage 3` … and for the `mf-N-` skill name prefixes, which also encode the number —
+`mf-2-script` would become `mf-3-script` and so on, which means the directory names and every
+`/mf-…` invocation change too.
+
+**Why it has to be one sweep, not incremental:** a half-renumbered pipeline is worse than the current
+state, because a session reading `CLAUDE.md` and a session reading a skill file would disagree about
+what Stage 4 is.
+
+**Do it between episodes, never mid-run** — the housing episode (16 Dec 2026) is live and already
+part-built under the old numbering.
+
+**Status: NOT STARTED.** Sham paused all work immediately after the Stage 3 image prompts were saved.
