@@ -197,8 +197,14 @@ Then automatically:
 
 ## ⚠️ Binding guardrails — these override anything above
 
+**The title is already LOCKED before you start** (Stage 1b packaging gate, 16 Dec 2026). Read it
+from `07-thumbnail-prompt.txt` / the approved title in the episode folder and **write the script to
+deliver exactly that promise** — the hook especially. Never silently drift from the locked title;
+if the script wants a different angle, say so and get the title changed deliberately.
+
 Extract the competitor transcript FIRST and save it as `00-source-transcript-[channel]-original.txt` —
 this is **mandatory, not optional**. Writing from scratch when a proven source exists is a process failure.
+**Wealth Logic is the source channel** — adapt their proven video, UK-twisted.
 Output `02-narration-script-structured.txt` and `03-narration-script-clean.txt` (1,900–2,100 words).
 **Verify the clean-script paragraph count equals the structured scene count before finishing** — a mismatch
 cascades into broken timing at Stage 5.

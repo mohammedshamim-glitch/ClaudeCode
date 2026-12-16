@@ -55,21 +55,34 @@ Every run outputs a complete **Click Package** containing:
 
 ## When to Run This Skill — Pipeline Position
 
-**Run at Stage 5 — alongside aeneas timings, BEFORE video assembly.**
+**⚠️ THIS SKILL RUNS TWICE (Sham, 16 Dec 2026). Packaging comes BEFORE the script.**
 
-This is the correct pipeline order:
-1. Script (Stage 2) → Image prompts (Stage 3) → TTS (Stage 4)
-2. **Stage 5: Run aeneas timings + this SEO skill together** — use `audio_timings_new.csv` for exact chapter timestamps
-3. Stage 6: Sham generates images in Grok → video assembly
-4. Stage 7: Upload video + metadata + thumbnail together in one session
+| Run | When | Produces |
+|---|---|---|
+| **1 — Stage 1b, the PACKAGING GATE** | straight after the topic is picked, **before a word of script** | **title variants + the thumbnail brief + `07-thumbnail-prompt.txt`** |
+| **2 — Stage 5** | alongside aeneas timings, before assembly | description, tags, hashtags, **chapters**, pinned comment, community post → `06-seo-metadata.txt` |
 
-**Why before assembly:** SEO and thumbnail can be generated and reviewed while images are being created in Grok. Nothing is blocked. Upload day is a single step with everything ready.
+**Run 1 is a kill gate.** If no title and thumbnail worth clicking can be written for this
+topic, say so and drop the topic — that costs one conversation instead of 2,000 words, 120
+images and a 12-minute render. Nothing proceeds to Stage 2 until Sham approves the title.
 
-**Why this order matters:**
-- Chapter timestamps must come from `audio_timings_new.csv` — not estimated from word counts
-- Thumbnail is ready at upload time, not added later in Studio
-- Everything ships together cleanly in a single upload session
-- YouTube auto-generates en-GB captions — no SRT file needed
+**Why packaging leads:** our own analytics say retention is a STRENGTH and **distribution is
+the bottleneck** — so the thing that gates distribution should gate the episode. Doctrine 3
+also makes the title the exact-match search phrase, so locking it first means the script is
+written to deliver *that* promise rather than being retrofitted to it. (On the salary episode
+the title changed after the thumbnail was made, and the thumbnail ended up repeating the title
+instead of adding a hook — exactly what this ordering prevents.)
+
+*Honest caveat, state it once: at 15 subs and 6–47 views per long-form, CTR cannot be measured.
+This gate is discipline and judgement, not a measurable test.*
+
+**Why the rest stays at Stage 5:**
+- Chapter timestamps must come from the REAL `audio_timings_new.csv` — never estimated
+- Description and tags read better against the finished script
+- Everything still ships in one upload session, thumbnail included — no Studio step
+
+The full pipeline: 1 Trend → **1b Packaging gate (run 1)** → 2 Script → 3 Image prompts →
+4 TTS → 5 timings + metadata (run 2) → 6 assembly → 7 upload.
 
 ---
 

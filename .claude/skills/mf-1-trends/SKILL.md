@@ -27,37 +27,46 @@ All execution detail is in the `references/` folder:
 ## Workflow at a Glance
 
 ```
-Step 1: Competitor Intelligence  → yt-dlp: all competitor channels — recent uploads + top metadata + hidden tags
+Step 1: Competitor Intelligence  → Data API: Wealth Logic first, vs their median — recent uploads + top metadata + hidden tags
 Step 2: Trend & Gap Sweep        → web search: what's hot now + gap analysis vs competitors simultaneously
 Step 3: SEO + Audience Research  → keyword data + emotional triggers per shortlisted topic
-Step 4: Score, Brief & Differentiate → yt-dlp transcripts + scoring + full content brief
+Step 4: Score, Brief & Differentiate → Gemini transcripts + scoring + full content brief
 ```
 
 ---
 
-## yt-dlp Integration
+## Competitor Data — use the YouTube Data API ⚠️ yt-dlp does NOT work here
 
-The `yt-dlp` MCP server is available in this project. Use it at two points in every trend run:
+**`yt-dlp` is SSL-blocked on this server and will fail. Never use it.** Every reference to it
+below is historical. Pull competitor data with the YouTube Data API, authenticated with
+`youtube_refresh_token` from `token.json`.
 
 ### Step 1 — Competitor Channel Sweep
-Pull directly from each competitor channel listed in `references/RESEARCH.md`. Do not web search for competitor data — yt-dlp reads real YouTube numbers.
+**Wealth Logic (`UCZ-H-n8fa7NqReTRKe7ByEg`) is the source channel** — start there every time.
+Do not web search for competitor numbers, and do not research Damien Talks Money (Sham,
+16 Dec 2026).
 
-For each channel:
 ```
-yt-dlp --dump-json --playlist-items 1-10 "https://www.youtube.com/@[ChannelHandle]/videos"
+# channel + its uploads playlist
+GET /youtube/v3/channels?part=snippet,statistics,contentDetails&id=CHANNEL_ID
+# walk the uploads playlist, then batch 50 ids at a time
+GET /youtube/v3/playlistItems?part=contentDetails&playlistId=UPLOADS_ID&maxResults=50
+GET /youtube/v3/videos?part=snippet,statistics,contentDetails&id=ID1,ID2,...
 ```
-Extract: title, view count, upload date, duration, video URL.
+Extract: title, viewCount, publishedAt, duration, tags.
 
-For their top 1–2 performers (last 30 days), pull full metadata:
-```
-yt-dlp --dump-json "[video URL]"
-```
-Extract: tags array, description, exact view and like counts.
+**Always compute their MEDIAN views and judge every video against it** — a raw view count means
+nothing without it. (Wealth Logic's median is ~11,450, so their 658k salary video is 57× median,
+and that multiple is the signal, not the 658k.)
 
-Also pull the hidden tags from top 2–3 competitor videos per shortlisted topic — these feed directly into the SEO package at Stage 5.
+Also pull `tags` from the top 2–3 videos per shortlisted topic — these feed the SEO package.
+Note that the biggest UK performers often ship with ZERO tags, so treat tags as a long-tail
+catch, not a ranking lever.
 
 ### Step 4 — Transcript Analysis (winning topic only)
-For the top-ranked topic, download and analyse transcripts from the 2 best-performing competitor videos:
+Transcripts come from **Gemini** (`gemini_tts_api_key`), which reads YouTube URLs natively —
+yt-dlp and youtube-transcript-api are both blocked. See the `mf-2-script` skill for the exact
+call. For the top-ranked topic, analyse the 2 best-performing competitor videos:
 ```
 → Download: auto-generated or manual subtitles (strip timestamps → clean text)
 → Analyse: hook structure (first 60s), section breakdown, analogies used, what they missed
@@ -70,14 +79,21 @@ Output a "competitive differentiation" note in the content brief: what angle the
 
 | Item | Value |
 |---|---|
-| Channel | Monkey Finance (Monkey See Money) |
-| Channel scope | **General finance** — macro events, global markets, geopolitics + money, business stories, AND UK personal finance |
-| Target audience | Financially curious adults 25–45, UK-based but global topics welcome |
-| Content mix | ~60% general/macro finance, ~40% UK personal finance |
-| Video format | 10–12 min explainer / whiteboard animation |
+| Channel | Monkey See Money (`UCNapxe8BuK16Nkl3d9Lxp8A`) |
+| **Source channel** | **Wealth Logic (`UCZ-H-n8fa7NqReTRKe7ByEg`)** — every topic is a UK twist on a proven video of theirs |
+| Channel scope | **UK personal finance.** Long-form is UK-specific (£/ISA/pension); Shorts are globally relatable |
+| Target audience | Financially curious UK adults 25–45 |
+| Video format | **2-character real-math comparison**, 10–12 min whiteboard animation, ruthless sub-30s hook |
 | Tone | Plain English, relatable, no jargon unless explained |
 | Upload cadence | Weekly |
-| Monetisation focus | AdSense CPM (finance = high CPM niche) + affiliate potential |
+| Monetisation focus | AdSense CPM (finance = high CPM niche) + Trading 212 affiliate |
+
+> ⚠️ **This table was corrected on 16 Dec 2026.** It previously said the scope was "general
+> finance — macro events, global markets, geopolitics" with a "~60% general/macro" content mix
+> and a "10–12 min explainer" format. **Doctrine 1 bans explainers outright** — SpaceX IPO died
+> at 9% retention and Day Trader at 10%, while character-driven comparisons hold 46–63%. Doctrine 2
+> makes long-form UK-specific. If any part of this skill still suggests macro/geopolitics
+> explainers, ignore it and follow the doctrine in `CLAUDE.md`.
 
 ---
 
@@ -85,10 +101,10 @@ Output a "competitive differentiation" note in the content brief: what angle the
 
 | # | Step | What happens | Output |
 |---|---|---|---|
-| 1 | **Competitor Intelligence** | yt-dlp: all competitor channels — recent uploads, top performer metadata, hidden tags | Live view counts, gap classification, competitor tag list |
+| 1 | **Competitor Intelligence** | Data API: Wealth Logic + competitors — uploads, top performers vs median, tags | Live view counts, gap classification, competitor tag list |
 | 2 | **Trend & Gap Sweep** | Web search: what's trending + seasonal check + gap analysis vs Step 1 findings | Raw list of 10–15 candidate topics, gaps classified |
 | 3 | **SEO + Audience Research** | Keyword research + title patterns + emotional triggers per shortlisted topic | SEO data and hook angles for top 5–8 topics |
-| 4 | **Score, Brief & Differentiate** | Scoring matrix + yt-dlp transcript analysis on winner + full content brief | Ranked ideas + ready-to-use content brief |
+| 4 | **Score, Brief & Differentiate** | Scoring matrix + Gemini transcript analysis on winner + full content brief | Ranked ideas + ready-to-use content brief |
 
 ---
 
@@ -114,7 +130,12 @@ Always surface a set of **permanently popular finance topics** alongside trendin
 
 Flag evergreen picks clearly as **EVERGREEN** and tag as **[MACRO]** or **[UK PERSONAL]** to keep the content mix balanced.
 
-### General / Macro Finance (prioritise these)
+### General / Macro Finance — ⚠️ DEPRIORITISED (was "prioritise these" until 16 Dec 2026)
+
+**Doctrine 1 bans explainers, and most of this section is explainer material.** Keep it only as
+raw subject matter that might be reframed as a 2-character comparison; never pitch one of these
+as a straight explainer. Evidence: SpaceX IPO 9% retention, Day Trader 10%.
+
 | Category | Example angles |
 |---|---|
 | **Global markets** | Why markets crash, how recessions start, what a bear market means |
@@ -128,7 +149,11 @@ Flag evergreen picks clearly as **EVERGREEN** and tag as **[MACRO]** or **[UK PE
 | **Wealth inequality** | Why the rich get richer, tax havens explained, billionaire economics |
 | **Market mechanics** | Short selling, hedge funds, derivatives, dark pools explained simply |
 
-### UK Personal Finance (supporting pillar)
+### UK Personal Finance — ⭐ THE PRIMARY PILLAR (was "supporting" until 16 Dec 2026)
+
+This is where long-form lives (Doctrine 2) and where our only real Search edge is. Pick from
+here first, framed as a head-to-head comparison.
+
 | Category | Example angles |
 |---|---|
 | **Investing vs Property** | S&P 500 vs buying a house, index funds vs buy-to-let, stocks vs bricks |
@@ -156,14 +181,14 @@ Deliver a clean **Trend Report** structured as:
 
 ## Critical Rules
 
-- **Always use yt-dlp first** — run Step 1 before any web search. Real YouTube data beats inferred data every time.
+- **Always pull real numbers via the YouTube Data API first** — run Step 1 before any web search. yt-dlp is SSL-blocked; never use it. Real YouTube data beats inferred data every time, and always judge a view count against the channel MEDIAN.
 - **Always use web search** — never rely on training data for trend research. Finance moves fast.
 - **Prioritise recency** — focus on content published in the last 7–30 days unless researching evergreen.
 - **Broad finance lens** — topics don't have to be UK-specific. Global macro, US markets, international events are all fair game.
 - **UK relevance check** — for global topics, always note the UK angle where it exists.
 - **Solo creator filter** — always check if big channels dominate. We need winnable ground.
 - **No fluff** — every recommendation must be backed by a signal (search data, view count, trend graph, etc.)
-- **Content mix** — across every 5 recommendations, aim for ~3 general/macro and ~2 UK personal finance.
+- **Content mix** — long-form is UK personal finance, framed as a 2-character comparison (Doctrine 1 + 2). Macro/global subjects are only usable if they can be reframed that way; otherwise drop them. The old "~3 general/macro to ~2 UK" split is RETIRED (16 Dec 2026) — it produced our worst-retaining videos.
 - **Pipeline-ready** — the winning topic from this report passes directly to Stage 2 (scriptwriting).
 
 ---
@@ -186,4 +211,8 @@ Deliver a clean **Trend Report** structured as:
 Read `COMPETITORS.md` first for the current competitor position — do not re-derive it.
 Obey the Channel Growth Doctrine in `CLAUDE.md`; where doctrine and this skill disagree, **doctrine wins**.
 Validate real search demand before committing a topic — no clever titles nobody searches.
-Stop at the recommendation. Do **NOT** start Stage 2.
+**Wealth Logic is the source channel** — every topic is a UK twist on a proven Wealth Logic
+video. Do not research or cite Damien Talks Money (Sham, 16 Dec 2026).
+Stop at the recommendation. Do **NOT** start Stage 2 — the next step is **Stage 1b, the
+packaging gate** (`mf-5-seo` run 1: title + thumbnail), which must be approved before any
+script is written.

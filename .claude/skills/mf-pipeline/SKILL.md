@@ -19,18 +19,26 @@ Every Monkey Finance video flows through these stages in order:
 
 | Stage | Skill | Input | Drive Output |
 |---|---|---|---|
-| **1** | `monkey-finance-trends` | Topic idea or blank | `01-trend-report.md` |
-| **2** | `monkey-finance-scriptwriter` | Content brief | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
-| **3** | `monkey-finance-image-prompts` | Clean narration script | `04-image-prompts.txt` + `00b-character-references.txt` (if named chars) |
-| **4** | `monkey-finance-tts` | `03-narration-script-clean.txt` | `narration.mp3` |
-| **5** | `monkey-finance-seo-thumbnail` | `narration.mp3` + script | `audio_timings_new.csv` + `06-seo-metadata.txt` (inc. community post) + `07-thumbnail-prompt.txt` |
-| **6** | `monkey-finance-video-creator` | Images + `narration.mp3` + `audio_timings_new.csv` | `<episode-title>.mp4` |
-| **7** | `monkey-finance-youtube-upload` | MP4 + `06-seo-metadata.txt` + thumbnail | Published/scheduled YouTube video |
+| **1** | `mf-1-trends` | Topic idea or blank | `01-trend-report.md` |
+| **1b** | `mf-5-seo` (run 1) | Approved topic | **approved title + `07-thumbnail-prompt.txt` + the live `thumbnail`** |
+| **2** | `mf-2-script` | Content brief **+ the locked title** | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
+| **3** | `mf-3-images` | Clean narration script | `04-image-prompts.txt` + `00b-character-references.txt` (if named chars) |
+| **4** | `mf-4-tts` | `03-narration-script-clean.txt` | `narration.mp3` |
+| **5** | `mf-5-seo` (run 2) | `narration.mp3` + script | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, **chapters from real timings**, pinned comment, community post) |
+| **6** | `mf-6-video` | Images + `narration.mp3` + `audio_timings_new.csv` | `<episode-title>.mp4` |
+| **7** | `mf-7-upload` | MP4 + `06-seo-metadata.txt` + thumbnail | Published/scheduled YouTube video |
 | **8** | Bespoke Short | Short script + vertical images + Short TTS/timings | `short_preview_vX.mp4` → scheduled YouTube Short |
 | **9** | Wrap Up | Main + Short scheduled | Go-live comment auto-post task set up → folder moved to Completed |
 | **10** | Analytics review | YouTube Studio data | `09-analytics-review.md` |
 
 > **Stage 5 = timings + SEO (the old "5a"); Stage 6 = video assembly (the old "5b").** The old 5a/5b split is retired — these are now plain sequential stages, and there is no gap at 6. Everything downstream (upload/Short/wrap/analytics) keeps the numbers it already had (7/8/9/10).
+>
+> **⚠️ `mf-5-seo` RUNS TWICE (Sham, 16 Dec 2026).** Run 1 is **Stage 1b, the packaging gate** —
+> title and thumbnail only, straight after the topic is approved and **before any script**. Run 2
+> is Stage 5 — description, tags, chapters, pinned comment, community post, which need the
+> finished script and the real aeneas timings. **Stage 1b is a kill gate:** if no title and
+> thumbnail worth clicking can be written, drop the topic there rather than spend 2,000 words,
+> ~120 images and a 12-minute render on it. Never run Stage 2 before the title is approved.
 
 **yt-dlp is used at Stage 1** — pulling live YouTube data during trend research. Competitor tags for SEO are pulled via the YouTube Data API at Stage 5 (yt-dlp is SSL-blocked on this server).
 
@@ -43,7 +51,7 @@ Every Monkey Finance video flows through these stages in order:
 
 Ask Sham: *"Do you have a topic in mind, or shall I run a trend sweep to find the best one?"*
 
-- If he has a topic → skip Stage 1, go straight to Stage 2 with the topic as brief input
+- If he has a topic → skip Stage 1, go to **Stage 1b (packaging gate: title + thumbnail)** with the topic as input — never straight to Stage 2, the title must be locked first
 - If no topic → run Stage 1 first
 
 ### Starting from a specific stage
@@ -116,7 +124,7 @@ Body: {"contents": [{"parts": [{"text": "Please provide a full word-for-word tra
 ---
 
 #### Route 2 — Full Trend Sweep
-**Skill:** `monkey-finance-trends`
+**Skill:** `mf-1-trends`
 
 Run the full trend sweep: competitor channel research via YouTube Data API + web searches + competitor transcript analysis via Gemini. Produces scored opportunities and a full content brief with competitive differentiation note. Note: yt-dlp is SSL-blocked on this server — use the YouTube Data API for all competitor data.
 
@@ -136,7 +144,7 @@ Wait for Sham's go-ahead. Once topic is confirmed:
 ---
 
 ### ▶ STAGE 2 — Script Writing
-**Skill:** `monkey-finance-scriptwriter`
+**Skill:** `mf-2-script`
 
 Write the full narration script using the approved topic/brief. 4-pass method. 1,900–2,100 words. One visual beat per scene — word count varies 5–29 words, no fixed target. Save both files to Drive.
 
@@ -148,7 +156,7 @@ Wait for Sham's approval (and any edits) before Stage 3.
 ---
 
 ### ▶ STAGE 3 — Image Prompts
-**Skill:** `monkey-finance-image-prompts`
+**Skill:** `mf-3-images`
 
 Generate one image prompt per narration scene — 1:1, honouring the script's existing scene boundaries (no sub-scenes, no re-splitting, no merging). Save `04-image-prompts.txt` to Drive.
 
@@ -167,7 +175,7 @@ Wait for Sham's approval before Stage 4. **Do NOT hand off image generation here
 ---
 
 ### ▶ STAGE 4 — Audio Generation (TTS) + Subtitles
-**Skill:** `monkey-finance-tts`
+**Skill:** `mf-4-tts`
 
 **Step 4a — Generate audio:**
 ```bash
@@ -192,7 +200,7 @@ python3 /home/user/ClaudeCode/generate_timings.py <episode_folder_id>
 This produces `audio_timings_new.csv` — exact per-scene timestamps via aeneas forced alignment. Chapter markers in SEO must use these real timestamps, not estimates. Wait for the CSV before starting SEO.
 
 **Step 2 — SEO + Community Post (once CSV is ready):**
-Run `monkey-finance-seo-thumbnail` skill using the narration script and the real timestamps from `audio_timings_new.csv` for chapter markers.
+Run `mf-5-seo` skill using the narration script and the real timestamps from `audio_timings_new.csv` for chapter markers.
 
 Save `06-seo-metadata.txt` and `07-thumbnail-prompt.txt` to Drive.
 
@@ -226,7 +234,7 @@ Not a Claude stage — Sham creates the [X] scene images and the thumbnail here,
 ---
 
 ### ▶ STAGE 6 — Video Assembly
-**Skill:** `monkey-finance-video-creator`
+**Skill:** `mf-6-video`
 
 `audio_timings_new.csv` is already in Drive from Stage 5 — do NOT re-run `generate_timings.py` here. Only re-run it if `narration.mp3` was regenerated after Stage 5.
 
@@ -254,7 +262,7 @@ This produces `<episode-title>.mp4` uploaded to Drive.
 ---
 
 ### ▶ STAGE 7 — YouTube Upload
-**Skill:** `monkey-finance-youtube-upload`
+**Skill:** `mf-7-upload`
 
 **Pre-upload checklist — confirm all five before running:**
 - [ ] Channel verified: `GET /youtube/v3/channels?part=snippet&mine=true` returns "Monkey See Money" — if not, re-authenticate before proceeding
@@ -263,7 +271,7 @@ This produces `<episode-title>.mp4` uploaded to Drive.
 - [ ] Thumbnail generated in Grok and saved to Drive as `thumbnail` ✓
 - [ ] Video assembled and in Drive ✓ (Stage 6)
 
-If SEO wasn't done at Stage 5 for any reason, run `monkey-finance-seo-thumbnail` now before upload.
+If SEO wasn't done at Stage 5 for any reason, run `mf-5-seo` now before upload.
 
 ```bash
 python3 /home/user/ClaudeCode/upload_youtube.py <episode_folder_id>
@@ -447,7 +455,7 @@ Save a brief `09-analytics-review.md` to the episode Drive folder with:
 
 ---
 
-*Individual skill docs: `monkey-finance-trends` · `monkey-finance-scriptwriter` · `monkey-finance-image-prompts` · `monkey-finance-seo-thumbnail` · `monkey-finance-tts` · `monkey-finance-video-creator`*
+*Individual skill docs: `mf-1-trends` · `mf-2-script` · `mf-3-images` · `mf-5-seo` · `mf-4-tts` · `mf-6-video`*
 
 ---
 

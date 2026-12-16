@@ -20,15 +20,16 @@ Full process from topic idea to published YouTube video + Short.
 | # | Stage | Output files |
 |---|---|---|
 | 1 | Trend research | `01-trend-report.md` |
+| **1b** | **Packaging gate — title + thumbnail (BEFORE the script)** | approved title + `07-thumbnail-prompt.txt` + `thumbnail` |
 | 2 | Script writing | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
 | 3 | Image prompts | `04-image-prompts.txt` |
 | 4 | TTS audio | `narration.mp3` |
-| 5 | Timings, SEO & thumbnail | `audio_timings_new.csv` + `06-seo-metadata.txt` + `07-thumbnail-prompt.txt` |
+| 5 | Timings + the rest of the SEO package | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, chapters, pinned comment, community post) |
 | 6 | Video assembly | `<episode-title>.mp4` |
 | 7 | YouTube upload | Published/scheduled video |
 | 8 | YouTube Short | `short_preview_v1.mp4` → YouTube Short |
 | 9 | Wrap up | Go-live comment auto-post + folder moved to Completed |
-| 10 | Analytics review | `08-analytics-review.md` |
+| 10 | Analytics review | `09-analytics-review.md` |
 
 ---
 
@@ -37,13 +38,38 @@ Full process from topic idea to published YouTube video + Short.
 **Goal:** Find the best topic for the next video.
 
 Run Claude Code and invoke `/mf-1-trends` — it will:
-- Pull live data from competitor channels via yt-dlp
+- Pull live data from Wealth Logic (the source channel) via the **YouTube Data API** — yt-dlp is SSL-blocked on this server
 - Search for trending and evergreen finance topics
 - Score each opportunity and recommend the top pick
 
 **Output:** `01-trend-report.md` saved to the episode Drive folder.
 
-**Approval gate:** Confirm the topic before moving to Stage 2.
+**Approval gate:** Confirm the topic before moving to Stage 1b.
+
+---
+
+## Stage 1b — Packaging Gate (title + thumbnail) ⚠️ BEFORE THE SCRIPT
+
+**Goal:** Decide and approve the title and thumbnail *before a word of script is written.*
+
+Invoke `/mf-5-seo` (run 1 of 2) with the approved topic. It produces:
+- Title variants, with the exact-match search phrase in the first 40 characters (Doctrine 3)
+- The thumbnail brief and `07-thumbnail-prompt.txt`, on the v4 packed-white Wealth Logic layout
+- The live `thumbnail` file in the episode folder
+
+**Why this is first:** our analytics say retention is a strength and **distribution is the
+bottleneck** — so packaging gates the episode. Locking the title first also means the script is
+written to deliver *that* promise rather than being retrofitted to it.
+
+**This is a KILL GATE.** If no title and thumbnail worth clicking can be written for the topic,
+drop the topic here. That costs one conversation instead of 2,000 words, ~120 images and a
+12-minute render.
+
+*Caveat: at 15 subs, CTR cannot be measured — this gate is discipline, not a measurable test.*
+
+**Output:** approved title + `07-thumbnail-prompt.txt` + `thumbnail`.
+
+**Approval gate:** Sham approves the title AND the thumbnail before Stage 2 begins.
 
 ---
 
@@ -102,7 +128,11 @@ python3 /home/user/ClaudeCode/run_tts.py <narration_file_id> <episode_folder_id>
 
 ---
 
-## Stage 5 — Timings, SEO & Thumbnail
+## Stage 5 — Timings + the rest of the SEO package
+
+> The title and thumbnail were already locked at **Stage 1b**. This stage adds the
+> description, tags, hashtags, chapters (from the REAL timings), pinned comment and
+> community post. Do not re-open the title here without saying so deliberately.
 
 ### Timing alignment (aeneas)
 
