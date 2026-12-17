@@ -209,6 +209,11 @@ Before delivering, verify:
 ## ⚠️ Binding guardrails — these override anything above
 
 Take chapter timestamps from the REAL `audio_timings_new.csv`, never estimated.
+**The `[CHAPTERS]` section ALWAYS starts with a literal `Chapters:` line, then the timestamps**
+(Sham, 17 Dec 2026 — "keep the format consistent for all descriptions"). `upload_youtube.py`
+appends that whole section verbatim to the end of the description, so without it the viewer sees
+a bare list of times under the disclaimer with no heading. YouTube still detects the chapters
+either way — this is for the human reading the description.
 Put the exact-match search phrase in the first 40 characters of the title **and** as the first words of
 description line 1 (Doctrine 3). Read the finished title back literally and check it describes a real thing —
 never bolt "UK" onto a non-UK asset.
