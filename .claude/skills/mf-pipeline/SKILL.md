@@ -28,7 +28,7 @@ Every Monkey Finance video flows through these stages in order:
 | **7** | `mf-6-video` | Images + `narration.mp3` + `audio_timings_new.csv` | `<episode-title>.mp4` |
 | **8** | `mf-7-upload` | MP4 + `06-seo-metadata.txt` + thumbnail | Published/scheduled YouTube video |
 | **9** | Bespoke Short | Short script + vertical images + Short TTS/timings | `short_preview_vX.mp4` → scheduled YouTube Short |
-| **10** | Wrap Up | Main + Short scheduled | Go-live comment auto-post task set up → folder moved to Completed |
+| **10** | Wrap Up | Main + Short scheduled | Go-live comment auto-post task set up → folder moved to Completed → **cleanup sweep** (zip trashed, counts re-verified, scheduled tasks audited) |
 | **11** | Analytics review | YouTube Studio data | `09-analytics-review.md` |
 
 > **Stage 6 = timings + SEO (the old "5a"); Stage 7 = video assembly (the old "5b").** The old 5a/5b split is retired, and as of 17 Dec 2026 the whole pipeline is a clean sequential 1–11 with packaging as Stage 2: upload 8, Short 9, wrap-up 10, analytics 11.
@@ -320,7 +320,7 @@ Wait for Sham's go-ahead on the preview before uploading to YouTube. Once upload
 
 ---
 
-### ▶ STAGE 9 — Wrap Up (runs immediately after Stage 9 — no approval gate)
+### ▶ STAGE 10 — Wrap Up (runs immediately after Stage 9 — no approval gate)
 
 Once the Short is uploaded to YouTube:
 
@@ -337,8 +337,25 @@ requests.patch(
 )
 ```
 
+**Step 3 — CLEANUP SWEEP (added 17 Dec 2026 — Sham had to ask for this, so it is now a step):**
+Run all four, every episode, without being asked. None of it is optional and none of it needs a gate.
+
+1. **Trash the Flow export archive.** Sham drops his images as a `.zip` into the `images/` folder.
+   Once every image is extracted, uploaded individually AND the count is verified, trash the zip
+   (`PATCH files/{id}` with `{"trashed": true}` — trash, never permanent delete, so it is recoverable
+   for 30 days). Two episodes ran with 54 MB and 129 MB archives left sitting in Drive.
+   **Re-count the images folder after trashing** and confirm it holds exactly N files, all images.
+2. **Confirm the folder move actually happened** (Step 2 above) by reading back `parents`. It was
+   skipped silently on the housing episode and only caught days later.
+3. **Audit the scheduled tasks** (`list_triggers`) if ANY skill, file path or stage number changed
+   during this episode. Task prompts store paths and skill names as plain text and do NOT follow a
+   rename — the 16 Dec rename left the weekly kickoff pointing at `monkey-finance-pipeline` (which
+   now resolves only to the stale April–May copy) and the weekly review pointing at three reference
+   paths that no longer existed. Both would have misfired within the week. Fix with `update_trigger`.
+4. **Record it in `EPISODES.md`** — folder archived, zip trashed, counts verified.
+
 **Pipeline complete:**
-> *"Pipeline complete. Video scheduled [date], Short scheduled [date-1], community post ready in 06-seo-metadata.txt — post in Studio → Community on Wednesday when the video goes live. Episode folder moved to Completed. ✓"*
+> *"Pipeline complete. Video scheduled [date], Short scheduled [date-1], community post ready in 06-seo-metadata.txt — post in Studio → Community on Wednesday when the video goes live. Episode folder moved to Completed, Flow export trashed, image count re-verified, scheduled tasks checked. ✓"*
 
 ---
 
@@ -461,9 +478,9 @@ Save a brief `09-analytics-review.md` to the episode Drive folder with:
 
 ## ⚠️ Binding guardrails — these override anything above
 
-Ten stages, in this fixed order:
-1 Trend research → 2 Script → 3 Image prompts → 4 TTS → 5 aeneas timings + SEO → 6 Video assembly →
-7 Upload → 8 Short → 9 Wrap-up → 10 Analytics.
+Eleven stages, in this fixed order:
+1 Trend research → **2 PACKAGING GATE (title + thumbnail)** → 3 Script → 4 Image prompts → 5 TTS →
+6 aeneas timings + the rest of SEO → 7 Video assembly → 8 Upload → 9 Short → 10 Wrap-up → 11 Analytics.
 
 **Approval gate after EVERY stage except 9→10.** Never skip a stage, never run them out of order.
 **Send Sham the Drive link at every gate** — never report a stage complete without the clickable link.

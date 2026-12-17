@@ -134,6 +134,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 - **Approval gate after EVERY stage except 9→10.** Always wait for Sham's sign-off.
 - **Always send Drive links at every stage gate.** Never report a stage complete without the clickable link to exactly what was produced.
 - **Image-creation handoff comes AFTER TTS + timings + SEO.** Stage 4 produces the prompts but does NOT ask Sham to generate yet — run TTS and Stage 6 first so nothing idles.
+- **Stage 10 includes a CLEANUP SWEEP — run it without being asked (added 17 Dec 2026, after Sham had to ask).** Archive the episode folder to Completed *and read `parents` back to confirm*; trash the Flow export `.zip` from `images/` once every image is uploaded and counted, then re-count; **audit `list_triggers` whenever a skill name, path or stage number changed this episode** — task prompts store those as plain text and do NOT follow a rename; record it all in `EPISODES.md`.
 - **ASK whether a Short is wanted BEFORE building Stage 6 Short assets.** Two episodes running have had them skipped; the default-on assumption is now wrong more often than right.
 
 ### Verification gates — stop if any of these fail

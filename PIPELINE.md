@@ -254,7 +254,13 @@ Schedule the Short for **Tuesday at 4pm** (the day before the main video).
 
 Sham then pins both comments manually in Studio (the API cannot pin).
 
-**Then move the episode folder to Completed:** reparent the episode Drive folder → `1cDd34RWgXFKzpLZ--d5JfUIocu5pZJGR`.
+**Then move the episode folder to Completed:** reparent the episode Drive folder → `1cDd34RWgXFKzpLZ--d5JfUIocu5pZJGR`, and **read `parents` back to confirm it moved** (this step was silently skipped on the housing episode).
+
+**Then run the CLEANUP SWEEP — mandatory, never wait to be asked (added 17 Dec 2026):**
+
+1. **Trash the Flow export `.zip`** from `images/` once every image is extracted, uploaded and counted. Use `{"trashed": true}` — trash, not permanent delete, so it stays recoverable for 30 days. Then **re-count the folder** and confirm exactly N files, all images. Two episodes shipped with 54 MB and 129 MB archives left behind.
+2. **Audit scheduled tasks** (`list_triggers`) if any skill name, file path or stage number changed during this episode. Task prompts store those as plain text and do NOT follow a rename — the 16 Dec rename broke the weekly kickoff and the weekly review, and neither would have been noticed until it misfired.
+3. **Record it in `EPISODES.md`**: folder archived, zip trashed, counts verified.
 
 ---
 
@@ -262,8 +268,10 @@ Sham then pins both comments manually in Studio (the API cannot pin).
 
 - [ ] Pin comment on the Short (within 60 min of going live)
 - [ ] Set Related Video on the Short in Studio
-- [ ] Episode folder moved to Completed in Drive
-- [ ] CLAUDE.md updated with new episode folder ID and YouTube ID
+- [ ] Episode folder moved to Completed in Drive — **read `parents` back to confirm**
+- [ ] Flow export `.zip` trashed from `images/`, image count re-verified
+- [ ] Scheduled tasks audited if anything was renamed this episode
+- [ ] `EPISODES.md` updated with the episode folder ID, YouTube ID and cleanup record
 
 ---
 

@@ -367,3 +367,34 @@ without asking again):**
 
 Do not raise the band to ~180: the 14 Dec episode shipped at 179 and was judged too
 brisk. This content is number-dense (£245,700, £184,100, 5.97%) and figures need air.
+
+---
+
+## A rename does NOT propagate to scheduled tasks — audit them every time
+
+Found 17 Dec 2026, and only because Sham asked whether cleanup was a pipeline step.
+
+A scheduled task stores its prompt as **plain text**. Skill names, file paths and stage
+numbers written into that prompt are frozen at creation and do not follow any later rename,
+move or renumber. Nothing warns you: the task stays `enabled`, `next_run_at` looks healthy,
+and the last run shows `SUCCEEDED` because the previous fire predated the rename.
+
+**What this actually broke.** The 16 Dec skill rename (`monkey-finance-*` → `mf-*`) and the
+17 Dec stage renumber left two live tasks pointing at things that no longer exist:
+
+| Task | Fires | Broken reference |
+|---|---|---|
+| Weekly Pipeline Kickoff `trig_01NmJM7GJgyFiNsh8XonECFb` | Wed 23 Dec | asked for the `monkey-finance-pipeline` skill **twice** — a name that now resolves ONLY to the stale April–May synced copy (6 stages, `state.json`, 25-word scenes) |
+| Weekly performance review `trig_01M7LBCSZNm994FEigiwH3Es` | Mon 21 Dec | told itself to edit `seo-thumbnail SEO.md`, `scriptwriter STRUCTURE.md` and `image-prompts` — none are paths any more, so its self-improve step would have found nothing to edit and failed silently |
+
+The failure mode is the nastier kind: the kickoff would not have errored, it would have
+**run the old pipeline** and produced work to the wrong rules.
+
+**The rule:** whenever a skill name, a reference path or a stage number changes, run
+`list_triggers` in the same session and read every stored prompt. Fix with `update_trigger`
+(prompt only — it keeps the task's identity and run history; never delete and recreate, which
+loses both). This is now Stage 10 Step 3.
+
+**Also worth knowing:** `git grep` cannot find these. Task prompts live server-side, not in
+the repo, so a repo-wide sweep for a renamed string reports clean while the tasks stay broken.
+Nothing in the working tree will ever flag this for you.
