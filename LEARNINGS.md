@@ -398,3 +398,49 @@ loses both). This is now Stage 10 Step 3.
 **Also worth knowing:** `git grep` cannot find these. Task prompts live server-side, not in
 the repo, so a repo-wide sweep for a renamed string reports clean while the tasks stay broken.
 Nothing in the working tree will ever flag this for you.
+
+---
+
+## The weekly performance review has never actually run — gitignored token.json in a fresh container
+
+Found 17 Dec 2026 when Sham asked whether a scheduled performance review existed.
+
+`trig_01M7LBCSZNm994FEigiwH3Es` ("Monkey See Money — weekly performance review", Mondays
+08:52 Europe/London) was created **21 Oct 2026** and has fired every week since. Evidence it
+has never completed:
+
+- **Zero commits** matching its own instructed message format (`git log --all --grep="Weekly SEO self-improve"` → empty).
+- The **Weekly SEO Learnings Log holds two entries** (26 Oct baseline, 22 Nov audit), both
+  written by interactive sessions. The routine is instructed to append one EVERY week.
+- Its last run took **24 seconds** (14 Dec, 08:52:37 → 08:53:01) — against 111s for the
+  Wednesday kickoff and 251s for the comments routine. It cannot pull six analytics endpoints,
+  edit files, commit and push in 24 seconds.
+- `last_run.status` still reads **SUCCEEDED**, because the session ended without raising an
+  error to the scheduler. **A "SUCCEEDED" scheduled run proves only that the session started
+  and exited — never that it did the work.** Check the duration and the side effects.
+
+**Root cause:** `token.json` is gitignored, and these routines fire with
+`create_new_session_on_fire` into a FRESH container holding only the git checkout. So the file
+is absent, step one fails, and the session exits in seconds. The comments routine
+(`trig_01CfXW5rP3ZuVEhEnFrvfacj`) hit exactly this and was patched on **27 Nov** with a Drive
+restore step — **the fix was applied to that one routine only** and never generalised, which is
+the same single-file-fix failure as the character-count rule.
+
+**The restore path:** `_secrets` folder `1A7wrN7I866WHDYqRd5oHmQPIsrBgr3gj` holds
+`token.json.backup` (id `11bUFxTsVOex1Te6GQGWyiNrHW5BaLPa2`). It is 570B vs the live file's
+1134B, but that is NOT staleness — it carries every durable credential and omits only
+`access_token` and `youtube_access_token`, which are regenerated from the refresh tokens.
+
+**⚠️ The blocker Sham must clear:** restoring needs the **Google Drive connector attached to
+the routine**, and the review has `mcp_connections: []`. `update_trigger` cannot attach
+connectors — only `create_trigger` takes a `connectors` parameter, and recreating would lose the
+run history. **Connectors must be added in the claude.ai routines UI.** The prompt now attempts
+the restore and, failing that, messages Sham instead of dying quietly.
+
+**Rules this sets:**
+- **Any routine that reads `token.json` needs the Drive restore step AND the Drive connector.**
+  Audit all of them when one is found broken, not just the one in front of you.
+- **Every routine must end in either a committed artefact or an explicit failure message.**
+  Silence is a failed run.
+- **Judge a routine by its side effects, never by `last_run.status`.** For this one the test is
+  a new dated bullet in the Learnings Log and a matching commit.
