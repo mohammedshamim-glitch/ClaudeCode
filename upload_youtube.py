@@ -14,7 +14,7 @@ Usage:
 """
 
 import json, os, re, sys, tempfile, shutil, requests, time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date
 
 TOKEN_FILE        = "/home/user/ClaudeCode/token.json"
 VIDEO_MIME        = "video/mp4"
@@ -45,11 +45,30 @@ TOPIC_PLAYLISTS = {
 PLAYLIST_INVESTMENTS = PLAYLIST_INVESTING
 
 
-def get_scheduled_publish_time():
+def get_scheduled_publish_time(override_date=None):
     """
     Returns the next Wednesday at 4:00pm UK time, at least MIN_DAYS_BUFFER days
     from now. Accounts for BST (UTC+1, last Sun Mar – last Sun Oct) vs GMT (UTC+0).
+
+    override_date: optional "YYYY-MM-DD" to publish on that date at 4:00pm UK
+    instead of the computed Wednesday. Added 17 Dec 2026 because the automatic
+    slot collided with an already-scheduled episode — two videos launching in the
+    same minute split the launch window, and a description that cross-links the
+    other episode needs that one live FIRST, not simultaneously. Always check
+    EPISODES.md for an already-scheduled go-live before accepting the default.
     """
+    if override_date:
+        y, mo, d = (int(x) for x in override_date.split("-"))
+        pd = date(y, mo, d)
+        off = 0
+        if not (pd.month == 10 and pd.day >= 26) and not (pd.month == 3 and pd.day < 29):
+            off = 1 if 4 <= pd.month <= 10 else 0
+        pub = datetime(pd.year, pd.month, pd.day, PUBLISH_HOUR_UK - off, 0, 0,
+                       tzinfo=timezone.utc)
+        if pub <= datetime.now(timezone.utc):
+            raise SystemExit(f"ERROR: --publish={override_date} is not in the future.")
+        return pub
+
     # Determine UK UTC offset for the target date (approximate: BST Apr–Oct)
     def uk_utc_offset(d):
         # BST runs last Sun of March → last Sun of Oct. 2026: GMT from 25/26 Oct.
@@ -376,12 +395,19 @@ def parse_seo_metadata(text):
     return result
 
 # ── YouTube upload ─────────────────────────────────────────────────────────────
-def youtube_resumable_upload(yt_token, video_path, metadata):
-    """Upload video using YouTube resumable upload protocol."""
+def youtube_resumable_upload(yt_token, video_path, metadata, publish_at=None):
+    """Upload video using YouTube resumable upload protocol.
+
+    publish_at is passed in by the caller so the time PRINTED to the operator and
+    the time actually SENT to YouTube are the same object. It used to be recomputed
+    here, which silently diverged from the printed value whenever --publish was used
+    or the run crossed midnight UTC.
+    """
     file_size = os.path.getsize(video_path)
 
     # Step 1: Initiate resumable upload session
-    publish_at = get_scheduled_publish_time()
+    if publish_at is None:
+        publish_at = get_scheduled_publish_time()
     body = {
         "snippet": {
             "title":                 metadata["title"],
@@ -504,6 +530,9 @@ def main():
         print("  --topic=property  also add to Property, Cars & Tax (UK)")
         print("  --short           a Short: topic list only, never The Real Math")
         print("  --no-playlist     skip every playlist insert")
+        print("  --publish=YYYY-MM-DD  go live on that date at 4pm UK instead of the")
+        print("                        next free Wednesday. CHECK EPISODES.md FIRST —")
+        print("                        never schedule two episodes in the same slot.")
         sys.exit(1)
 
     folder_id = args[0]
@@ -526,7 +555,8 @@ def main():
         print("  ⚠ No --topic given — this video will go in The Real Math only.")
         print("    Pass --topic=invest or --topic=property for the second membership.")
 
-    publish_at = get_scheduled_publish_time()
+    publish_override = next((f.split("=", 1)[1] for f in flags if f.startswith("--publish=")), None)
+    publish_at = get_scheduled_publish_time(publish_override)
     # UK display time (match the scheduler's clock-change-aware offset)
     def _disp_off(d):
         if d.month == 10 and d.day >= 26: return 0
@@ -614,7 +644,7 @@ def main():
         print(f"  ✓ {size_mb:.1f}MB downloaded")
 
         print("\nUploading to YouTube...")
-        result = youtube_resumable_upload(yt_token, video_path, metadata)
+        result = youtube_resumable_upload(yt_token, video_path, metadata, publish_at)
 
         video_id  = result.get("id", "unknown")
         yt_url    = f"https://www.youtube.com/watch?v={video_id}"

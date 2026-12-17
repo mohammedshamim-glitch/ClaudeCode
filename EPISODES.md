@@ -13,7 +13,15 @@ fresh episode.
 References, Completed archive) — they are needed every session.
 
 ## Current state (16 Dec 2026)
-- **IN BUILD:** `2026-12-16 — UK House Prices vs Average Salary` →
+- **SHIPPED 17 Dec 2026:** `2026-12-16 — UK House Prices vs Average Salary` →
+  YT **`om5jt7uM9f8`**, scheduled **Wed 30 Dec 2026 16:00 UTC** (NOT 23 Dec — the
+  automatic Wednesday slot collided with the salary episode's go-live, and this
+  description cross-links that video, so it must be live first). In both
+  The Real Math (UK) and Property, Cars & Tax (UK). Thumbnail = one-person version;
+  `thumbnail-variant-couple` kept in the folder. Go-live comment task
+  `trig_0155WcoYbaXvyywHvzkvv9n1` fires 30 Dec 16:10 UTC. Remaining manual step:
+  **PIN the comment in Studio** once it posts.
+- **Build record:** `2026-12-16 — UK House Prices vs Average Salary` →
   folder `11W-SzpgA45PWWaAkXoH9qNKoACtlXkfj`. UK adaptation of Wealth Logic
   `xRjVEdl9350` ("How Are Americans Affording $500,000 Homes on Average
   Salaries?", 262,740 views).
