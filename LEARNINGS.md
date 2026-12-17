@@ -86,7 +86,7 @@ if it changes what every future session must do.
 - **Scene splitting**: Narration script scenes are separated by blank lines — never split by word count or sentence count.
 - **Titles — mirror Wealth Logic's proven templates (keep UK)**: Structure titles like Wealth Logic's (they're proven) but never copy verbatim. Comparison: `[A] vs [B] UK — Which One Will Actually Make You More Money?` / `Only One Is Right For You`; 3-way names all three (Day Trader vs Swing Trader vs Index Investor — The Real Math UK). Warning: `Don't [X] Until You See This (UK)`. Explainer: `If You Don't Understand [X], You Don't Understand Money (UK)`. ALWAYS keep the UK keyword (our SEO edge — they can't rank UK); localise US terms (401k→pension, IRA→ISA, gas→petrol); front-load the keyword in first ~40 chars; keep the curiosity parenthetical. Baked into seo-thumbnail SEO.md.
 - **Script style — character-driven**: Scripts perform better with named characters (e.g. Jake and Marcus) rather than abstract "you vs you" comparisons. The Wealth Logic "Real Estate vs Stocks" format (1.48M views) uses two characters to make the emotional journey concrete and followable. Adopt this structure for comparison videos.
-- **Fixed character roster — 5 characters, 0–4 per episode (UPDATED 14 Dec 2026)**: There are exactly 5 named characters used across all Monkey Finance episodes: Emma, Tom, Sarah, James, Aisha. Each episode uses 0 to 4 of them — never more than 4. **The old "never more than 3" cap was lifted by Sham on 14 Dec 2026** for the salary-ranking format, which needs four earners to span the pay distribution. NOTE the distinction that makes this safe: the 3-way Day Trader video died at 7.7% retention because it asked the viewer to track three COMPETING OPTIONS and pick a winner. In a ranking format the characters are WAYPOINTS on a single scale, not rival answers, so the cognitive load is far lower. Doctrine 1's "2 characters max" still stands for genuine X-vs-Y comparisons. ⚠️ Sham's `Sarah.webp` and `Emma.webp` reference images look near-identical — never use Emma and Sarah in the same episode until Sarah's ref is redrawn to the CHARACTERS.md spec (auburn curly hair + purple cardigan). Some videos have no named characters at all (monkey only). Never create new characters outside the five. Avoid reusing the exact same combination in consecutive episodes. Full appearance descriptions and standing-pose prompts are in `references/CHARACTERS.md` in the scriptwriter skill folder.
+- **Fixed character roster — 5 characters, count set by FORMAT (RECONCILED 17 Dec 2026)**: There are exactly 5 named characters used across all Monkey Finance episodes: Emma, Tom, Sarah, James, Aisha. **How many appear is decided by the episode's format, not by preference — a comparison (X vs Y) gets 2 and that is a HARD max; a ranking ("where do you rank?") gets up to 4; a single journey 1; an explainer 0. Hard ceiling 4 in any episode.** The test is how many COMPETING ANSWERS the viewer must hold, not how many bodies are on screen: the 3-way Day Trader video died at 7.7% retention because it asked the viewer to track three rival options and pick a winner, whereas in a ranking format the characters are WAYPOINTS on a single scale, so the cognitive load is far lower (the 4-character salary episode held). Unnamed one-beat figures do not count against the cap; if the narration names them, they do. **The old "never more than 3" cap was lifted by Sham on 14 Dec 2026** for the salary-ranking format; the five-way wording contradiction that lift left behind was reconciled on 17 Dec (see the resolved section below). ⚠️ Sham's `Sarah.webp` and `Emma.webp` reference images look near-identical — never use Emma and Sarah in the same episode until Sarah's ref is redrawn to the CHARACTERS.md spec (auburn curly hair + purple cardigan). Some videos have no named characters at all (monkey only). Never create new characters outside the five. Avoid reusing the exact same combination in consecutive episodes. Full appearance descriptions and standing-pose prompts are in `references/CHARACTERS.md` in the scriptwriter skill folder.
 - **Character reference file**: Only create `00b-character-references.txt` if the episode has named characters. If monkey-only, skip it. When characters are used, include one one-liner standing-pose Grok prompt per character (copied from `CHARACTERS.md`), colour identity, scenes they appear in, and usage notes. File named `00b-` so it sorts near the top. Characters are 2D whiteboard animation style — NOT photorealistic. **Each character gets exactly one standing-pose prompt — no action poses, no 4-pose sheets.**
 - **Script adaptation workflow**: Find the top-performing competitor video on a topic → extract transcript via Gemini → adapt to UK (swap $ for £, add ISA/CGT/Section 24/stamp duty, change characters/scenarios) → keep the proven emotional beats and structure intact.
 - **Script file word counts**: Always include word count in the metadata header of `02-narration-script-structured.txt` AND in the filename/header of the source transcript file (e.g. `00-source-transcript-[channel]-original.txt`). Format: `# Word count: X words` in the header block.
@@ -269,18 +269,37 @@ log looks healthy ("natural pace kept") even when the overall result is 12 wpm u
 
 ---
 
-## ⏳ PENDING — the character-count rule contradicts itself in four places
+## ✅ RESOLVED 17 Dec 2026 — the character count is set by FORMAT, not by a single number
 
 Found 16 Dec 2026 when Sham asked why the housing episode has four named characters.
-**Left as is on his instruction ("leave as is for now") — do NOT change any of these
-without his say-so, but reconcile them before a future episode casts characters.**
+Reconciled on his instruction ("sort out 8") on 17 Dec. **The rule now reads the same in
+every file — a single number was never the right answer, because the cap depends on what
+the viewer is asked to do:**
 
-| Where | What it says |
+| Format | Characters |
+|---|---|
+| **Comparison — X vs Y** | **2. HARD max.** Never a third rival option. |
+| **Ranking — "where do you rank?"** | **up to 4** (waypoints on one scale, not rivals) |
+| **Single person's journey** | 1 |
+| **Pure explainer / macro** | 0 — monkey only |
+
+Hard ceiling 4 in any episode. Unnamed one-beat figures don't count; named ones do.
+
+**What the contradiction was** (kept as the record of why this wording exists):
+
+| Where | What it said |
 |---|---|
 | `CLAUDE.md` → Non-Negotiable Operating Rules → Script | "0–4 per episode, never more than 4" |
 | `mf-2-script/references/CHARACTERS.md` line 3 | "Two per episode" |
 | `mf-2-script/references/CHARACTERS.md` line 53 | "0, 1, 2, or 3 — never more than 3" |
+| `mf-2-script/SKILL.md` line 96 | "0 to 3 per episode" |
+| `mf-2-script/SKILL.md` line 211 | "0–4 per episode" — the same file contradicting itself |
 | `CLAUDE.md` → Doctrine → 2026-11-22 SEO audit | "NEVER do 3-way, 2 characters max" |
+
+Five places, not four — `mf-2-script/SKILL.md` disagreed with itself 115 lines apart, which
+is why a reader could obey the skill and still be wrong. **Lesson: when a rule appears in
+more than one file, a `grep` for every phrasing of it is part of changing it** — the 14 Dec
+lift of the 3-cap edited two files and left four stale.
 
 The doctrine line is the only one backed by evidence: the 3-way Day Trader episode
 retained **7.7%**, while the 2-character comparisons hold at 46–61%. It should outrank

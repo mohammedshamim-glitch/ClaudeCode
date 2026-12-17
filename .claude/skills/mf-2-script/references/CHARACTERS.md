@@ -1,6 +1,8 @@
 # CHARACTERS.md — Fixed Character Roster
 
-Five characters. Two per episode. Rotate — never use the same pair in consecutive episodes.
+Five characters. **How many appear is set by the episode's FORMAT — see Selection Rules below.
+2 for a comparison, up to 4 for a ranking, hard ceiling 4.** Rotate — never use the same
+combination in consecutive episodes.
 
 Copy the one-liner prompt directly into `00b-character-references.txt` for the episode.
 
@@ -50,19 +52,33 @@ Copy the one-liner prompt directly into `00b-character-references.txt` for the e
 
 ## Selection Rules
 
-- Each episode uses **0, 1, 2, or 3** characters — never more than 3
-- Some videos have no named characters at all — monkey only. That's fine.
+**The count is decided by the FORMAT, never by preference. Hard ceiling: 4 in any episode.**
+
+The number that matters is not how many people are on screen — it is **how many competing
+answers the viewer is asked to hold at once.**
+
+| Format | Characters | Why |
+|---|---|---|
+| **Comparison — X vs Y** | **2. Hard max.** | PROVEN: the 3-way Day Trader episode died at **7.7% retention**. A third rival option is a retention killer. Never add one. |
+| **Ranking — "where do you rank?"** | **up to 4** | The characters are WAYPOINTS on one scale, not rival answers, so the load is far lower. The salary episode used 4 (Tom £28k · Emma £41k · Aisha £62.5k · James £105k) and held. |
+| **Single person's journey** | 1 | e.g. Aisha starts investing |
+| **Pure explainer / macro topic** | 0 — monkey only | That's fine, and common |
+
+- A **4th character is only ever legitimate in a ranking format.** If the episode is a
+  comparison and you find yourself wanting a third, the script is the problem, not the cap.
+- One-beat illustrative figures that are never named in the narration do NOT count against
+  the cap — but if the narration names them, they do.
 - Never create new characters outside these five
 - Avoid reusing the exact same combination in back-to-back episodes
-- Character count and selection should match the narrative:
-  | Narrative type | Characters |
-  |---|---|
-  | Pure explainer / macro topic | 0 (monkey only) |
-  | Single person's journey | 1 (e.g. Aisha starts investing) |
-  | Two-path comparison | 2 (e.g. Emma + Tom — early vs late) |
-  | Three-way comparison or family scenario | 3 (e.g. Emma + Tom + James) |
-  | Early vs late investing | Emma + Tom |
-  | Property vs stocks | Sarah + James |
-  | First-time investor journey | Aisha or Aisha + Tom |
-  | Tax / pension planning | James + Sarah |
-  | Savings / ISA decisions | Emma + Aisha |
+- ⚠️ **Never Emma + Sarah in the same episode** until Sarah's reference image is redrawn to
+  this file's spec (auburn curly hair + purple cardigan) — the two refs look near-identical.
+
+**Default pairings by topic:**
+
+| Topic | Pairing |
+|---|---|
+| Early vs late investing | Emma + Tom |
+| Property vs stocks | Sarah + James |
+| First-time investor journey | Aisha or Aisha + Tom |
+| Tax / pension planning | James + Sarah |
+| Savings / ISA decisions | Emma + Aisha |

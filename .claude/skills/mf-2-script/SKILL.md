@@ -93,7 +93,7 @@ Read the transcript and identify:
 Keep the proven structure and emotional beats intact. Change everything UK-specific:
 - Swap $ for £ and US figures for UK equivalents
 - Replace US products/laws with UK equivalents (ISA, SIPP, Section 24, CGT, Section 75, stamp duty, etc.)
-- Select characters from the fixed roster in `references/CHARACTERS.md` (Emma, Tom, Sarah, James, Aisha) — 0 to 3 per episode, never create new characters
+- Select characters from the fixed roster in `references/CHARACTERS.md` (Emma, Tom, Sarah, James, Aisha) — **count set by format: 2 for a comparison (hard max), up to 4 for a ranking, 0–1 for an explainer; hard ceiling 4.** Never create new characters
 - Replace US examples and analogies with UK ones
 - Never copy sentences verbatim — rewrite in Monkey Finance voice
 
@@ -208,6 +208,8 @@ this is **mandatory, not optional**. Writing from scratch when a proven source e
 Output `02-narration-script-structured.txt` and `03-narration-script-clean.txt` (1,900–2,100 words).
 **Verify the clean-script paragraph count equals the structured scene count before finishing** — a mismatch
 cascades into broken timing at Stage 6.
-Characters come from the fixed roster only (Emma, Tom, Sarah, James, Aisha), 0–4 per episode, never a new one.
+Characters come from the fixed roster only (Emma, Tom, Sarah, James, Aisha), never a new one.
+**Count is set by format — 2 for a comparison (HARD max), up to 4 for a ranking, 0–1 for an
+explainer; hard ceiling 4.** Full rule in `references/CHARACTERS.md` → Selection Rules.
 **Never Emma + Sarah in the same episode** until Sarah's reference is redrawn.
 The spoken subscribe CTA and sign-off are mandatory — each outro line is its own scene.
