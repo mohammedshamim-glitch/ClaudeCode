@@ -297,3 +297,28 @@ real figures from the scene, or an explicit instruction that it carries no reada
 
 Shipped as is that time: a 5.7-second frame that reads as "a chart", no £/$/€ breach. Not
 worth a re-roll, but worth never repeating.
+
+### Amendment 17 Dec 2026 — the floor-only fix above is NOT the right fix
+
+Reading `pace_lock()` properly shows the missing floor is only half the problem.
+`target = min(median, ABSOLUTE_WPM_CEILING)`, and then **every chunk faster than
+target is dragged down to exactly target**. With a median of 157 the six good
+chunks at 171–195 were all slowed to 157 — a slow median actively pulls good
+audio down, it does not merely fail to lift bad audio up.
+
+**Recommended instead (Sham: "leave as is for now", 17 Dec 2026 — do NOT implement
+without asking again):**
+1. **Band, not a point: 163–172 wpm** — the channel's own proven range (164–171).
+   Anything inside the band is untouched; natural chunk-to-chunk variation is a
+   feature, and preserving it is what the "never speed up" rule actually protected.
+2. **Correct outliers only.** Above 172 → slow to 172. Below 163 → speed to 163.
+3. **Allow speed-up, capped at 1.10x.** `atempo` is pitch-preserving and transparent
+   to ~1.10x, audibly processed only past ~1.25x. The housing episode needed exactly
+   1.10x (152 → 167). A chunk needing more than that is a bad TTS run — regenerate it,
+   do not stretch it.
+4. **Hard-stop on the MERGED file**: abort if `narration.mp3` lands outside 160–175 wpm.
+   This is the real failure — 152.6 wpm shipped silently and was only caught by
+   measuring by hand.
+
+Do not raise the band to ~180: the 14 Dec episode shipped at 179 and was judged too
+brisk. This content is number-dense (£245,700, £184,100, 5.97%) and figures need air.
