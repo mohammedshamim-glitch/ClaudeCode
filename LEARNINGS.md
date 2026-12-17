@@ -275,3 +275,25 @@ could have been unnamed ("a couple on two average salaries") at zero loss.
 plus unnamed extras for one-beat illustrations? Note that renaming after TTS is expensive —
 spoken names mean re-recording `narration.mp3`, re-running aeneas and editing the affected
 prompts, i.e. Stages 4 and 5 again. **Cast the episode at Stage 2, not later.**
+
+---
+
+## Image prompts: name what is ON a chart, or the generator invents filler
+
+Found 17 Dec 2026, housing episode scene 95. The prompt said *"Aisha stands beside a hand-drawn
+spreadsheet pinned to the canvas, one finger tracing a column"* — it never said what the
+spreadsheet contained. Flow filled it with meaningless Q1/Q2/Q3 columns and numbers
+(128, 271, 230, 1,405 …) that have nothing to do with the scene.
+
+The generator rendered the prompt faithfully; the prompt was underspecified. **This is the
+inverse of the stat rule.** The stat rule covers numbers the narration speaks. This covers
+props that *look* like they hold data — spreadsheets, charts, tables, ledgers, screens,
+graphs, receipts, forms. If the prompt names one and does not say what is on it, the model
+makes something up.
+
+**Rule: any data-bearing prop must have its contents specified in the prompt** — either the
+real figures from the scene, or an explicit instruction that it carries no readable numbers
+(e.g. "the columns are drawn as plain squiggles, with no readable numbers").
+
+Shipped as is that time: a 5.7-second frame that reads as "a chart", no £/$/€ breach. Not
+worth a re-roll, but worth never repeating.
