@@ -20,7 +20,8 @@ References, Completed archive) — they are needed every session.
   The Real Math (UK) and Property, Cars & Tax (UK). Thumbnail = one-person version;
   `thumbnail-variant-couple` kept in the folder. Go-live comment task
   `trig_0155WcoYbaXvyywHvzkvv9n1` fires 30 Dec 16:10 UTC. Remaining manual step:
-  **PIN the comment in Studio** once it posts.
+  **PIN the comment in Studio** once it posts. **Folder archived to Completed
+  (`1cDd34RWgXFKzpLZ--d5JfUIocu5pZJGR`) on 17 Dec** — the folder id is unchanged.
 - **Build record:** `2026-12-16 — UK House Prices vs Average Salary` →
   folder `11W-SzpgA45PWWaAkXoH9qNKoACtlXkfj`. UK adaptation of Wealth Logic
   `xRjVEdl9350` ("How Are Americans Affording $500,000 Homes on Average
