@@ -8,7 +8,7 @@ Automated end-to-end video production system for the [Monkey See Money](https://
 
 ```
 Trends → Script → Image Prompts → TTS → Timings + SEO → Assembly → Upload → Short → Wrap Up → Analytics
-Stage 1   Stage 2    Stage 3      Stage 4    Stage 5       Stage 6   Stage 7  Stage 8  Stage 9   Stage 10
+Stage 1   Stage 3    Stage 4      Stage 5    Stage 6       Stage 7   Stage 8  Stage 9  Stage 10   Stage 11
 ```
 
 Each stage is a Claude Code skill, invokable as a slash command.
@@ -22,15 +22,15 @@ Type `/mf` to see them all. They are numbered in pipeline order.
 | Skill | Stage | What it does |
 |---|---|---|
 | `/mf-1-trends` | 1 | Research trends and pick the next video topic |
-| `/mf-2-script` | 2 | Write the narration script from a topic or competitor source |
-| `/mf-3-images` | 3 | Generate the scene image prompts (`04-image-prompts.txt`) for Flow |
-| `/mf-4-tts` | 4 | Generate `narration.mp3` from the clean script (Gemini TTS) |
-| `/mf-5-seo` | 5 | Build the SEO package: title, description, tags, chapters, thumbnail prompt |
-| `/mf-6-video` | 6 | Run aeneas timings and assemble the final MP4 with subtitles |
-| `/mf-7-upload` | 7 | Upload to YouTube with SEO, thumbnail and scheduling |
-| `/mf-pipeline` | all | Run the full 10-stage pipeline end to end, with an approval gate after each stage |
+| `/mf-2-script` | 3 | Write the narration script from a topic or competitor source |
+| `/mf-3-images` | 4 | Generate the scene image prompts (`04-image-prompts.txt`) for Flow |
+| `/mf-4-tts` | 5 | Generate `narration.mp3` from the clean script (Gemini TTS) |
+| `/mf-5-seo` | 2 + 6 | Build the SEO package: title, description, tags, chapters, thumbnail prompt |
+| `/mf-6-video` | 7 | Run aeneas timings and assemble the final MP4 with subtitles |
+| `/mf-7-upload` | 8 | Upload to YouTube with SEO, thumbnail and scheduling |
+| `/mf-pipeline` | all | Run the full 11-stage pipeline end to end, with an approval gate after each stage |
 
-Stages 8–10 (bespoke Short, wrap-up, analytics) have no skill yet — ask for
+Stages 9–11 (bespoke Short, wrap-up, analytics) have no skill yet — ask for
 them directly.
 
 **These are skills, not wrapper commands.** Each entry above is a real skill

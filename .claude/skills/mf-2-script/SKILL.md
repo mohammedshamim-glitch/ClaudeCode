@@ -176,7 +176,7 @@ One visual beat = one scene. Word count varies 5–29 words — there is **no fi
 - Scene count will typically be 80–120 scenes for a 1,900–2,100 word script
 
 **Important — narration scenes = images (1:1):**
-Each narration scene gets exactly one image prompt at Stage 3. Stage 3 no longer groups or re-splits — it maps 1:1 to whatever scene boundaries are in the clean script. The scene boundaries you set here are the visual boundaries for the whole video. Get them right at script stage.
+Each narration scene gets exactly one image prompt at Stage 4. Stage 4 no longer groups or re-splits — it maps 1:1 to whatever scene boundaries are in the clean script. The scene boundaries you set here are the visual boundaries for the whole video. Get them right at script stage.
 
 Then automatically:
 
@@ -185,9 +185,9 @@ Then automatically:
 2. **Save the clean narration file** to the same Google Drive folder as `03-narration-script-clean.txt` — spoken words only, no scene numbers, no headers, no section labels. One sentence (or merged block) per line with a blank line between each. This is the file used by the TTS tool, image prompt generator, and aeneas forced alignment — it must be sentence-level, never multi-sentence blocks.
 
 3. Once both files are saved, confirm with the Drive links and ask:
-*"Stage 2 complete. Structured script and clean narration saved to Drive. Word count: [X]. Scene count: [X]. Want me to punch up any section, or shall we move to Stage 3 (image prompts)?"*
+*"Stage 3 complete. Structured script and clean narration saved to Drive. Word count: [X]. Scene count: [X]. Want me to punch up any section, or shall we move to Stage 4 (image prompts)?"*
 
-**Wait for Sham's explicit approval before proceeding to Stage 3.**
+**Wait for Sham's explicit approval before proceeding to Stage 4.**
 
 ---
 
@@ -197,7 +197,7 @@ Then automatically:
 
 ## ⚠️ Binding guardrails — these override anything above
 
-**The title is already LOCKED before you start** (Stage 1b packaging gate, 16 Dec 2026). Read it
+**The title is already LOCKED before you start** (Stage 2 packaging gate, 16 Dec 2026). Read it
 from `07-thumbnail-prompt.txt` / the approved title in the episode folder and **write the script to
 deliver exactly that promise** — the hook especially. Never silently drift from the locked title;
 if the script wants a different angle, say so and get the title changed deliberately.
@@ -207,7 +207,7 @@ this is **mandatory, not optional**. Writing from scratch when a proven source e
 **Wealth Logic is the source channel** — adapt their proven video, UK-twisted.
 Output `02-narration-script-structured.txt` and `03-narration-script-clean.txt` (1,900–2,100 words).
 **Verify the clean-script paragraph count equals the structured scene count before finishing** — a mismatch
-cascades into broken timing at Stage 5.
+cascades into broken timing at Stage 6.
 Characters come from the fixed roster only (Emma, Tom, Sarah, James, Aisha), 0–4 per episode, never a new one.
 **Never Emma + Sarah in the same episode** until Sarah's reference is redrawn.
 The spoken subscribe CTA and sign-off are mandatory — each outro line is its own scene.

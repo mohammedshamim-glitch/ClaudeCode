@@ -189,7 +189,7 @@ Deliver a clean **Trend Report** structured as:
 - **Solo creator filter** — always check if big channels dominate. We need winnable ground.
 - **No fluff** — every recommendation must be backed by a signal (search data, view count, trend graph, etc.)
 - **Content mix** — long-form is UK personal finance, framed as a 2-character comparison (Doctrine 1 + 2). Macro/global subjects are only usable if they can be reframed that way; otherwise drop them. The old "~3 general/macro to ~2 UK" split is RETIRED (16 Dec 2026) — it produced our worst-retaining videos.
-- **Pipeline-ready** — the winning topic from this report passes directly to Stage 2 (scriptwriting).
+- **Pipeline-ready** — the winning topic from this report passes directly to Stage 3 (scriptwriting).
 
 ---
 
@@ -213,6 +213,6 @@ Obey the Channel Growth Doctrine in `CLAUDE.md`; where doctrine and this skill d
 Validate real search demand before committing a topic — no clever titles nobody searches.
 **Wealth Logic is the source channel** — every topic is a UK twist on a proven Wealth Logic
 video. Do not research or cite Damien Talks Money (Sham, 16 Dec 2026).
-Stop at the recommendation. Do **NOT** start Stage 2 — the next step is **Stage 1b, the
+Stop at the recommendation. Do **NOT** start Stage 3 — the next step is **Stage 2, the
 packaging gate** (`mf-5-seo` run 1: title + thumbnail), which must be approved before any
 script is written.

@@ -1,9 +1,9 @@
 ---
 name: mf-4-tts
 description: >
-  Stage 4 of the Monkey Finance pipeline — converts the clean narration script from Google Drive
+  Stage 5 of the Monkey Finance pipeline — converts the clean narration script from Google Drive
   into narration.mp3 using Gemini TTS, with pace-lock applied, and uploads it back to the episode
-  folder. Use when Sham asks to generate the narration, make the audio, run TTS, or run Stage 4.
+  folder. Use when Sham asks to generate the narration, make the audio, run TTS, or run Stage 5.
 ---
 
 # Monkey Finance TTS — Audio Generation Skill
@@ -12,7 +12,7 @@ Convert the clean narration script from Google Drive into an MP3 using Gemini TT
 
 ## Pipeline position
 
-Stage 4 — runs after image prompts (Stage 3) are approved by Sham.
+Stage 5 — runs after image prompts (Stage 4) are approved by Sham.
 
 ## Quick usage
 
@@ -75,7 +75,7 @@ YouTube auto-generates captions. Never run `generate_srt.py`. Set `defaultAudioL
 ## Approval gate
 
 After upload, confirm with Sham:
-> *"Stage 4 complete. `narration.mp3` uploaded to Drive. Ready to move to Stage 5 (timings + SEO)?"*
+> *"Stage 5 complete. `narration.mp3` uploaded to Drive. Ready to move to Stage 6 (timings + SEO)?"*
 
 Wait for Sham's go-ahead before proceeding.
 

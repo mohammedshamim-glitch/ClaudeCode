@@ -2,7 +2,7 @@
 name: mf-pipeline
 description: >
   Full end-to-end video production orchestrator for the Monkey Finance channel.
-  Runs all 10 pipeline stages in order — from trend research to finished MP4 — with
+  Runs all 11 pipeline stages in order — from trend research to finished MP4 — with
   a human approval gate after each stage so nothing moves forward without sign-off.
   Can also start from any stage if earlier work is already done.
   Use this skill whenever Sham says "run the pipeline", "make a new video", "start the
@@ -20,27 +20,27 @@ Every Monkey Finance video flows through these stages in order:
 | Stage | Skill | Input | Drive Output |
 |---|---|---|---|
 | **1** | `mf-1-trends` | Topic idea or blank | `01-trend-report.md` |
-| **1b** | `mf-5-seo` (run 1) | Approved topic | **approved title + `07-thumbnail-prompt.txt` + the live `thumbnail`** |
-| **2** | `mf-2-script` | Content brief **+ the locked title** | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
-| **3** | `mf-3-images` | Clean narration script | `04-image-prompts.txt` + `00b-character-references.txt` (if named chars) |
-| **4** | `mf-4-tts` | `03-narration-script-clean.txt` | `narration.mp3` |
-| **5** | `mf-5-seo` (run 2) | `narration.mp3` + script | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, **chapters from real timings**, pinned comment, community post) |
-| **6** | `mf-6-video` | Images + `narration.mp3` + `audio_timings_new.csv` | `<episode-title>.mp4` |
-| **7** | `mf-7-upload` | MP4 + `06-seo-metadata.txt` + thumbnail | Published/scheduled YouTube video |
-| **8** | Bespoke Short | Short script + vertical images + Short TTS/timings | `short_preview_vX.mp4` → scheduled YouTube Short |
-| **9** | Wrap Up | Main + Short scheduled | Go-live comment auto-post task set up → folder moved to Completed |
-| **10** | Analytics review | YouTube Studio data | `09-analytics-review.md` |
+| **2** | `mf-5-seo` (run 1) | Approved topic | **approved title + `07-thumbnail-prompt.txt` + the live `thumbnail`** |
+| **3** | `mf-2-script` | Content brief **+ the locked title** | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
+| **4** | `mf-3-images` | Clean narration script | `04-image-prompts.txt` + `00b-character-references.txt` (if named chars) |
+| **5** | `mf-4-tts` | `03-narration-script-clean.txt` | `narration.mp3` |
+| **6** | `mf-5-seo` (run 2) | `narration.mp3` + script | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, **chapters from real timings**, pinned comment, community post) |
+| **7** | `mf-6-video` | Images + `narration.mp3` + `audio_timings_new.csv` | `<episode-title>.mp4` |
+| **8** | `mf-7-upload` | MP4 + `06-seo-metadata.txt` + thumbnail | Published/scheduled YouTube video |
+| **9** | Bespoke Short | Short script + vertical images + Short TTS/timings | `short_preview_vX.mp4` → scheduled YouTube Short |
+| **10** | Wrap Up | Main + Short scheduled | Go-live comment auto-post task set up → folder moved to Completed |
+| **11** | Analytics review | YouTube Studio data | `09-analytics-review.md` |
 
-> **Stage 5 = timings + SEO (the old "5a"); Stage 6 = video assembly (the old "5b").** The old 5a/5b split is retired — these are now plain sequential stages, and there is no gap at 6. Everything downstream (upload/Short/wrap/analytics) keeps the numbers it already had (7/8/9/10).
+> **Stage 6 = timings + SEO (the old "5a"); Stage 7 = video assembly (the old "5b").** The old 5a/5b split is retired, and as of 17 Dec 2026 the whole pipeline is a clean sequential 1–11 with packaging as Stage 2: upload 8, Short 9, wrap-up 10, analytics 11.
 >
-> **⚠️ `mf-5-seo` RUNS TWICE (Sham, 16 Dec 2026).** Run 1 is **Stage 1b, the packaging gate** —
+> **⚠️ `mf-5-seo` RUNS TWICE (Sham, 16 Dec 2026).** Run 1 is **Stage 2, the packaging gate** —
 > title and thumbnail only, straight after the topic is approved and **before any script**. Run 2
-> is Stage 5 — description, tags, chapters, pinned comment, community post, which need the
-> finished script and the real aeneas timings. **Stage 1b is a kill gate:** if no title and
+> is Stage 6 — description, tags, chapters, pinned comment, community post, which need the
+> finished script and the real aeneas timings. **Stage 2 is a kill gate:** if no title and
 > thumbnail worth clicking can be written, drop the topic there rather than spend 2,000 words,
-> ~120 images and a 12-minute render on it. Never run Stage 2 before the title is approved.
+> ~120 images and a 12-minute render on it. Never run Stage 3 before the title is approved.
 
-**yt-dlp is used at Stage 1** — pulling live YouTube data during trend research. Competitor tags for SEO are pulled via the YouTube Data API at Stage 5 (yt-dlp is SSL-blocked on this server).
+**yt-dlp is used at Stage 1** — pulling live YouTube data during trend research. Competitor tags for SEO are pulled via the YouTube Data API at Stage 6 (yt-dlp is SSL-blocked on this server).
 
 ---
 
@@ -51,11 +51,11 @@ Every Monkey Finance video flows through these stages in order:
 
 Ask Sham: *"Do you have a topic in mind, or shall I run a trend sweep to find the best one?"*
 
-- If he has a topic → skip Stage 1, go to **Stage 1b (packaging gate: title + thumbnail)** with the topic as input — never straight to Stage 2, the title must be locked first
+- If he has a topic → skip Stage 1, go to **Stage 2 (packaging gate: title + thumbnail)** with the topic as input — never straight to Stage 3, the title must be locked first
 - If no topic → run Stage 1 first
 
 ### Starting from a specific stage
-> "Start from Stage 3" / "I already have a script, go from image prompts"
+> "Start from Stage 4" / "I already have a script, go from image prompts"
 
 Jump directly to that stage. Confirm what Drive assets already exist before proceeding.
 
@@ -115,7 +115,7 @@ Body: {"contents": [{"parts": [{"text": "Please provide a full word-for-word tra
 4. Save transcript to Drive as `00-source-transcript-wealth-logic-original.txt`.
 5. Analyse the transcript (hook structure, emotional arc, Grand Payoff, analogies).
 6. Propose the UK-adapted angle and get Sham's sign-off before writing.
-7. Create the Drive folder, update CLAUDE.md, then move to Stage 2.
+7. Create the Drive folder, update CLAUDE.md, then move to Stage 3.
 
 **Approval gate:**
 > *"Here are Wealth Logic's top videos: [list]. Which one do you want to adapt?"*
@@ -139,7 +139,7 @@ Run the full trend sweep: competitor channel research via YouTube Data API + web
 Wait for Sham's go-ahead. Once topic is confirmed:
 1. **Create the Drive folder** (see Drive Folder Setup above)
 2. **Save the full trend report** to the folder as `01-trend-report.md`
-3. Confirm: *"Drive folder created and trend report saved — [folder link]. Moving to Stage 2."*
+3. Confirm: *"Drive folder created and trend report saved — [folder link]. Moving to Stage 3."*
 
 ---
 
@@ -149,9 +149,9 @@ Wait for Sham's go-ahead. Once topic is confirmed:
 Write the full narration script using the approved topic/brief. 4-pass method. 1,900–2,100 words. One visual beat per scene — word count varies 5–29 words, no fixed target. Save both files to Drive.
 
 **Approval gate:**
-> *"Stage 2 complete. Script saved to Drive — [link]. Word count: [X]. Want to punch up any section, or shall we move to image prompts?"*
+> *"Stage 3 complete. Script saved to Drive — [link]. Word count: [X]. Want to punch up any section, or shall we move to image prompts?"*
 
-Wait for Sham's approval (and any edits) before Stage 3.
+Wait for Sham's approval (and any edits) before Stage 4.
 
 ---
 
@@ -168,9 +168,9 @@ Generate one image prompt per narration scene — 1:1, honouring the script's ex
 - Every monkey scene must show the monkey mid-action with a prop — never just standing
 
 **Approval gate:**
-> *"Stage 3 complete. [X] image prompts saved to Drive — [link]. Review the prompts and confirm you're happy with the visuals before I continue to audio."*
+> *"Stage 4 complete. [X] image prompts saved to Drive — [link]. Review the prompts and confirm you're happy with the visuals before I continue to audio."*
 
-Wait for Sham's approval before Stage 4. **Do NOT hand off image generation here** — Stage 3 only produces the prompts. The image-creation handoff happens AFTER Stage 5, once TTS, timings and SEO are done, so those finish while Sham is generating images. See the Image Generation handoff below.
+Wait for Sham's approval before Stage 5. **Do NOT hand off image generation here** — Stage 4 only produces the prompts. The image-creation handoff happens AFTER Stage 6, once TTS, timings and SEO are done, so those finish while Sham is generating images. See the Image Generation handoff below.
 
 ---
 
@@ -185,9 +185,9 @@ python3 /home/user/ClaudeCode/run_tts.py <narration_file_id> <episode_folder_id>
 No SRT generation needed — YouTube auto-generates en-GB captions when `defaultAudioLanguage` is set to `en-GB` on upload (handled automatically by `upload_youtube.py`).
 
 **Approval gate:**
-> *"Stage 4 complete. `narration.mp3` ([X]m [Y]s) uploaded to Drive. Ready to move to aeneas timings + SEO."*
+> *"Stage 5 complete. `narration.mp3` ([X]m [Y]s) uploaded to Drive. Ready to move to aeneas timings + SEO."*
 
-Wait for Sham's approval before Stage 5.
+Wait for Sham's approval before Stage 6.
 
 ---
 
@@ -222,21 +222,21 @@ Include the community post draft in `06-seo-metadata.txt` under a `COMMUNITY POS
 **Why TTS + timings + SEO run BEFORE image generation:** none of them need the images — they come only from the script. Running them first means they finish while Sham is generating images in Flow, so nothing idles and assembly can start the moment the images land.
 
 **Approval gate + IMAGE-CREATION HANDOFF (this is the point where Sham makes the images):**
-> *"Stage 5 complete — `narration.mp3`, `audio_timings_new.csv`, the SEO package and the community post are all done and saved to Drive. Now the image step: generate the [X] scene images in Flow from `04-image-prompts.txt` (load the `00b-character-references.txt` anchors first) into an `images` subfolder, and generate the thumbnail from `07-thumbnail-prompt.txt` saved as 'thumbnail'. Send them back and I'll rename to 001_…N_ and run assembly."*
+> *"Stage 6 complete — `narration.mp3`, `audio_timings_new.csv`, the SEO package and the community post are all done and saved to Drive. Now the image step: generate the [X] scene images in Flow from `04-image-prompts.txt` (load the `00b-character-references.txt` anchors first) into an `images` subfolder, and generate the thumbnail from `07-thumbnail-prompt.txt` saved as 'thumbnail'. Send them back and I'll rename to 001_…N_ and run assembly."*
 
-Wait for Sham's images + thumbnail before Stage 6.
+Wait for Sham's images + thumbnail before Stage 7.
 
 ---
 
 ### ▶ IMAGE GENERATION — Sham (Flow / Grok)
-Not a Claude stage — Sham creates the [X] scene images and the thumbnail here, AFTER TTS + timings + SEO are complete (never before). Claude's job when they come back: rename the images to `001_…N_` in scene order, place them in the `images` subfolder, confirm the count matches the CSV/script, then proceed to Stage 6.
+Not a Claude stage — Sham creates the [X] scene images and the thumbnail here, AFTER TTS + timings + SEO are complete (never before). Claude's job when they come back: rename the images to `001_…N_` in scene order, place them in the `images` subfolder, confirm the count matches the CSV/script, then proceed to Stage 7.
 
 ---
 
 ### ▶ STAGE 6 — Video Assembly
 **Skill:** `mf-6-video`
 
-`audio_timings_new.csv` is already in Drive from Stage 5 — do NOT re-run `generate_timings.py` here. Only re-run it if `narration.mp3` was regenerated after Stage 5.
+`audio_timings_new.csv` is already in Drive from Stage 6 — do NOT re-run `generate_timings.py` here. Only re-run it if `narration.mp3` was regenerated after Stage 6.
 
 **Step 1 — 30-second sample preview first (mandatory):**
 ```bash
@@ -257,7 +257,7 @@ This produces `<episode-title>.mp4` uploaded to Drive.
 - Cosine ease-in/ease-out on all effects
 
 **Approval gate:**
-> *"Stage 6 complete. Video assembled and uploaded to Drive — [link]. SEO and thumbnail were generated at Stage 5 — confirm thumbnail is saved to Drive as 'thumbnail' and we'll go straight to upload."*
+> *"Stage 7 complete. Video assembled and uploaded to Drive — [link]. SEO and thumbnail were generated at Stage 6 — confirm thumbnail is saved to Drive as 'thumbnail' and we'll go straight to upload."*
 
 ---
 
@@ -266,12 +266,12 @@ This produces `<episode-title>.mp4` uploaded to Drive.
 
 **Pre-upload checklist — confirm all five before running:**
 - [ ] Channel verified: `GET /youtube/v3/channels?part=snippet&mine=true` returns "Monkey See Money" — if not, re-authenticate before proceeding
-- [ ] `06-seo-metadata.txt` in Drive ✓ (Stage 5)
-- [ ] `07-thumbnail-prompt.txt` in Drive ✓ (Stage 5)
+- [ ] `06-seo-metadata.txt` in Drive ✓ (Stage 6)
+- [ ] `07-thumbnail-prompt.txt` in Drive ✓ (Stage 6)
 - [ ] Thumbnail generated in Grok and saved to Drive as `thumbnail` ✓
-- [ ] Video assembled and in Drive ✓ (Stage 6)
+- [ ] Video assembled and in Drive ✓ (Stage 7)
 
-If SEO wasn't done at Stage 5 for any reason, run `mf-5-seo` now before upload.
+If SEO wasn't done at Stage 6 for any reason, run `mf-5-seo` now before upload.
 
 ```bash
 python3 /home/user/ClaudeCode/upload_youtube.py <episode_folder_id>
@@ -280,11 +280,11 @@ python3 /home/user/ClaudeCode/upload_youtube.py <episode_folder_id>
 Auto-schedules for next Wednesday 4pm UK time (minimum 2 days after upload). Sets `defaultLanguage` and `defaultAudioLanguage` to `en-GB`. Uploads thumbnail automatically if named `thumbnail` in the episode folder.
 
 **Approval gate:**
-> *"Stage 7 complete. Video scheduled for [date] at 4pm UK. Moving to Short next."*
+> *"Stage 8 complete. Video scheduled for [date] at 4pm UK. Moving to Short next."*
 
 **Pinned comment — manual step required:** `upload_youtube.py` attempts to auto-post the pinned comment, but this only works on public/unlisted videos. Since we always schedule, the pinned comment will fail silently. Post it manually in YouTube Studio within 60 minutes of the video going live — 3 dots → Pin.
 
-**Do NOT declare the pipeline complete here — Stages 8 and 9 still follow.**
+**Do NOT declare the pipeline complete here — Stages 9 and 10 still follow.**
 
 ---
 
@@ -316,11 +316,11 @@ python3 /home/user/ClaudeCode/create_short.py <folder_id> <yt_video_id> "<episod
 **Approval gate (preview only):**
 > *"Short saved to Drive — [link]. 55s. Hook: [X]s / Reveal: [X]s / Closure: [X]s. Happy with this or want me to adjust any segment?"*
 
-Wait for Sham's go-ahead on the preview before uploading to YouTube. Once uploaded, move immediately to Stage 9 — no further gate.
+Wait for Sham's go-ahead on the preview before uploading to YouTube. Once uploaded, move immediately to Stage 10 — no further gate.
 
 ---
 
-### ▶ STAGE 9 — Wrap Up (runs immediately after Stage 8 — no approval gate)
+### ▶ STAGE 9 — Wrap Up (runs immediately after Stage 9 — no approval gate)
 
 Once the Short is uploaded to YouTube:
 
@@ -424,7 +424,7 @@ Save a brief `09-analytics-review.md` to the episode Drive folder with:
 ## Approval Gate Rules
 
 - **Never skip a gate** — every stage requires explicit confirmation before proceeding
-- **Edits reset the downstream** — if Sham edits the script at Stage 2, image prompts (Stage 3) must be regenerated
+- **Edits reset the downstream** — if Sham edits the script at Stage 3, image prompts (Stage 4) must be regenerated
 - **Partial re-runs are fine** — if only one stage needs a redo, re-run just that stage and continue forward
 - **Always show the Drive link** after each stage so Sham can review the file directly
 
@@ -443,15 +443,15 @@ Save a brief `09-analytics-review.md` to the episode Drive folder with:
 
 | What Sham says | Start at |
 |---|---|
-| "Run the pipeline" / "Make a video" | Stage 1 (or Stage 2 if topic given) |
-| "I have a brief, write the script" | Stage 2 |
-| "Script's done, make the image prompts" | Stage 3 |
-| "Generate the audio" | Stage 4 |
-| "Generate the SEO" / "timings" | Stage 5 |
-| "Build the video" / "assemble" | Stage 6 |
-| "Upload the video" | Stage 7 |
-| "Make a Short" / "Create a Short" | Stage 8 |
-| "Check the analytics" / "How did it do?" | Stage 10 (Analytics) |
+| "Run the pipeline" / "Make a video" | Stage 1 (or Stage 3 if topic given) |
+| "I have a brief, write the script" | Stage 3 |
+| "Script's done, make the image prompts" | Stage 4 |
+| "Generate the audio" | Stage 5 |
+| "Generate the SEO" / "timings" | Stage 6 |
+| "Build the video" / "assemble" | Stage 7 |
+| "Upload the video" | Stage 8 |
+| "Make a Short" / "Create a Short" | Stage 9 |
+| "Check the analytics" / "How did it do?" | Stage 11 (Analytics) |
 
 ---
 
@@ -465,9 +465,9 @@ Ten stages, in this fixed order:
 1 Trend research → 2 Script → 3 Image prompts → 4 TTS → 5 aeneas timings + SEO → 6 Video assembly →
 7 Upload → 8 Short → 9 Wrap-up → 10 Analytics.
 
-**Approval gate after EVERY stage except 8→9.** Never skip a stage, never run them out of order.
+**Approval gate after EVERY stage except 9→10.** Never skip a stage, never run them out of order.
 **Send Sham the Drive link at every gate** — never report a stage complete without the clickable link.
-Stages 4 and 5 depend only on the clean script, so they run in parallel with image generation; assembly runs
+Stages 5 and 6 depend only on the clean script, so they run in parallel with image generation; assembly runs
 the moment images land.
 There is **no `state.json`** — do not look for one or create one.
 Can also start from any stage if the earlier work is already done.

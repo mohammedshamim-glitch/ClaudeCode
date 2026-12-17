@@ -20,16 +20,16 @@ Full process from topic idea to published YouTube video + Short.
 | # | Stage | Output files |
 |---|---|---|
 | 1 | Trend research | `01-trend-report.md` |
-| **1b** | **Packaging gate — title + thumbnail (BEFORE the script)** | approved title + `07-thumbnail-prompt.txt` + `thumbnail` |
-| 2 | Script writing | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
-| 3 | Image prompts | `04-image-prompts.txt` |
-| 4 | TTS audio | `narration.mp3` |
-| 5 | Timings + the rest of the SEO package | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, chapters, pinned comment, community post) |
-| 6 | Video assembly | `<episode-title>.mp4` |
-| 7 | YouTube upload | Published/scheduled video |
-| 8 | YouTube Short | `short_preview_v1.mp4` → YouTube Short |
-| 9 | Wrap up | Go-live comment auto-post + folder moved to Completed |
-| 10 | Analytics review | `09-analytics-review.md` |
+| **2** | **Packaging gate — title + thumbnail (BEFORE the script)** | approved title + `07-thumbnail-prompt.txt` + `thumbnail` |
+| 3 | Script writing | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
+| 4 | Image prompts | `04-image-prompts.txt` |
+| 5 | TTS audio | `narration.mp3` |
+| 6 | Timings + the rest of the SEO package | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, chapters, pinned comment, community post) |
+| 7 | Video assembly | `<episode-title>.mp4` |
+| 8 | YouTube upload | Published/scheduled video |
+| 9 | YouTube Short | `short_preview_v1.mp4` → YouTube Short |
+| 10 | Wrap up | Go-live comment auto-post + folder moved to Completed |
+| 11 | Analytics review | `09-analytics-review.md` |
 
 ---
 
@@ -44,11 +44,11 @@ Run Claude Code and invoke `/mf-1-trends` — it will:
 
 **Output:** `01-trend-report.md` saved to the episode Drive folder.
 
-**Approval gate:** Confirm the topic before moving to Stage 1b.
+**Approval gate:** Confirm the topic before moving to Stage 2.
 
 ---
 
-## Stage 1b — Packaging Gate (title + thumbnail) ⚠️ BEFORE THE SCRIPT
+## Stage 2 — Packaging Gate (title + thumbnail) ⚠️ BEFORE THE SCRIPT
 
 **Goal:** Decide and approve the title and thumbnail *before a word of script is written.*
 
@@ -69,11 +69,11 @@ drop the topic here. That costs one conversation instead of 2,000 words, ~120 im
 
 **Output:** approved title + `07-thumbnail-prompt.txt` + `thumbnail`.
 
-**Approval gate:** Sham approves the title AND the thumbnail before Stage 2 begins.
+**Approval gate:** Sham approves the title AND the thumbnail before Stage 3 begins.
 
 ---
 
-## Stage 2 — Script Writing
+## Stage 3 — Script Writing
 
 **Goal:** Write the full narration script (1,900–2,100 words; one visual beat per scene, ~5–29 words, no fixed target).
 
@@ -91,7 +91,7 @@ The scriptwriter will:
 
 ---
 
-## Stage 3 — Image Prompts
+## Stage 4 — Image Prompts
 
 **Goal:** Generate one image prompt per narration scene (1:1 — no merging, no re-splitting, no sub-scenes).
 
@@ -107,11 +107,11 @@ Rules:
 
 **Output:** `04-image-prompts.txt` saved to Drive.
 
-**Approval gate:** Review prompts. **Do NOT generate the images yet** — image creation happens AFTER TTS (Stage 4) + timings + SEO (Stage 5), so those finish while Sham generates images. Stage 3 produces only the prompts.
+**Approval gate:** Review prompts. **Do NOT generate the images yet** — image creation happens AFTER TTS (Stage 5) + timings + SEO (Stage 6), so those finish while Sham generates images. Stage 4 produces only the prompts.
 
 ---
 
-## Stage 4 — Audio Generation (TTS)
+## Stage 5 — Audio Generation (TTS)
 
 **Goal:** Generate the narration audio from the clean script.
 
@@ -128,9 +128,9 @@ python3 /home/user/ClaudeCode/run_tts.py <narration_file_id> <episode_folder_id>
 
 ---
 
-## Stage 5 — Timings + the rest of the SEO package
+## Stage 6 — Timings + the rest of the SEO package
 
-> The title and thumbnail were already locked at **Stage 1b**. This stage adds the
+> The title and thumbnail were already locked at **Stage 2**. This stage adds the
 > description, tags, hashtags, chapters (from the REAL timings), pinned comment and
 > community post. Do not re-open the title here without saying so deliberately.
 
@@ -175,11 +175,11 @@ Invoke `/mf-5-seo` — it will:
 
 ---
 
-## Stage 6 — Video Assembly
+## Stage 7 — Video Assembly
 
 **Goal:** Assemble images + audio into the final MP4.
 
-> **Image creation happens just before this stage** — Sham generates the scene images (Flow/Grok) and thumbnail only AFTER Stage 4 (TTS) + Stage 5 (timings + SEO) are complete, never before. Claude then renames them to `001_…N_` and runs this stage.
+> **Image creation happens just before this stage** — Sham generates the scene images (Flow/Grok) and thumbnail only AFTER Stage 5 (TTS) + Stage 6 (timings + SEO) are complete, never before. Claude then renames them to `001_…N_` and runs this stage.
 
 Images must be in Drive under an `Images` subfolder, numbered sequentially (1, 2, 3... matching narration scenes).
 
@@ -195,7 +195,7 @@ This applies Ken Burns effects (zoom/pan) to every 2nd scene (50% of scenes, ski
 
 ---
 
-## Stage 7 — YouTube Upload
+## Stage 8 — YouTube Upload
 
 **Pre-upload channel check — mandatory every time:**
 
@@ -218,7 +218,7 @@ This will:
 
 ---
 
-## Stage 8 — YouTube Short
+## Stage 9 — YouTube Short
 
 **Goal:** Create a 55–60s vertical Short from the best moments of the episode.
 
@@ -244,7 +244,7 @@ Schedule the Short for **Tuesday at 4pm** (the day before the main video).
 
 ---
 
-## Stage 9 — Wrap Up
+## Stage 10 — Wrap Up
 
 **Goal:** Land the go-live comments automatically and archive the episode.
 
@@ -267,7 +267,7 @@ Sham then pins both comments manually in Studio (the API cannot pin).
 
 ---
 
-## Stage 10 — Analytics Review (7-Day)
+## Stage 11 — Analytics Review (7-Day)
 
 Run 7 days after publish (and again at 14 days).
 

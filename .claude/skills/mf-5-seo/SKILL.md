@@ -59,12 +59,12 @@ Every run outputs a complete **Click Package** containing:
 
 | Run | When | Produces |
 |---|---|---|
-| **1 — Stage 1b, the PACKAGING GATE** | straight after the topic is picked, **before a word of script** | **title variants + the thumbnail brief + `07-thumbnail-prompt.txt`** |
-| **2 — Stage 5** | alongside aeneas timings, before assembly | description, tags, hashtags, **chapters**, pinned comment, community post → `06-seo-metadata.txt` |
+| **1 — Stage 2, the PACKAGING GATE** | straight after the topic is picked, **before a word of script** | **title variants + the thumbnail brief + `07-thumbnail-prompt.txt`** |
+| **2 — Stage 6** | alongside aeneas timings, before assembly | description, tags, hashtags, **chapters**, pinned comment, community post → `06-seo-metadata.txt` |
 
 **Run 1 is a kill gate.** If no title and thumbnail worth clicking can be written for this
 topic, say so and drop the topic — that costs one conversation instead of 2,000 words, 120
-images and a 12-minute render. Nothing proceeds to Stage 2 until Sham approves the title.
+images and a 12-minute render. Nothing proceeds to Stage 3 until Sham approves the title.
 
 **Why packaging leads:** our own analytics say retention is a STRENGTH and **distribution is
 the bottleneck** — so the thing that gates distribution should gate the episode. Doctrine 3
@@ -76,12 +76,12 @@ instead of adding a hook — exactly what this ordering prevents.)
 *Honest caveat, state it once: at 15 subs and 6–47 views per long-form, CTR cannot be measured.
 This gate is discipline and judgement, not a measurable test.*
 
-**Why the rest stays at Stage 5:**
+**Why the rest stays at Stage 6:**
 - Chapter timestamps must come from the REAL `audio_timings_new.csv` — never estimated
 - Description and tags read better against the finished script
 - Everything still ships in one upload session, thumbnail included — no Studio step
 
-The full pipeline: 1 Trend → **1b Packaging gate (run 1)** → 2 Script → 3 Image prompts →
+The full pipeline: 1 Trend → **2 Packaging gate (run 1)** → 3 Script → 4 Image prompts →
 4 TTS → 5 timings + metadata (run 2) → 6 assembly → 7 upload.
 
 ---
@@ -101,7 +101,7 @@ This skill works from any of:
 
 **Step 1 — Read ONLY what this run needs (token rule, overrides "read everything")**
 - **Run 1 (packaging gate):** `THUMBNAIL.md` + `PROMPTS.md`. Skip `SEO.md` except the title section.
-- **Run 2 (Stage 5):** `SEO.md` only — and `grep` it for the description template, tag pyramid and
+- **Run 2 (Stage 6):** `SEO.md` only — and `grep` it for the description template, tag pyramid and
   chapter rules rather than reading all 371 lines. Never open `THUMBNAIL.md`/`PROMPTS.md` on run 2;
   the thumbnail is already done.
 - **Before writing `06-seo-metadata.txt`, read the LAST shipped episode's copy first** and match its
