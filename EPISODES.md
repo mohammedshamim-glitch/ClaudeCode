@@ -59,6 +59,7 @@ References, Completed archive) — they are needed every session.
 
 ## Outstanding manual Studio tasks
 - PIN the go-live comment on `ELNNdlxXkyY` after 23 Dec 16:10 UTC.
+- PIN the go-live comment on `om5jt7uM9f8` after 30 Dec 16:10 UTC.
 - Backfill **Related video** on the EV (`G9HIE6Wy2RY`), Gold (`shuRaMnuEq8`),
   Annuity (`DKNmWm24kik`) and ISA (`RGBZtmd7Wz8`) Shorts.
 
