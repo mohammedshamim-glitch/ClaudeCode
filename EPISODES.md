@@ -26,7 +26,10 @@ References, Completed archive) — they are needed every session.
   127 rows == 127 scenes == 127 prompts) · `06-seo-metadata.txt`
   (`1GvqVrokEdQMmy8d2jvQbi_GzyvFpf1Mb`, 13 chapters off the real timings,
   12 tags, T212 block, validated against `parse_seo_metadata()`).
-  **Not done:** Flow images (127) · assembly · upload (`--topic=property`).
+  · 127 Flow images (`1tDpVCZDNhmP_Yep-CAa389Jyp62KRSS6`, all 1344x756, no gaps)
+  · assembled MP4 `1a-Yd1bAHy02Xl5131S60hAohXN7ZTrK5` (1920x1080, 30fps, 825.49s,
+  34.4 MB, karaoke subs, crossfades; frame-verified at 0:05 / 7:30 / 13:43).
+  **Not done:** upload (`--topic=property`).
   **NO SHORT** — Sham, 16 Dec. Stage 8 skipped. Third episode running without
   one; Shorts are 57–74% of all channel views, so long-form-only means the only
   proven reach engine is idle. Flagged once, his call.
