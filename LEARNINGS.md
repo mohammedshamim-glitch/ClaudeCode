@@ -444,3 +444,45 @@ the restore and, failing that, messages Sham instead of dying quietly.
   Silence is a failed run.
 - **Judge a routine by its side effects, never by `last_run.status`.** For this one the test is
   a new dated bullet in the Learnings Log and a matching commit.
+
+---
+
+## A scheduled task must hand off through the REPO — Drive is not a handoff
+
+Found 23 Dec 2026 when Sham asked what stage we were on and was told "Stage 1, pick a topic",
+hours after he had already approved a topic.
+
+**What happened.** The Wednesday kickoff (`trig_01NmJM7GJgyFiNsh8XonECFb`) fired at 07:52,
+researched the trend, created the episode folder
+`2026-12-23 — Solar Panels UK vs No Solar — Who's Richer After 10 Years`
+(`1VupaCjR5PstfVx5YJbej3Mu8anzIG8XY`), wrote `01-trend-report.md` and
+`07-thumbnail-prompt.txt`, pushed Sham a notification, and he approved the topic. Then its
+session ended. The next session — the one Sham was typing in — had **no idea the episode
+existed**, because the kickoff made **no commit and wrote no `EPISODES.md` entry**. `git log`
+for the day showed one commit, and it was not the kickoff's.
+
+**Sham's own diagnosis was that the task had run in claude.ai rather than Claude Code.** It had
+not: it followed rules that exist only in `CLAUDE.md` (v4 packed-white thumbnail template,
+£-only, "never spoil the verdict", Wealth Logic as source) and wrote to Drive with the project's
+credentials, neither of which a plain chat can do. He was right that there was a handoff break;
+the mechanism was session isolation, not the product.
+
+**Root cause:** every task here is `persist_session: false`, so each run is a fresh session that
+dies at the end. Drive files are invisible to a later session unless something points at them,
+and nothing did.
+
+**The rule:** any scheduled task that starts or advances an episode MUST, as its last step,
+write an `EPISODES.md` entry (folder id, every file id, stage reached, what is outstanding,
+every risk and unverified figure) and `git add -A && git commit && git push`. A run that ends
+without a pushed entry is a FAILED run however good the work was. **`EPISODES.md` is the
+handoff file: if it is not there, it did not happen.**
+
+**Do NOT fix this by binding tasks to a long-lived session.** A persistent session re-sends its
+whole history every turn, which `CLAUDE.md` already names as the single largest token cost in
+this project. Fresh sessions plus a repo handoff is the right shape.
+
+**Second fault in the same run:** the kickoff was told to stop at Stage 1 and wrote
+`07-thumbnail-prompt.txt` anyway — a Stage 2 artefact — whose headline "WHO WASTED £10,000?"
+rests on a cost the report itself lists as unverified. The prompt now hard-stops at Stage 1 and
+requires any title or thumbnail figure to be verified at a primary source or labelled unverified
+to Sham.

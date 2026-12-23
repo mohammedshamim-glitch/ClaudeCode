@@ -13,6 +13,26 @@ fresh episode.
 References, Completed archive) — they are needed every session.
 
 ## Current state (16 Dec 2026)
+- **⏳ IN FLIGHT — STAGE 2 (packaging gate), awaiting Sham's approval:**
+  `2026-12-23 — Solar Panels UK vs No Solar — Who's Richer After 10 Years` →
+  folder `1VupaCjR5PstfVx5YJbej3Mu8anzIG8XY`. **Created by the Wednesday kickoff
+  (`trig_01NmJM7GJgyFiNsh8XonECFb`) at 08:16 on 23 Dec; topic approved by Sham the same
+  morning.** Holds only `01-trend-report.md` (id `1kyFOtQ_GSCJS-TikcHCoY57Sq_lOsM_l`) and
+  `07-thumbnail-prompt.txt` (id `1oj8h91sDTCzzlDVaKVCCm8vhY0PxQd6T`). **No thumbnail image
+  generated, no title sign-off, no script.**
+  Source: Wealth Logic `wkEIyR8bd90` "What Happens To Your Solar Panels After 10 Years?",
+  305,958 views, 33× breakout. Title (vidIQ 95): *Solar Panels UK vs No Solar — Who's Richer
+  After 10 Years?*
+  ⚠️ **Three open risks flagged in the report itself, raised with Sham 23 Dec:**
+  (a) the thumbnail's headline "WHO WASTED £10,000?" uses an **unverified** cost — real range
+  is £6,500–£9,000 panels + £3,000–£5,000 battery, so verify before generating;
+  (b) `COMPETITORS.md` records verbatim copies of this Wealth Logic solar video at
+  **1,785 / 3,913 / 1,100 views** despite the 305k source — weaker signal than the breakout
+  implies; (c) demand not cross-checked (Google Trends blocked); "solar panels uk" 18,715/mo
+  is broad and not UK-intent, "are solar panels worth it uk" is under 750/mo.
+  📌 **This entry was backfilled by hand on 23 Dec** — the kickoff wrote to Drive but made no
+  commit and no EPISODES.md entry, so the next session was blind to the episode. See the
+  scheduled-task handoff rule in `CLAUDE.md`.
 - **SHIPPED 17 Dec 2026:** `2026-12-16 — UK House Prices vs Average Salary` →
   YT **`om5jt7uM9f8`**, scheduled **Wed 30 Dec 2026 16:00 UTC** (NOT 23 Dec — the
   automatic Wednesday slot collided with the salary episode's go-live, and this
