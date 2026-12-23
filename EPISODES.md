@@ -91,16 +91,16 @@ References, Completed archive) — they are needed every session.
 
 | Episode | Folder ID / status |
 |---|---|
-| S&P 500 vs Picking Your Own Stocks (53 scenes) | `1VSu4FuGUQhDxk6yC5HAjnze6YetAEecO` |
-| S&P 500 All-Time High During War (51 scenes) | `1fFJnQTbnJ6hAKmD5sXDhVFdk77U_f52U` |
-| The Savings Tax Trap | `1lfFqd3FuqEXJx5DNMKP1YqnXTK1_W2dc` |
-| Car Finance — Leasing vs Buying: The Real Math (UK) | `1MFf07I2leM6_iyvB5bGXNyqRgYhv35SI` |
-| Psychology of Gen X Money Habits UK | `1ziC-h6dbPrRtaGFUXS43lzIz4m_gpzrN` |
+| S&P 500 vs Picking Your Own Stocks (53 scenes) | `1VSu4FuGUQhDxk6yC5HAjnze6YetAEecO` | YT: `s4dMYIyO-Ww` (published 10 May 2026) |
+| S&P 500 All-Time High During War (51 scenes) | `1fFJnQTbnJ6hAKmD5sXDhVFdk77U_f52U` | YT: `TqMpgbq_6bA` (published 14 May 2026) |
+| The Savings Tax Trap | `1lfFqd3FuqEXJx5DNMKP1YqnXTK1_W2dc` | YT: `3RaD5PQAI-s` (published 13 May 2026) |
+| Car Finance — Leasing vs Buying: The Real Math (UK) | `1MFf07I2leM6_iyvB5bGXNyqRgYhv35SI` | YT: `AlBiKr1LkiE` (published 27 May 2026 as "PCP vs Buying a Car — The Real Maths") |
+| Psychology of Gen X Money Habits UK | `1ziC-h6dbPrRtaGFUXS43lzIz4m_gpzrN` | YT: `PgmEjmZr7Og` (published 3 Jun 2026 as "Why Gen X Are Weirdly Good With Money") |
 | The One Financial Mistake Every Generation Repeats (UK) | `1JemV1boJxO_IIDDw5cGfcj5txp8jICzI` | YT: `Xg-m1V6I5sE` |
-| 10 Bad Money Habits | `1r4Ay0qa-Z8eBSioyXlwurUd_rt839EZj` |
-| Property vs Stocks — The Real Math | `14wJDYLxkPX2_ltbwxv8VS8b2kk4orMVq` |
-| ISA vs Pension — Which One Will Make You More Money? (The Real Math) | `1E_dBFxc1Cn0XtqiVS4bu6k2oiEwtWZwb` |
-| SpaceX Just Went Public — And The Real Risk Starts Now | `13qgKco77jUIlKQPl-r8YViV5SctqR0U1` |
+| 10 Bad Money Habits | `1r4Ay0qa-Z8eBSioyXlwurUd_rt839EZj` | YT: `5PU4uyJBCRo` (published 28 May 2026) |
+| Property vs Stocks — The Real Math | `14wJDYLxkPX2_ltbwxv8VS8b2kk4orMVq` | YT: `Q8jgqdQKTe8` (published 20 May 2026) | **⚠️ 12 VIEWS — but its Short `Qp_CvYDJamg` is the channel's BIGGEST video at 2,106. Topic proven, packaging failed: the title holds no searchable term. RETITLE CANDIDATE — lead with "Buy To Let" (21,849 in-country, GB top market) not "Property vs Stocks" (unmeasurable). Supporting Shorts: `nLQsFGrzB3Q` 131, `a8GsFKhQuR8` 16.** |
+| ISA vs Pension — Which One Will Make You More Money? (The Real Math) | `1E_dBFxc1Cn0XtqiVS4bu6k2oiEwtWZwb` | YT: `5VBrrgEGkWI` (published 24 Jun 2026) |
+| SpaceX Just Went Public — And The Real Risk Starts Now | `13qgKco77jUIlKQPl-r8YViV5SctqR0U1` | YT: `y4T4QlSMqcM` (published 19 Jun 2026) |
 | 2026-06-18 — What Happens When You Invest £500 Per Month (Year By Year) | `1EnDHYa0_U6NPh2vy9mai20Nj_fBh-gsM` |
 | 2026-06-20 — AI Infrastructure ETF vs VWRL — The Real Math | `1c_03Efs1F11worlSyJzsZiW0EpeXRXI4` | YT: `JS3hdxDhQ4g` | **STATUS: UPLOADED — scheduled Wed 24 June 2026 4pm BST. Pin comment on go-live.** |
 | 2026-06-20 — Your Cash ISA Is Being Cut — The Real Math | `120aR5J_0DrOA-FfWgFjs-YPOTMyktWln` | **STATUS: Stage 3 complete — awaiting Sham approval → Stage 4 image prompts** |

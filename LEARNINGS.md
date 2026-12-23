@@ -486,3 +486,57 @@ this project. Fresh sessions plus a repo handoff is the right shape.
 rests on a cost the report itself lists as unverified. The prompt now hard-stops at Stage 1 and
 requires any title or thumbnail figure to be verified at a primary source or labelled unverified
 to Sham.
+
+---
+
+## EPISODES.md is not authoritative for what is already published — check the channel
+
+Found 23 Dec 2026. Sham asked "do I have a video similar to that already? Worth checking" after
+Buy To Let vs Index Funds was recommended to him as a fresh Wealth Logic adaptation. He was
+right to ask.
+
+**Property vs Stocks — The Real Math was already public**: `Q8jgqdQKTe8`, 20 May 2026, built
+from the same Wealth Logic source (Real Estate vs Stocks), with the finished 55 MB MP4,
+narration, timings, 00-source-transcript-wealth-logic-original.txt and thumbnail still sitting
+in Drive folder `14wJDYLxkPX2_ltbwxv8VS8b2kk4orMVq`. Characters Jake and Marcus, which predate
+the fixed roster.
+
+**Why the check missed it.** The Stage 1 prompt says to check `EPISODES.md` so an
+already-published topic is not proposed. But that row read:
+`| Property vs Stocks — The Real Math | 14wJDYLxkPX2_ltbwxv8VS8b2kk4orMVq |` — folder id only,
+no YouTube id, no status, like every row written before IDs were recorded. A published episode
+is indistinguishable there from an abandoned folder. The authoritative source is the channel's
+own uploads playlist, paged through `playlistItems`.
+
+**Fixed:** backfilled the real YouTube ids onto nine early rows from the upload list, and made
+the channel check binding in `CLAUDE.md` before any topic is proposed.
+
+**The more valuable finding underneath it.** The long-form has **12 views**. Its own Short on
+the identical topic, `Qp_CvYDJamg`, has **2,106** — the biggest video on the channel, the one
+the doctrine cites as our best reach. 175×, same subject, same week. So the topic was never the
+problem; the packaging was. The long-form title, "Property vs Stocks — The Real Math", contains
+no term anyone searches.
+
+**Rule: where a topic is already published and under-performing, the move is a RETITLE, not a
+rebuild.** The assets exist and the audience signal is already there. Rebuilding spends an
+episode to reach the same place.
+
+### Comparison phrases have no search volume — the topic noun does
+
+Measured 23 Dec 2026 while validating three candidate topics, GB-scoped (vidIQ):
+
+| Phrase | Est. monthly | In-country GB |
+|---|---|---|
+| `sipp vs isa` + 9 variants | **<750** each | — |
+| `buy to let vs index funds` | **<750** | — |
+| `are solar panels worth it uk` | **<750** | — |
+| `premium bonds` *(every specific variant <750)* | 28,054 | 5,611 |
+| `stocks and shares isa` | 47,968 | **27,981 · GB 58%** |
+| `buy to let` | 53,062 | **21,849 · GB 44%** |
+| `plug in solar` | 81,780 | **32,128 · GB 38%** |
+
+`sipp` itself is under 750 and down 75%. Nobody types the comparison; they type the thing.
+Doctrine 3's instinct is right — the title should be the exact phrase people search — but the
+phrase we have been choosing is the comparison, which has no volume. **Lead with the
+high-volume topic noun and put the comparison after it.** This is a plausible contributor to
+Search being only 19% of traffic while retention is a strength.
