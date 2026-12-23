@@ -483,6 +483,7 @@ Eleven stages, in this fixed order:
 6 aeneas timings + the rest of SEO → 7 Video assembly → 8 Upload → 9 Short → 10 Wrap-up → 11 Analytics.
 
 **Approval gate after EVERY stage except 9→10.** Never skip a stage, never run them out of order.
+**🔔 Send a `PushNotification` at EVERY gate** — one line, under 200 chars, leading with the decision Sham has to make. He cannot approve a stage he has not been told about, and he has walked away mid-pipeline and lost his place because this was missed. Also notify on anything that blocks and needs him.
 **Send Sham the Drive link at every gate** — never report a stage complete without the clickable link.
 Stages 5 and 6 depend only on the clean script, so they run in parallel with image generation; assembly runs
 the moment images land.
