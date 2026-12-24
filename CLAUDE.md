@@ -235,8 +235,8 @@ Live infrastructure only. **Per-episode folder and video IDs are in `EPISODES.md
 | **Character References (on-model anchors)** | `1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps` |
 | Monkey Finance (old root) | `1Z-aB7dKK9T9EpndozU-6lAvbxdo6yknS` |
 
-**Character reference filenames (exact):** `Monkey-bust.png`, `Monkey.png`, `Tom.webp`,
-`Sarah.webp`, `Aisha.webp`, `James.webp`, `Emma.jpg`. Those seven are the whole folder — anything
+**Character reference filenames (exact):** `Monkey.png`, `Tom.webp`,
+`Sarah.webp`, `Aisha.webp`, `James.webp`, `Emma.jpg`. Those six are the whole folder — anything
 else you remember is gone.
 
 ⚠️ **The Monkey anchor was REDRAWN on 24 Dec 2026 (Sham) with large WHITE eyes and dark pupils,
@@ -244,8 +244,10 @@ replacing the old small dark eyes.** The files keep the plain `Monkey` name, so 
 will still resolve — but the artwork behind it changed, and the mascot now looks different from every
 video published before the solar episode. The old `.webp` versions are in Drive trash until ~23 Jan 2027.
 
-`Monkey-bust.png` + `Monkey.png` are the `--anchors` default in `gen_images_api.py`, **bust FIRST**, so
-no flag is needed. `--anchors` is **COMMA-separated**, never space-separated.
+`Monkey.png` alone is the `--anchors` default in `gen_images_api.py`, so no flag is needed. A separate
+bust crop was tried and **dropped on 24 Dec 2026** — it existed only because the old `.webp` had a ~120px
+face the model could not read; the new anchor's face is large and distinctive enough on its own, verified
+by generating the same two scenes with and without it. `--anchors` is **COMMA-separated**, never space-separated.
 
 **Playlists — the 3-category system (Sham, 16 Dec 2026).** Every main video goes in
 **The Real Math (UK)** plus **one** topic list. Shorts get the topic list only.
