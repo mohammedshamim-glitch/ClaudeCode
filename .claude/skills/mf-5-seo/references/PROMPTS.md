@@ -10,6 +10,8 @@ Why it changed: I pulled and VIEWED the actual thumbnails of the biggest perform
 - **Pure white background, but the frame is PACKED edge to edge** — huge type across the top, character floor-to-ceiling on one side, illustrated band across the bottom. **Leave NO large bare areas.** Empty white is the killer, not white.
 - **Text fills roughly the TOP 45%, edge to edge:** setup line in MASSIVE solid **BLACK** condensed block-caps; punch line in **WHITE** caps inside a **solid bright RED rectangle**. Impact/Anton poster type, never hand-drawn. Our old thumbnails' text was about half the size his is — go bigger than feels right.
 - **Monkey floor-to-ceiling down one third** of the frame, green suit + gold 'M', one strong expression, whole head in frame.
+- **⛔ HARD RULE — MONKEY SIZE (added 24 Dec 2026).** Monkey occupies **at most one third of the frame width**, drawn roughly waist-up so the suit and gold 'M' read. **Never a giant head or face filling half the frame**; the head alone stays under a quarter of the frame height. *Why: Sham put our thumbnails beside Wealth Logic's. Their host figure is small, calm and down one side; on `xMNH7IbnieQ` and `lB5opl7lE_w` a vast Monkey head ate ~45% of the frame and pushed the actual subject into two scraps of clip-art.*
+- **⛔ HARD RULE — SUBJECT DENSITY (added 24 Dec 2026).** The other two thirds carries **large, specific, recognisable objects from the episode's own subject, with REAL WORDS OR NUMBERS written on them** — price tags, SOLD signs, labelled plates, figures on banknote stacks, named stages on a chart. A viewer should read **three or four concrete facts from the picture before the title**. **Never generic unlabelled clip-art** (a plain toy house, a bare coin pile, an empty jar) and never a mostly-empty area beside Monkey. *Why: every Wealth Logic thumbnail is dense with labelled real objects — houses tagged SOLD / PRICE CUT / FORECLOSED, a curve labelled RUSH → PEAK → DENIAL. That density, not the repetition, is what makes them work.*
 - **A LABELLED bottom band** — this is the part we kept missing. Whatever device the episode uses (a ranking ladder, two options, a timeline), **give it real labels on dark navy plates**, e.g. `BOTTOM 10% / LOWER 25% / MEDIAN / UPPER 25% / TOP 10%`. Generic unlabelled silhouettes communicate nothing; his labels let a viewer place themselves in under a second.
 - **ONE thick curved red arrow** pointing at the beat that matters. A Union Jack and a pale grey landmark silhouette are good UK furniture.
 - **Numbers: label plates carry WORDS/percentages only; the single £ figure lives in the red box.** This sidesteps the model's multi-number scrambling entirely.
@@ -23,7 +25,7 @@ A YouTube thumbnail in bold 2D cartoon poster style on a pure white background, 
 ```
 
 ### Generating it
-`python3 gen_images_api.py <prompts> <out> --slug X --thumbnail --anchors Monkey.webp` — **`--thumbnail` now defaults to this packed-white mode.** Pass `--dark` only for a deliberate v3 dark thumbnail. The validator follows the flag, so the two no longer fight each other.
+`python3 gen_images_api.py <prompts> <out> --slug X --thumbnail --anchors Monkey.webp` — **`--thumbnail` is packed-white v4 and nothing else.** `--dark` was **retired on 24 Dec 2026** and now aborts the run with an explanatory error; `DARK_LINE`/`DARK_TEXT_LINE` are deleted from the generator. There is no supported way to produce a v3 dark thumbnail.
 
 **Pro still occasionally drops a small word from a text string** (it rendered "COMPARED THE UK?" instead of "COMPARED TO THE UK?"). **READ every rendered word before shipping and re-roll on a typo** — a clean exit code is not a check.
 
@@ -32,7 +34,21 @@ The live thumbnail must be the Drive file named **exactly `thumbnail`**. Every o
 
 ---
 
-## v3 (dark full-bleed) — superseded 15 Dec 2026, kept for reference
+## v3 (dark full-bleed) — ⛔ RETIRED 24 Dec 2026. DO NOT USE. Kept only as a record.
+
+**Everything below this line is dead.** The generator can no longer produce it (`--dark` aborts),
+and no new thumbnail may use it. It is retained because two live videos still carry v3 artwork
+and because the reasoning below explains how the channel got there.
+
+**Why it was retired:** Sham laid our thumbnails beside Wealth Logic's and the v3 ones were
+visibly the odd ones out — dark grounds, an enormous Monkey head, and unlabelled clip-art where
+Wealth Logic packs labelled, recognisable objects. The v4 salary thumbnail (`ELNNdlxXkyY`) hit
+the target through the identical pipeline, so the template was the variable, not the renderer.
+The "white vanishes against YouTube's white feed" claim below was inferred from 1.3–2.7% CTR
+measured at near-zero impressions and never had the evidence to support it.
+
+⚠️ The dark-background rule stated below is the OPPOSITE of the current standard. Read nothing
+here as instruction.
 
 ## The one template — use it verbatim (Sham-approved, 30 Oct 2026)
 

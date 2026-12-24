@@ -170,7 +170,9 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 - **Scene = one visual beat.** Word count varies 5–29 — no fixed target. Numbered items (`One:`, `Option two:`) always start a new scene. Never split mid-thought for word count.
 
 ### Thumbnails
-- **Standard v4 — PACKED-WHITE Wealth Logic layout is the DEFAULT** (Sham, 15 Dec 2026). `gen_images_api.py --thumbnail` defaults to it; `--dark` opts back into v3. Full template: the seo-thumbnail skill's `PROMPTS.md` (v4 section).
+- **Standard v4 — PACKED-WHITE Wealth Logic layout is the ONLY layout** (Sham, 15 Dec 2026; v3 retired 24 Dec 2026). `gen_images_api.py --thumbnail` produces it and nothing else — **`--dark` now aborts** and `DARK_LINE` is deleted. Full template: `mf-5-seo`'s `PROMPTS.md` (v4 section).
+- **⛔ MONKEY NEVER EXCEEDS ONE THIRD OF THE FRAME WIDTH** (24 Dec 2026), drawn waist-up so the suit and gold 'M' read; the head alone stays under a quarter of the frame height. A giant Monkey head was the shared fault of both retired v3 thumbnails.
+- **⛔ THE OTHER TWO THIRDS MUST CARRY REAL WORDS OR NUMBERS** (24 Dec 2026) on large, recognisable objects from the episode's subject — price tags, SOLD signs, labelled plates, named chart stages. A viewer should read three or four concrete facts before the title. Generic unlabelled clip-art (toy house, bare coin pile, empty jar) is a failed thumbnail. Wealth Logic's density, not their repetition, is what works.
 - **The non-negotiables, whatever the colour:** no empty background of any colour · text large enough to read at thumbnail size · any ranking/comparison device drawn with REAL LABELS AND NUMBERS, never generic silhouettes.
 - **Never spoil the verdict** on a comparison thumbnail — pose the question, don't answer it.
 - **READ every rendered word before shipping.** Pro drops small words from text strings; re-roll on a typo.

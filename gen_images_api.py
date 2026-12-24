@@ -17,8 +17,9 @@ Usage:
   python3 gen_images_api.py <prompts_file> <out_dir> --slug salary --aspect 16:9 \
       [--model gemini-2.5-flash-image] [--anchors Monkey-mascot.webp,Sarah.webp] \
       [--thumbnail]  (prompt file -> thumbnail.jpg, forces Pro + 16:9;
-                      defaults to the v4 PACKED-WHITE Wealth Logic layout.
-                      add --dark for the old v3 full-bleed dark look)
+                      always the v4 PACKED-WHITE Wealth Logic layout.
+                      v3 dark was RETIRED 24 Dec 2026 — there is no longer
+                      any way to produce it; --dark now aborts.)
 
 Prompts file = the 04-image-prompts.txt / short-image-prompts.txt format:
 an optional header, a '===' divider, then one blank-line-separated prompt per scene,
@@ -47,18 +48,13 @@ TEXT_LINE=("TEXT STYLE: any text, words, numbers, labels or arrows written on th
 MONKEY_LINE=("MASCOT CONSISTENCY: whenever the Monkey appears, it ALWAYS wears its signature bright GREEN business suit "
              "with a matching green tie and a gold 'M' lapel badge, exactly matching the reference image. "
              "NEVER change the suit to grey, blue, brown or any other colour.")
-# v3 THUMBNAIL standard (26 Nov 2026) is a FULL-BLEED DARK background. WHITE_LINE/TEXT_LINE above
-# are written for white scene art and directly contradict it — sending WHITE_LINE on a thumbnail
-# tells the model "pure white background" while validate(dark=True) re-rolls anything light, so the
-# two fight each other and burn Pro re-rolls. Use these instead in thumbnail mode.
-DARK_LINE=("Full-bleed DARK saturated background (deep navy, charcoal, teal, maroon or purple) that fills the entire "
-           "frame edge to edge. NEVER a white, light or pale background — it must read dark at thumbnail size. "
-           "No whiteboard object, no frame, no border, no outline box and no rounded corners: "
-           "the artwork bleeds straight to all four edges.")
-DARK_TEXT_LINE=("TEXT STYLE: all on-canvas text is bold condensed sans-serif BLOCK CAPITALS in a SINGLE solid colour — "
-                "WHITE on the dark background, or WHITE inside a solid BRIGHT RED highlight box for the punch line. "
-                "NEVER black text (invisible on dark), never multicoloured, rainbow or per-letter-different-colour "
-                "lettering, no outline or glow. Keep all lettering clean, huge and legible at small sizes.")
+# v3 (FULL-BLEED DARK) WAS RETIRED 24 Dec 2026 — DARK_LINE/DARK_TEXT_LINE deliberately deleted.
+# Why: Sham put our thumbnails beside Wealth Logic's and the dark ones were the odd ones out.
+# Both v3 thumbnails still live (Rent vs Buy xMNH7IbnieQ, Cash ISA lB5opl7lE_w) shared the same
+# two faults — a Monkey head filling ~45% of the frame, and two pieces of unlabelled clip-art in
+# the space Wealth Logic packs with labelled, recognisable objects. The white v4 salary thumbnail
+# (ELNNdlxXkyY) hit the target with the identical pipeline, so the variable was the template, not
+# the renderer. Keeping --dark selectable meant it kept getting chosen, so the option is gone.
 # LIGHT thumbnail mode (--thumbnail --light), added 15 Dec 2026 after viewing the actual
 # thumbnails of the two biggest performers on our topic: Wealth Logic's 640k salary-ranking
 # winner is WHITE-background, while Damien's 477k UK version of the SAME topic is dark with
@@ -70,7 +66,18 @@ LIGHT_LINE=("Pure flat #FFFFFF white background, but the frame is PACKED edge to
             "the character running floor-to-ceiling on one side, and an illustrated band across the bottom, so almost "
             "no empty white shows. Leave NO large bare areas of background anywhere. "
             "No whiteboard object, no frame, no border, no outline box and no rounded corners: "
-            "the artwork bleeds straight to all four edges.")
+            "the artwork bleeds straight to all four edges. "
+            # The two rules below were added 24 Dec 2026 after Sham compared our thumbnails with
+            # Wealth Logic's. They are the only two differences that mattered on inspection.
+            "MONKEY SIZE — HARD RULE: Monkey occupies AT MOST the left or right ONE THIRD of the frame width, "
+            "drawn from roughly the waist up so the suit and the gold 'M' badge are visible. NEVER a giant head "
+            "or face filling half the frame — the head alone must stay under a quarter of the frame height. "
+            "SUBJECT DENSITY — HARD RULE: the remaining TWO THIRDS is filled with large, specific, RECOGNISABLE "
+            "objects drawn from the episode's own subject, and those objects CARRY REAL WORDS OR NUMBERS on them — "
+            "price tags, signs, labelled plates, figures on banknote stacks, named stages on a chart. "
+            "A viewer must be able to read three or four concrete facts from the picture before reading the title. "
+            "NEVER generic unlabelled clip-art (a plain toy house, a bare coin pile, an empty jar) and never a "
+            "mostly-empty area beside the character.")
 LIGHT_TEXT_LINE=("TEXT STYLE: all on-canvas text is MASSIVE bold condensed sans-serif BLOCK CAPITALS (Impact/Anton-style "
                  "poster type) filling roughly the top 45% of the frame edge to edge. The setup line is SOLID BLACK; "
                  "the punch line is WHITE inside a SOLID BRIGHT RED highlight rectangle. "
@@ -104,19 +111,18 @@ def whiten(im, thresh=234):
     f=((mn[band]-lo)/(thresh-lo))[:,None]; out[band]=a[band]*(1-f)+255.0*f
     return Image.fromarray(np.clip(out,0,255).astype('uint8'))
 
-def validate(im, aspect, dark=False, light=False):
+def validate(im, aspect, light=False):
     """Return (ok, reason). Re-roll only on hard failures: wrong orientation/aspect,
     or a background that is wrong for the mode.
 
-    dark=False (scene art, white background): re-roll on a PERVASIVE grey wash (even the
+    light=False (scene art, white background): re-roll on a PERVASIVE grey wash (even the
     whitest corner is tinted). Mild tint is left to the save-whiten pass, so good images
     (e.g. content near a corner) still pass.
 
-    dark=True (v3 THUMBNAIL, full-bleed dark background): the check is INVERTED. A dark
-    thumbnail legitimately has dark corners, so the grey-wash rule would reject every
-    correct image — it burned 3 Pro re-rolls on the S&P 500 thumbnail (27 Nov 2026) before
-    this was fixed. Instead, re-roll when the model has reverted to a WHITE/light
-    background, which is the real v3 failure mode and the channel's proven CTR killer."""
+    light=True (v4 THUMBNAIL, packed white): permissive, because a packed thumbnail
+    legitimately has artwork in its corners. Only the real failure mode is caught — the
+    model drifting back to a dark background. The old dark=True branch went with v3 on
+    24 Dec 2026."""
     w,h=im.size
     ratio=max(w,h)/min(w,h)
     if abs(w-h) < 0.08*max(w,h):  return False, f'square {w}x{h}'
@@ -126,27 +132,21 @@ def validate(im, aspect, dark=False, light=False):
     a=np.asarray(im.convert('RGB'))
     corners=[a[:40,:40],a[:40,-40:],a[-40:,:40],a[-40:,-40:]]
     mins=[int(c.reshape(-1,3).mean(0).min()) for c in corners]
-    if dark:
-        # Every corner must be genuinely dark; if the lightest corner is bright the
-        # background is white/light -> wrong standard, re-roll.
-        if max(mins) > 150:
-            return False, f'background not dark (v3 requires full-bleed dark) corners min={mins}'
-        return True, 'ok'
     if light:
         # Deliberately permissive: a PACKED white thumbnail legitimately has artwork
         # running into its corners, so the scene-art grey-wash rule below would re-roll
-        # good images. Only catch the real failure mode — the model reverting to the
-        # dark v3 look when a white one was asked for.
+        # good images. Only catch the real failure mode — the model drifting to a dark
+        # background when the packed-white v4 layout was asked for.
         if max(mins) < 150:
-            return False, f'background not light (--light asked for white) corners min={mins}'
+            return False, f'background not light (v4 requires packed white) corners min={mins}'
         return True, 'ok'
     if max(mins) < 232:           # whitest corner still tinted -> pervasive wash
         return False, f'pervasive grey wash corners min={mins}'
     return True, 'ok'
 
-def gen_one(prompt, aspect, model, anchor_parts, retries=2, dark=False, light=False):
-    bg_line  = LIGHT_LINE      if light else (DARK_LINE      if dark else WHITE_LINE)
-    txt_line = LIGHT_TEXT_LINE if light else (DARK_TEXT_LINE if dark else TEXT_LINE)
+def gen_one(prompt, aspect, model, anchor_parts, retries=2, light=False):
+    bg_line  = LIGHT_LINE      if light else WHITE_LINE
+    txt_line = LIGHT_TEXT_LINE if light else TEXT_LINE
     body_parts=[{"text": prompt+"\n\n"+bg_line+"\n"+MONEY_LINE+"\n"+txt_line+"\n"+MONKEY_LINE}]+anchor_parts
     payload={"contents":[{"parts":body_parts}],
              "generationConfig":{"responseModalities":["IMAGE"],
@@ -164,14 +164,14 @@ def gen_one(prompt, aspect, model, anchor_parts, retries=2, dark=False, light=Fa
             if attempt<retries: continue
             raise RuntimeError('no image in response')
         im=Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGB')
-        ok,reason=validate(im, aspect, dark=dark, light=light)
+        ok,reason=validate(im, aspect, light=light)
         if ok:
-            # whiten() flattens near-white to pure #FFFFFF — right for white-background
-            # scene art, meaningless (and wrong in principle) on a dark v3 thumbnail.
-            return (im if dark else whiten(im)), attempt
+            # whiten() flattens near-white to pure #FFFFFF — correct for both white scene
+            # art and the packed-white v4 thumbnail, which is now the only thumbnail mode.
+            return whiten(im), attempt
         print(f'      re-roll ({reason})')
     # final attempt failed validation -> return last, flag
-    return (im if dark else whiten(im)), -1
+    return whiten(im), -1
 
 def parse_prompts(path):
     txt=open(path,encoding='utf-8').read()
@@ -188,10 +188,10 @@ def main():
     ap.add_argument('--anchors',default='Monkey.webp')
     ap.add_argument('--suffix',default='')   # e.g. _short
     ap.add_argument('--thumbnail',action='store_true')
-    # Thumbnail background. v4 (Sham, 15 Dec 2026): the PACKED-WHITE Wealth Logic
-    # layout is the DEFAULT, so --thumbnail alone now produces it. --dark opts back
-    # into the old v3 full-bleed dark look for a specific episode. --light is kept
-    # as an accepted no-op so older commands/notes don't break.
+    # Thumbnail background. v4 (Sham, 15 Dec 2026) is the PACKED-WHITE Wealth Logic
+    # layout, and since 24 Dec 2026 it is the ONLY one — v3 dark is retired. --dark is
+    # still accepted purely so an old command ABORTS LOUDLY instead of silently
+    # producing a v4 thumbnail its author did not expect. --light is a no-op (default).
     ap.add_argument('--dark',action='store_true')
     ap.add_argument('--light',action='store_true')
     ap.add_argument('--only',default='')      # comma scene numbers to (re)gen only
@@ -200,6 +200,10 @@ def main():
     ap.add_argument('--sleep',type=float,default=1.0)  # seconds between batches
     ap.add_argument('--batch',type=int,default=25)     # pause every N images
     a=ap.parse_args()
+    if a.dark:
+        ap.error('--dark was retired on 24 Dec 2026: the v3 full-bleed dark thumbnail no '
+                 'longer exists. Packed-white v4 (the Wealth Logic layout) is the only '
+                 'thumbnail standard. Re-run without --dark.')
     # Start clean: wipe the output dir so stale images from a PREVIOUS episode
     # cannot be swept up by a downstream glob/upload (this reused scratchpad dir
     # once mixed last episode's _mortgage frames into a new run). Skip the wipe
@@ -216,7 +220,7 @@ def main():
     # what will ACTUALLY be used (the banner used to print the unused Flash default).
     print(f'{len(anchors)} anchor(s); model={PRO if a.thumbnail else a.model}; '
           f'aspect={"16:9" if a.thumbnail else a.aspect}'
-          f'{("; dark-background validation (v3)" if a.dark else "; packed-white validation (v4 Wealth Logic default)") if a.thumbnail else ""}')
+          f'{"; packed-white validation (v4 Wealth Logic layout — the only thumbnail standard)" if a.thumbnail else ""}')
     if a.thumbnail:
         # Accept EITHER a single prompt or a numbered multi-prompt file, so a set of
         # Test & Compare variants can be generated in one run. The whole file used to be
@@ -228,7 +232,7 @@ def main():
         if len(prompts)<2:
             prompts=[open(a.prompts,encoding='utf-8').read().strip()]
         for i,prompt in enumerate(prompts,1):
-            im,att=gen_one(prompt,'16:9',PRO,anchors,dark=a.dark,light=not a.dark)
+            im,att=gen_one(prompt,'16:9',PRO,anchors,light=True)
             name='thumbnail.jpg' if i==1 else f'thumbnail-{i}.jpg'
             p=os.path.join(a.out_dir,name); im.save(p,quality=92)
             print(f'{name} -> {p} ({im.size}) {"OK" if att>=0 else "VALIDATION FAILED - review"}')
