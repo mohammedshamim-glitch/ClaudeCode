@@ -72,3 +72,22 @@ In every chain that can be dated, someone else was there first — usually a UK 
      UK Finance Simplified's *wealth* ranking did 484,453 in the UK.
    - Doctrine 1's hostility to "X vs Y — The Real Math" — their single
      biggest video is a UK car-leasing real-maths comparison.
+
+---
+
+## Wealth Logic publishes ZERO Shorts (verified 24 Dec 2026)
+
+Sham pushed back on the idea that a missing Short explained a slow long-form start, and he was
+right on the fact: a vidIQ pull of `UCZ-H-n8fa7NqReTRKe7ByEg` with `videoFormat: short` returns
+an **empty list**. They are long-form only — 13 to 21 minutes — and their top videos run from
+300k to 1.62M views.
+
+**Do not read this as "Shorts don't matter for us."** Both things are true at once:
+- Wealth Logic is an established channel with the subscriber base and topical authority to earn
+  Browse and Suggested distribution on a long-form alone.
+- On OUR channel, 15 subs and Browse ≈ 0, the biggest video is a Short (`Qp_CvYDJamg`, 2,106)
+  while long-forms sit at 6–47.
+
+So their no-Shorts model is a *consequence* of already having distribution, not the cause of it.
+Copying it directly does not transfer, the same way the verbatim title translations did not.
+This bears on Doctrine 5 — flag it to Sham, do not change doctrine on it unilaterally.
