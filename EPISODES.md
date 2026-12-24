@@ -169,3 +169,17 @@ with the new `Monkey-bust.png` anchor. Monkey's thumb covers the "1" so the shee
 rather than "YEAR 10". This was flagged to Sham and he chose to keep it. **Do not re-roll it and do
 not raise it again at upload.** The earlier clean version is kept as `thumbnail-variant-approved-24dec`
 if he ever changes his mind.
+
+### Solar episode — Stage 3 brief (settled 24 Dec 2026)
+**Format: ONE HOUSEHOLD**, following the Wealth Logic source structure, per Sham's standing
+instruction. Not a two-neighbour comparison. One named character max (roster: Emma, Tom, Sarah,
+James, Aisha — never Emma + Sarah together).
+- Source to follow as a blueprint: Wealth Logic `wkEIyR8bd90`, "What Happens To Your Solar Panels
+  After 10 Years?" (311k in 2 weeks). Save the transcript as
+  `00-source-transcript-wealth-logic-original.txt` BEFORE writing.
+- ⚠️ `gemini-2.5-flash` is retired for new users — the transcript call must use `gemini-3.5-flash`.
+- Verified figures to use: system ~£7,600 (EST; their myths page says £6,100), install costs down 7%
+  in 2025/26 (DESNZ), payback 9–12 years, inverter ~£800 at 10–12 years, realistic SEG 12–13p/kWh
+  (40p headline needs you to buy from that supplier; floor 3–4p). **The £10,000 in the 23 Dec
+  kickoff draft is WRONG.**
+- Grand Payoff: at year 10 the owner has roughly broken even — then is handed the ~£800 inverter bill.
