@@ -213,3 +213,20 @@ sped up by rule. Drive: 1ScciO7QS8eZglpCpun5048-8v-wQBV2n. Chunk WAVs preserved 
 ⚠️ **Doc inconsistency worth fixing:** `mf-2-script`'s STRUCTURE.md still says 1,900–2,100 words is
 "14–16 min at ~130 wpm", but the real ceiling is 170 wpm, which puts 2,000 words at ~12 min. Every episode
 will land ~3 minutes under what the script spec claims. Raised with Sham, not yet changed.
+
+**Stage 6 DONE (24 Dec 2026).** aeneas forced alignment ran clean on python3.11 — **128 CSV rows == 128
+clean-script paragraphs == 128 image prompts**, total 744.68s against 744.77s of audio, scene durations
+2.08–11.32s. CSV: 1lfhIUV7c2WnOhG0QYqxkpc5QZ65AzqgO. SEO package `06-seo-metadata.txt`
+(1s3bfH3KJUGKbSOvovFdqcOE-0et78Ap6): 574-word description opening on the exact-match phrase "solar panels
+uk", 14 chapters from REAL timings (not word-count estimates), 12 tags, 3 hashtags, pinned comment and
+community post. Playlist topic is **property** (house subject → Property, Cars & Tax + The Real Math).
+**Short NOT built** — asked Sham first per the standing rule.
+
+**Doc correction (24 Dec 2026).** `mf-2-script/references/STRUCTURE.md` and its `SKILL.md` claimed
+1,900–2,100 words = "14–16 min at ~130 wpm". The real TTS ceiling is 170 wpm, so 2,000 words is ~11:45.
+Corrected both, with a warning block telling future sessions NOT to pad a script to chase runtime. Evidence
+used: our own long-forms — strong retainers cluster at 11–13 min (PCP 13:03 at 63%, Annuity 11:13 at 61%),
+median long-form 11:21, and both retention failures (SpaceX 13:38 at 9%, Day Trader 11:46 at 7.7%) sit
+mid-range, so length was never the cause. Honest caveat recorded: on absolute WATCH TIME longer still wins
+(PCP 8.2 min, Rent vs Buy 15:33 at 51% = 7.9 min), so the case for ~12 min rests on retention percentage,
+which is what drives YouTube's push — not on minutes watched.

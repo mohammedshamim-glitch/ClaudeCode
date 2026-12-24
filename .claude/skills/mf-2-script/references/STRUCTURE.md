@@ -12,7 +12,14 @@ If the answer ever dips to "maybe not" — they're gone. The script must be desi
 
 ## The Blueprint
 
-Target: **1,900–2,100 words** | **14–16 minutes** | Pure narration, no visual cues
+Target: **1,900–2,100 words** | **~11–12 minutes** | Pure narration, no visual cues
+
+> ⚠️ **Runtime is set by the TTS pace ceiling, not by a reading speed.** `run_tts.py` enforces
+> `ABSOLUTE_WPM_CEILING = 170`, so 2,000 words lands at roughly 11:45, NOT the 14–16 minutes this
+> file claimed until 24 Dec 2026. Corrected against a real render: the solar episode's 2,098 words
+> came out at 12:24 / 169.0 wpm. **Do not pad a script to chase a longer runtime** — our own
+> retention data puts every strong episode at 11–13 minutes (PCP 13:03 at 63%, Annuity 11:13 at 61%),
+> and the slow sections padding creates are what leak viewers in the first 10%.
 
 ---
 
@@ -159,12 +166,12 @@ The viewer just received real value. Now — and only now — is the moment to a
 
 | Section | Name | Words | Time |
 |---|---|---|---|
-| 0 | Hook | ~100 | 0:00–0:45 |
-| 1 | The Problem | ~250 | 0:45–2:30 |
-| 2 | Foundation | ~300 | 2:30–4:45 |
-| 3 | Core Content | ~850 | 4:45–11:15 |
-| 4 | Takeaways | ~350 | 11:15–13:50 |
-| 5 | CTA & Sign-Off | ~150 | 13:50–15:00 |
-| **Total** | | **~2,000** | **~15:00** |
+| 0 | Hook | ~100 | 0:00–0:35 |
+| 1 | The Problem | ~250 | 0:35–2:05 |
+| 2 | Foundation | ~300 | 2:05–3:50 |
+| 3 | Core Content | ~850 | 3:50–8:50 |
+| 4 | Takeaways | ~350 | 8:50–10:55 |
+| 5 | CTA & Sign-Off | ~150 | 10:55–11:45 |
+| **Total** | | **~2,000** | **~11:45** |
 
 Reach 1,900–2,100 with deeper monetary examples, analogies, and specific actionable steps in Sections 2–3. Never pad with filler — every extra word must add value.

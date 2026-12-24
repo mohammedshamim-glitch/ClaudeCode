@@ -138,7 +138,7 @@ Read the full script aloud. Cut anything you wouldn't say in conversation. Check
 
 | Spec | Requirement |
 |---|---|
-| Length | 1,900–2,100 words (14–16 min at ~130 wpm) |
+| Length | 1,900–2,100 words (~11–12 min at the 170 wpm TTS ceiling — see STRUCTURE.md) |
 | Format | Pure narration — no visual cues, no stage directions, no timestamps |
 | Tone | Storytelling-led, conversational, punchy |
 | Monkey theme | Light — 1–2 moments max, never forced |
