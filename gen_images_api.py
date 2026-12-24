@@ -31,6 +31,23 @@ import numpy as np
 
 TOKEN='/home/user/ClaudeCode/token.json'
 CHAR_REF_FOLDER='1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps'  # Character References
+# Written descriptions of the five fixed characters, read off their reference artwork on 24 Dec 2026.
+# The reference IMAGE alone is only an influence: labelling the anchors stopped James being drawn as
+# Tom, but Tom still lost his teal overshirt in the next roll. Monkey is the one character that holds
+# reliably, and the reason is that MONKEY_LINE also DESCRIBES him in words. These give the humans the
+# same belt-and-braces, so the text and the picture say the same thing.
+CHAR_LOOKS={
+ 'Tom':   'a white man with short brown hair and a short brown beard, in an open teal-blue shirt over a '
+          'blue t-shirt, dark blue jeans and brown shoes.',
+ 'Emma':  'a white woman with long wavy blonde hair, in a navy blazer over a mustard-orange top, a long '
+          'dark green skirt and brown ankle boots.',
+ 'Sarah': 'a woman with long wavy dark brown hair, in a coral cardigan over a mustard top, teal trousers '
+          'and brown ankle boots.',
+ 'Aisha': 'a Black woman with shoulder-length dark curly hair, in a navy blazer over a pale blue striped '
+          'shirt, olive-green trousers and brown shoes.',
+ 'James': 'a white man with short dark hair and a short brown beard, in a grey hooded sweatshirt, blue '
+          'jeans and white trainers.',
+}
 FLASH='gemini-2.5-flash-image'
 PRO='gemini-3-pro-image'
 WHITE_LINE=("Pure flat #FFFFFF white background that fills the entire frame edge to edge, "
@@ -279,10 +296,12 @@ def main():
         nm=nm.strip()
         mime,b64=load_anchor_b64(nm,at)
         who=os.path.splitext(nm)[0].split('-')[0]
+        look=CHAR_LOOKS.get(who,'')
         anchors.append({"text":
             f"The next image is the character reference for {who}. Whenever {who} appears in the scene, "
             f"draw {who} to match this reference exactly — same face, hair, build, clothing and colours. "
-            f"Do not invent a different-looking {who}."})
+            + (f"{who} is {look} " if look else "")
+            + f"Do not invent a different-looking {who}, and never give {who} another character's clothes."})
         anchors.append({"inline_data":{"mime_type":mime,"data":b64}})
     # --thumbnail always runs on Pro at 16:9 regardless of --model/--aspect, so report
     # what will ACTUALLY be used (the banner used to print the unused Flash default).

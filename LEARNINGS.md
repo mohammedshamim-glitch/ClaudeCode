@@ -723,3 +723,19 @@ added a "12-13p" disc carried over from a different scene. `NO_INVENT_LINE` now 
 the words and numbers the scene asks for. After the fix both invented items were gone from scene 1 and
 the 12-13p disc from scene 44. **It is a reduction, not a cure** — scene 44 still put £7,600 on the
 meter. Check any frame whose number a viewer could act on.
+
+**What a reference image actually buys you (measured 24 Dec 2026).** The five reference files were
+downloaded and compared side by side against the renders, rather than assumed. Findings:
+
+- A reference image is a **strong influence, not a lock**. It is never ignored, but single garments
+  drift between rolls.
+- **Monkey is the reliable one because he is described in WORDS as well** (`MONKEY_LINE`). The humans
+  had only a picture, which is why they drifted. `CHAR_LOOKS` now gives each of the five a written
+  description, read off their own artwork, injected beside their anchor.
+- Measured before/after on the same two scenes: Tom lost his teal overshirt with the label alone and
+  **got it back once the description was added**; James matched his reference exactly on both rolls
+  after labelling. Emma still came back in a coral blazer instead of navy while her hair, skirt and
+  boots were right — so expect roughly one wrong garment colour in a handful of character frames.
+- **Correction to an earlier claim in this session:** the first unlabelled sample was described as Tom
+  and Emma not matching their references. That was wrong — checked against the files, both matched;
+  only James was wrong, drawn in Tom's clothes. The bug was narrower than first reported.
