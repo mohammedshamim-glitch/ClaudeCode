@@ -670,7 +670,7 @@ open happy grin.** That one change did more for consistency than every wording f
    small, and the second was worse than the first. Pro (`gemini-3-pro-image`, 11p) matched the reference
    immediately. **For the ANCHOR image specifically, always use Pro** — every other image inherits it,
    so it is the one frame where 11p vs 3p is irrelevant.
-5. Crop the bust 3x from the Pro render, upload both as `Monkey-v2-bust.png` / `Monkey-v2.png`, and make
+5. Crop the bust 3x from the Pro render, upload both as `Monkey-bust.png` / `Monkey.png`, and make
    them the `--anchors` default.
 
 ## Expression words in a scene prompt override the mascot's face (24 Dec 2026)

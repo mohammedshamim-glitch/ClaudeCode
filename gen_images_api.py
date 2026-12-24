@@ -15,7 +15,7 @@ Batches of 10 then sleeps 60s (rate limits).
 
 Usage:
   python3 gen_images_api.py <prompts_file> <out_dir> --slug salary --aspect 16:9 \
-      [--model gemini-2.5-flash-image] [--anchors Monkey-v2-bust.png,Monkey-v2.png,Sarah.webp] \
+      [--model gemini-2.5-flash-image] [--anchors Monkey-bust.png,Monkey.png,Sarah.webp] \
       [--thumbnail]  (prompt file -> thumbnail.jpg, forces Pro + 16:9;
                       always the v4 PACKED-WHITE Wealth Logic layout.
                       v3 dark was RETIRED 24 Dec 2026 — there is no longer
@@ -242,7 +242,7 @@ def main():
     ap.add_argument('--slug',required=True)
     ap.add_argument('--aspect',default='16:9',choices=['16:9','9:16'])
     ap.add_argument('--model',default=FLASH)
-    ap.add_argument('--anchors',default='Monkey-v2-bust.png,Monkey-v2.png')  # v2 = white eyes (24 Dec 2026)
+    ap.add_argument('--anchors',default='Monkey-bust.png,Monkey.png')  # v2 = white eyes (24 Dec 2026)
     ap.add_argument('--suffix',default='')   # e.g. _short
     ap.add_argument('--thumbnail',action='store_true')
     # Thumbnail background. v4 (Sham, 15 Dec 2026) is the PACKED-WHITE Wealth Logic
