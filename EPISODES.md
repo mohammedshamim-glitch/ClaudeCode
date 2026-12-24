@@ -230,3 +230,15 @@ median long-form 11:21, and both retention failures (SpaceX 13:38 at 9%, Day Tra
 mid-range, so length was never the cause. Honest caveat recorded: on absolute WATCH TIME longer still wins
 (PCP 8.2 min, Rent vs Buy 15:33 at 51% = 7.9 min), so the case for ~12 min rests on retention percentage,
 which is what drives YouTube's push — not on minutes watched.
+
+**Solar episode — Stage 4 images, split API/Flow (24 Dec 2026).** Folder
+`1VupaCjR5PstfVx5YJbej3Mu8anzIG8XY`, `Images` subfolder `1X1uzDs_JzI--65WSdKpR033NufG9uE5K`.
+**74 of 128 generated on the API (Flash) and uploaded**; scenes 1–66, 76, 89, 104–106, 108, 110–111.
+That covers **every Tom/Emma/James scene**, which were the ones at risk from the anchor bug.
+The run stopped twice on the Gemini spend-cap throttle and finally on **HTTP 402, prepayment credits
+depleted** — a funds problem, not a code fault. **Remaining 54 handed to Flow**:
+`04-image-prompts-REMAINING.txt` id `1Vss6PODofPKh73OP4jBlXr7h3-qHA8wI`, scenes 67-75, 77-88, 90-103,
+107, 109, 112-128, all Monkey-only, policy-swept clean. Its header was rewritten for a part-batch —
+the standard header tells Flow to rename images `001, 002, 003…` in order, which on a non-consecutive
+set would have silently desynced the whole video against the aeneas timings. NEXT: Flow images in,
+then Stage 7 assembly.
