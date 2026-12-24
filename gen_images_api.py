@@ -260,6 +260,7 @@ def main():
     ap.add_argument('--slug',required=True)
     ap.add_argument('--aspect',default='16:9',choices=['16:9','9:16'])
     ap.add_argument('--model',default=FLASH)
+    ap.add_argument('--redo',default='',help='scene numbers to regenerate even if the file exists')
     ap.add_argument('--anchors',default='Monkey.png')  # white-eyed anchor, redrawn 24 Dec 2026
     ap.add_argument('--suffix',default='')   # e.g. _short
     ap.add_argument('--thumbnail',action='store_true')
@@ -326,14 +327,21 @@ def main():
         return
     prompts=parse_prompts(a.prompts)
     only=set(int(x) for x in a.only.split(',') if x.strip()) if a.only else None
+    redo=set(int(x) for x in a.redo.split(',') if x.strip()) if a.redo else set()
     print(f'{len(prompts)} prompts')
     failed=[]
     for i,block in enumerate(prompts,1):
         n=int(re.match(r'^(\d+)',block).group(1))
         if only and n not in only: continue
-        im,att=gen_one(block,a.aspect,a.model,anchors)
         fn=f'{n:03d}{a.suffix or ("_"+a.slug)}.jpg'
-        p=os.path.join(a.out_dir,fn); im.save(p,quality=92)
+        p=os.path.join(a.out_dir,fn)
+        # Resume safety (24 Dec 2026). A 128-image run stopped halfway when the Gemini project hit its
+        # monthly spend cap. Re-running it would have regenerated — and re-charged for — every image
+        # already on disk. An existing file is now left alone unless --redo names its scene.
+        if os.path.exists(p) and n not in redo:
+            print(f'  {fn} already present - skipped'); continue
+        im,att=gen_one(block,a.aspect,a.model,anchors)
+        im.save(p,quality=92)
         flag='' if att>=0 else '  <-- VALIDATION FAILED, review'
         print(f'  {fn} {im.size}{flag}')
         if att<0: failed.append(n)
