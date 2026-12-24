@@ -236,6 +236,9 @@ def gen_one(prompt, aspect, model, anchor_parts, retries=6, light=False):
             # were nowhere near enough: a 128-image run died twice partway through. Back off properly
             # and the batch rides it out unattended. The hard cap ("has exceeded") cannot be waited
             # out, so that one still fails fast and says so.
+            if r.status_code==402:
+                raise RuntimeError('Gemini prepayment credits are DEPLETED - add funds at '
+                                   'https://aistudio.google.com/projects. Retrying will not help.')
             if r.status_code==429 and 'has exceeded' in r.text:
                 raise RuntimeError('Gemini project has EXCEEDED its monthly spend cap - raise it at '
                                    'https://aistudio.google.com/spend. Waiting will not clear this.')
