@@ -46,7 +46,7 @@ A YouTube thumbnail in bold 2D cartoon poster style on a pure white background, 
 ```
 
 ### Generating it
-`python3 gen_images_api.py <prompts> <out> --slug X --thumbnail --anchors Monkey.webp` — **`--thumbnail` is packed-white v4 and nothing else.** `--dark` was **retired on 24 Dec 2026** and now aborts the run with an explanatory error; `DARK_LINE`/`DARK_TEXT_LINE` are deleted from the generator. There is no supported way to produce a v3 dark thumbnail.
+`python3 gen_images_api.py <prompts> <out> --slug X --thumbnail --anchors Monkey-v2-bust.png,Monkey-v2.png` — **`--thumbnail` is packed-white v4 and nothing else.** `--dark` was **retired on 24 Dec 2026** and now aborts the run with an explanatory error; `DARK_LINE`/`DARK_TEXT_LINE` are deleted from the generator. There is no supported way to produce a v3 dark thumbnail.
 
 **Pro still occasionally drops a small word from a text string** (it rendered "COMPARED THE UK?" instead of "COMPARED TO THE UK?"). **READ every rendered word before shipping and re-roll on a typo** — a clean exit code is not a check.
 
@@ -135,7 +135,7 @@ Always one clear expression, matched to the topic's emotion. Never neutral.
 **The thumbnail is created by Sham in Flow.** Claude's only job is to write the prompt (`07-thumbnail-prompt.txt`) using the locked template above and hand it over. Do NOT generate the thumbnail via the API by default — same rule as scene images: API only if Sham explicitly asks in that message.
 
 When Sham makes it in Flow:
-1. **Attach `Monkey.webp`** (Character References folder `1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps`) as the reference image so the mascot stays on-model (green suit, M badge).
+1. **Attach `Monkey-v2-bust.png` AND `Monkey-v2.png`** — the white-eyed v2 anchor, bust FIRST (Character References folder `1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps`) as the reference image so the mascot stays on-model (green suit, M badge).
 2. **Set aspect ratio to 16:9.**
 3. If a sunburst/gradient sneaks in, add `no sunburst, no rays, no gradient, no comic-book background` to the avoid/negative box. (The locked template's "FULL-BLEED single DARK solid colour" opener both prevents the sunburst AND fixes the white-feed-vanish problem.)
 4. Save the finished thumbnail to the episode Drive folder named **`thumbnail`** so `upload_youtube.py` picks it up.
@@ -159,7 +159,7 @@ When Sham makes it in Flow:
 - [ ] Exactly ONE visual metaphor + ONE £ number + ONE red arrow
 - [ ] Clean simple background — NO background charts/graphs/grids/scattered symbols
 - [ ] £ only, no $/€; no company/person names; winner NOT spoiled
-- [ ] Flow reminder present (attach Monkey.webp, 16:9) where relevant
+- [ ] Flow reminder present (attach Monkey-v2-bust.png + Monkey-v2.png, 16:9) where relevant
 - [ ] No channel name or branding on the thumbnail
 
 ---

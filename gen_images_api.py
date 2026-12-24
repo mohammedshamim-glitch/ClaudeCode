@@ -15,7 +15,7 @@ Batches of 10 then sleeps 60s (rate limits).
 
 Usage:
   python3 gen_images_api.py <prompts_file> <out_dir> --slug salary --aspect 16:9 \
-      [--model gemini-2.5-flash-image] [--anchors Monkey-mascot.webp,Sarah.webp] \
+      [--model gemini-2.5-flash-image] [--anchors Monkey-v2-bust.png,Monkey-v2.png,Sarah.webp] \
       [--thumbnail]  (prompt file -> thumbnail.jpg, forces Pro + 16:9;
                       always the v4 PACKED-WHITE Wealth Logic layout.
                       v3 dark was RETIRED 24 Dec 2026 — there is no longer

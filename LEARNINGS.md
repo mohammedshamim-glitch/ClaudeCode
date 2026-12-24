@@ -694,3 +694,11 @@ furrows even with a calm adjective. That is acceptable — it is a frown, not a 
 rendered as **`£32.69p`**, which is nonsense. Any episode quoting a unit price hits this — energy, fuel,
 mobile data. `MONEY_LINE` now states that a trailing `p` means pence and must never also take a `£`,
 and that money figures are copied exactly as the scene states them. Verified on two scenes.
+
+**Cleanup (24 Dec 2026).** Before trashing the old anchors, the repo was grepped for live references —
+`mf-5-seo/references/PROMPTS.md` named `Monkey.webp` in three places (the thumbnail command, the Flow
+attach step and the checklist) and `gen_images_api.py`'s docstring named `Monkey-mascot.webp`. All were
+repointed at the v2 pair first; deleting first would have left the thumbnail workflow pointing at a file
+that no longer existed. `Monkey.webp`, `Monkey-bust.png` and `Monkey-eyes-ref.png` are now in Drive trash
+(recoverable to ~23 Jan 2027). References in `EPISODES.md` were deliberately left alone — they are the
+historical record of what each past episode was actually built with.
