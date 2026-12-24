@@ -45,9 +45,27 @@ TEXT_LINE=("TEXT STYLE: any text, words, numbers, labels or arrows written on th
            "per-letter-different-colour lettering (it looks gimmicky and childish). Keep all lettering clean, consistent and legible.")
 # Flash holds a reference image loosely, so reinforce the mascot outfit in TEXT too (where Flash listens
 # reliably) — otherwise the green suit drifts to other colours, esp. in multi-anchor / unusual-pose scenes.
-MONKEY_LINE=("MASCOT CONSISTENCY: whenever the Monkey appears, it ALWAYS wears its signature bright GREEN business suit "
-             "with a matching green tie and a gold 'M' lapel badge, exactly matching the reference image. "
-             "NEVER change the suit to grey, blue, brown or any other colour.")
+# MASCOT LOCK. Rewritten 24 Dec 2026: Sham spotted that Monkey looked like a different character
+# in every thumbnail. The anchor image WAS being sent — the fault was that this line pinned only the
+# SUIT COLOUR, while the thumbnail template told the model "bold 2D cartoon poster style ... clean
+# bold black line art", which is an instruction to RESTYLE him. Text beats a loosely-held reference,
+# so the face, fur, ears and rendering drifted on every roll. Fix: describe the canonical face, and
+# state explicitly that only pose and expression may change.
+MONKEY_LINE=("MASCOT CONSISTENCY — THE CHARACTER IS FIXED. Monkey is ONE specific recurring character and must be "
+             "drawn as the SAME character every single time, matching the reference image exactly. "
+             "FACE AND BUILD (never vary these): a rounded head with soft mid-brown fur, a broad pale tan muzzle and "
+             "a pale tan brow ridge, a small flat nose, dark almond-shaped eyes set fairly close together, thin dark "
+             "eyebrows, small rounded ears set low on the sides of the head, and a slim brown tail. Proportions are "
+             "those of a friendly cartoon adult, with a head roughly one fifth of his standing height — NEVER a "
+             "big-headed chibi or caricature. "
+             "COSTUME (never vary this): a mid sage-GREEN two-piece business suit with a matching green tie, a pale "
+             "collar, a single gold 'M' badge on his chest, and brown shoes. NEVER change the suit to grey, blue, "
+             "brown or any other colour, and never add a hat, glasses or other accessories. "
+             "RENDERING: keep the soft hand-drawn illustrated look of the reference — gentle shading and a warm "
+             "sketched line, NOT a hard flat vector or thick uniform black outline, and never a different art style "
+             "from the reference. "
+             "ONLY his pose and facial expression may change between images. His design, face, fur colour, costume "
+             "and drawing style may NOT.")
 # v3 (FULL-BLEED DARK) WAS RETIRED 24 Dec 2026 — DARK_LINE/DARK_TEXT_LINE deliberately deleted.
 # Why: Sham put our thumbnails beside Wealth Logic's and the dark ones were the odd ones out.
 # Both v3 thumbnails still live (Rent vs Buy xMNH7IbnieQ, Cash ISA lB5opl7lE_w) shared the same
@@ -77,7 +95,13 @@ LIGHT_LINE=("Pure flat #FFFFFF white background, but the frame is PACKED edge to
             "price tags, signs, labelled plates, figures on banknote stacks, named stages on a chart. "
             "A viewer must be able to read three or four concrete facts from the picture before reading the title. "
             "NEVER generic unlabelled clip-art (a plain toy house, a bare coin pile, an empty jar) and never a "
-            "mostly-empty area beside the character.")
+            "mostly-empty area beside the character. "
+            # Added 24 Dec 2026 (Sham): houses were running up behind the title on the rent-vs-buy roll.
+            "TEXT CLEARANCE — HARD RULE: every piece of lettering sits in its own clear space. NOTHING may overlap, "
+            "cross, touch or pass behind any text — not Monkey, not his head or hands, not a building, not an arrow, "
+            "not a flag, not a background silhouette. The type band across the top is reserved for type alone: all "
+            "illustration sits strictly BELOW it, and Monkey's head stops below the lettering. Every letter must be "
+            "fully readable with clean empty background directly behind it.")
 LIGHT_TEXT_LINE=("TEXT STYLE: all on-canvas text is MASSIVE bold condensed sans-serif BLOCK CAPITALS (Impact/Anton-style "
                  "poster type) filling roughly the top 45% of the frame edge to edge. The setup line is SOLID BLACK; "
                  "the punch line is WHITE inside a SOLID BRIGHT RED highlight rectangle. "

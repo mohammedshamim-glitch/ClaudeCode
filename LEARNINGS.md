@@ -540,3 +540,41 @@ Doctrine 3's instinct is right — the title should be the exact phrase people s
 phrase we have been choosing is the comparison, which has no volume. **Lead with the
 high-volume topic noun and put the comparison after it.** This is a plausible contributor to
 Search being only 19% of traffic while retention is a strength.
+
+---
+
+## The mascot drifted because our own prompt told it to restyle him
+
+Found 24 Dec 2026. Sham: *"you are not using the monkey character as the template it looks
+different in each image!!!"* He was right, and the cause was ours, not the model's.
+
+**The anchor was never the problem.** `--anchors Monkey.webp` was being passed and the file loads
+fine. The canonical reference is a **soft, hand-painted whiteboard illustration**: rounded head,
+soft mid-brown fur, broad pale tan muzzle and brow ridge, small low-set rounded ears, dark almond
+eyes, a gentle closed smile, a **muted sage-green** suit with green tie and a single gold 'M',
+brown shoes and a slim tail.
+
+**What overrode it:** the v4 thumbnail template opened with *"A YouTube thumbnail in bold 2D
+cartoon poster style"* and described Monkey as *"drawn large in clean bold black line art"*. Those
+are instructions to **re-draw him in a different style**, and a text instruction beats a loosely
+held reference image every time. `MONKEY_LINE` pinned only the suit COLOUR, so everything else —
+muzzle, brows, ears, fur tone, line weight, saturation — was free to drift on every roll. Three
+thumbnails, three different mascots.
+
+**Fix, three parts:**
+1. `MONKEY_LINE` rewritten to describe the canonical FACE and BUILD, to require the reference's
+   soft shaded rendering rather than flat vector art, and to state that **only pose and expression
+   may change**.
+2. The styling words were removed from the part of the template that describes *Monkey*. Styling
+   language now applies to the type and the background furniture only.
+3. `PROMPTS.md` carries the rule with the reason, so nobody re-adds "bold cartoon poster style" to
+   his description.
+
+**Second fault, same session:** Sham also asked that nothing overlap the text. The first rolls had
+terraced rooftops running up behind the title and Monkey's head crossing the red box. Fixed with a
+TEXT CLEARANCE rule in `LIGHT_LINE` plus an explicit band split in the prompt — type in the top
+35%, all artwork strictly below it.
+
+**General lesson: when a reference image and the prompt text disagree, the text wins.** If a
+generated character keeps drifting, do not blame the anchor or add more anchors — read the prompt
+for words that are quietly asking for a different style.
