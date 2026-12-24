@@ -578,3 +578,40 @@ TEXT CLEARANCE rule in `LIGHT_LINE` plus an explicit band split in the prompt �
 **General lesson: when a reference image and the prompt text disagree, the text wins.** If a
 generated character keeps drifting, do not blame the anchor or add more anchors — read the prompt
 for words that are quietly asking for a different style.
+
+---
+
+## Thumbnails: take Wealth Logic's COMPOSITION, never their art style
+
+Settled 24 Dec 2026 after getting it wrong mid-session.
+
+Sham asked for the Wealth Logic solar thumbnail (311k) replicated with Monkey in their host's
+place. Four attempts:
+
+| # | What it was | Verdict |
+|---|---|---|
+| 1 | White, two houses (SOLAR / NO SOLAR), labelled band, £7,600 price tag | Good, but a comparison — theirs is one house |
+| 2 | Their exact 3-line text, one house, calendar, meter with `?`, Union Jack | Close; flag queried |
+| 3 | **Same, flag removed** | ✅ **APPROVED** — "whatever you did here was correct" |
+| 4 | Flat vector, blue sky, clouds, grass, text beside Monkey | ❌ Rejected |
+
+**The mistake worth remembering.** Between 3 and 4 Sham said the thumbnails looked nothing like
+Wealth Logic. I diagnosed two causes in `gen_images_api.py` — the forced pure-white background and
+the reserved type band — and loosened both. I also concluded there was an unavoidable fork: their
+flat-vector house style versus our soft-painted Monkey reference, and that we would have to
+sacrifice one. **All of that was wrong.** Attempt 4 implemented it and he rejected it immediately;
+attempt 3, which has white, a reserved band, and the soft mascot, was the one he wanted.
+
+What he actually wants is **our Monkey, rendered to our reference, placed in their composition**:
+their three-line text block, their host position and pose, their labelled props, their one-house
+subject. Copying their *rendering* is precisely what makes the mascot look like a different
+character in every image — the thing he complains about most.
+
+**Two process lessons.**
+1. When the brief is "make it look like X", the thing to copy is layout, pose and props — not line
+   weight, palette or shading. Rendering is where brand identity lives.
+2. I changed shared template rules on my own reading of one complaint, and the change was wrong and
+   had to be reverted within the hour. A complaint about one image is evidence about that image.
+   Generate a corrected candidate and let him pick FIRST; only edit the template once a specific
+   output has been approved. Both loosenings are reverted and the settled state is commented in
+   `LIGHT_LINE` so it is not "improved" again.

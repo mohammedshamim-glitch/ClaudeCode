@@ -21,6 +21,24 @@ Why it changed: I pulled and VIEWED the actual thumbnails of the biggest perform
 - Say **"plain generic banknotes showing only a £ symbol and no portrait of any person"** or the model draws the monarch on them.
 - £ only, never $/€. No company/person names. Never spoil which option wins.
 
+### ✅ THE REFERENCE THUMBNAIL — match this (Sham-approved 24 Dec 2026)
+
+The solar episode's `thumbnail` in folder `1VupaCjR5PstfVx5YJbej3Mu8anzIG8XY` is the approved
+standard — *"this one what the best, whatever you did here was correct"*. Its prompt is that
+folder's `07-thumbnail-prompt.txt`. **Open both before writing a new thumbnail prompt.**
+
+What makes it right, in order of how easily each gets lost:
+1. **Pure white ground.** Not a sky-and-grass scene. Mid-session I decided white was why we did not
+   resemble Wealth Logic and allowed scene backgrounds; shown both, Sham picked white. Reverted.
+2. **Our Monkey, soft-shaded, matching the reference** — NOT redrawn in Wealth Logic's flat-vector
+   house style. **Copying their rendering is what makes the mascot look different every time**, which
+   is the single thing he objects to most. We take their *composition*, never their art style.
+3. **The type band is reserved** — three stacked lines, two black then one white-on-red, with all
+   artwork strictly below. Monkey's head finishes clear of the red box.
+4. **Monkey ≤ one third, waist-up**, holding a labelled prop (`YEAR 10`) and pointing at the subject.
+5. **The subject carries readable labels** — a calendar reading `10 YEARS`, a meter with a bold `?`.
+6. **No flag.**
+
 ### The v4 template (fill the `[CAPS]` slots)
 
 ```

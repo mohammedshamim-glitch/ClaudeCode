@@ -80,16 +80,17 @@ MONKEY_LINE=("MASCOT CONSISTENCY — THE CHARACTER IS FIXED. Monkey is ONE speci
 # the frame (huge type, character floor-to-ceiling, labelled illustration band) so almost no
 # bare white shows. WHITE_LINE/TEXT_LINE above are written for white SCENE art and are far too
 # mild for a thumbnail, so use these instead when generating a white-background thumbnail.
-# 24 Dec 2026: "pure flat white" and "floor-to-ceiling character" were both wrong, and both came
-# from us rather than from Wealth Logic. Their solar thumbnail (311k) is a SCENE — blue sky, clouds,
-# green grass — with the host waist-up beside the type, not a white cut-out. Sham: "the thumbnail
-# looks nothing like wealth logic". White stays the default because it suits chart/stack subjects,
-# but a simple illustrated setting is now allowed where the subject has a real place.
-LIGHT_LINE=("Light, bright background: flat #FFFFFF white by default, OR — where the prompt asks for one — a simple "
-            "flat illustrated outdoor setting (plain pale blue sky, a few simple white clouds, flat green grass or "
-            "hedges) with no photographic detail, no gradients and no texture. Either way the frame is PACKED edge "
-            "to edge — huge type across the top, the character waist-up on one side, and the subject filling the "
-            "rest — so almost no empty background shows. Leave NO large bare areas of background anywhere. "
+# SETTLED 24 Dec 2026 — do not "improve" this again without Sham saying so.
+# Midway through that session I decided white + a reserved type band was why our thumbnails did not
+# resemble Wealth Logic's, and loosened both (scene backgrounds; character allowed beside the type).
+# That was WRONG. Shown the two side by side Sham picked the white, soft-rendered, reserved-band
+# version: "this one what the best, whatever you did here was correct". Both loosenings are reverted.
+# The lesson: he wants OUR Monkey in THEIR composition, not their flat-vector art style. Copying
+# their rendering produces a different-looking mascot every time, which is the thing he objects to
+# most. Keep the white ground, the reserved type band, and MONKEY_LINE's soft-shaded lock.
+LIGHT_LINE=("Pure flat #FFFFFF white background, and the frame is PACKED edge to edge — huge type across the top, "
+            "the character waist-up on one side, and the subject filling the rest, so almost no empty white shows. "
+            "Leave NO large bare areas of background anywhere. "
             "No whiteboard object, no frame, no border, no outline box and no rounded corners: "
             "the artwork bleeds straight to all four edges. "
             # The two rules below were added 24 Dec 2026 after Sham compared our thumbnails with
@@ -106,15 +107,9 @@ LIGHT_LINE=("Light, bright background: flat #FFFFFF white by default, OR — whe
             # Added 24 Dec 2026 (Sham): houses were running up behind the title on the rent-vs-buy roll.
             "TEXT CLEARANCE — HARD RULE: every piece of lettering sits in its own clear space. NOTHING may overlap, "
             "cross, touch or pass behind any text — not Monkey, not his head or hands, not a building, not an arrow, "
-            "not a flag, not a background silhouette. Every letter must be fully readable with clean, plain "
-            "background directly behind it. "
-            # Corrected 24 Dec 2026: the first version of this rule said the top band was "reserved for type
-            # alone" with all art strictly below it. That is NOT what Sham asked for and it is not what Wealth
-            # Logic does — their host stands BESIDE the type at the same height. Reserving a full-width stripe
-            # pushed every subject into a shallow strip and was a main reason our thumbnails stopped matching.
-            "This does NOT mean the type needs a full-width stripe of its own: the character may stand BESIDE "
-            "the lettering at the same height, with the text set into the space next to him, as long as no part "
-            "of him crosses or sits behind a letter.")
+            "not a flag, not a background silhouette. The type band across the top is reserved for type alone: all "
+            "illustration sits strictly BELOW it, and Monkey's head stops below the lettering. Every letter must be "
+            "fully readable with clean empty background directly behind it.")
 LIGHT_TEXT_LINE=("TEXT STYLE: all on-canvas text is MASSIVE bold condensed sans-serif BLOCK CAPITALS (Impact/Anton-style "
                  "poster type) filling roughly the top 45% of the frame edge to edge. The setup line is SOLID BLACK; "
                  "the punch line is WHITE inside a SOLID BRIGHT RED highlight rectangle. "
