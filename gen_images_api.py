@@ -38,7 +38,12 @@ WHITE_LINE=("Pure flat #FFFFFF white background that fills the entire frame edge
             "CRITICAL: do NOT draw an actual whiteboard object or any kind of frame around the scene — "
             "no rectangular whiteboard panel, no grey or coloured border, no outline box, no tray, "
             "no marker rail and no rounded corners. The illustration bleeds straight to all four edges on plain white.")
-MONEY_LINE=("CRITICAL: show money only in UK pounds using the £ symbol. "
+# Pence clause added 24 Dec 2026: "only in UK pounds using the £ symbol" made the model render a unit price
+# of 32.69p as "£32.69p", which is nonsense. Any episode quoting a per-unit price hits this.
+MONEY_LINE=("CRITICAL: show money only in UK currency. Pounds take the £ symbol (£7,600). "
+            "A figure written with a trailing 'p' is PENCE and must NEVER also take a £ — write 32.69p, "
+            "15p, 12-13p exactly as given, never £32.69p. Copy every money figure EXACTLY as the scene "
+            "states it, adding no symbol it does not already have. "
             "ABSOLUTELY NO $ (dollar) or € (euro) symbols anywhere. No real company or person names on canvas.")
 TEXT_LINE=("TEXT STYLE: any text, words, numbers, labels or arrows written on the canvas must be a SINGLE solid colour — "
            "bold BLACK by default, or bold RED only for a key stat/warning. NEVER use multicoloured, rainbow, or "
@@ -62,8 +67,14 @@ MONKEY_LINE=("MASCOT CONSISTENCY — THE CHARACTER IS FIXED. Monkey is ONE speci
              "A single pale tan face mask shaped like a wide heart or peanut covering the brow ridge AND the muzzle "
              "together in one continuous pale area, framed all around by soft mid-brown fur. "
              "A pointed brown quiff of fur sweeping up to a soft peak on top of the head. "
-             "Small dark oval eyes set fairly close together inside the pale brow area, with thin dark eyebrows above "
-             "them; a small flat nose with two tiny nostril dots; and a wide, gentle, closed-mouth smile. "
+             # Eyes changed 24 Dec 2026 on Sham's instruction, from small dark ovals to large white eyes with
+             # dark pupils. The old small dark eyes gave the face almost no range, which is part of why
+             # every roll looked like a slightly different monkey.
+             "LARGE round WHITE eyes — big white eyeballs each with a dark round pupil and a small white "
+             "catchlight, set fairly close together inside the pale brow area, with thin dark eyebrows above "
+             "them. The whites of the eyes are clearly visible and are what make him expressive — they are "
+             "NEVER small dark dots or solid black ovals. "
+             "A small flat nose with two tiny nostril dots, and a wide, warm smile. "
              "The head is SMALL relative to broad shoulders — roughly one fifth of his standing height. NEVER a "
              "big-headed chibi or caricature, and never a large muzzle or a dog-like snout. A slim brown tail. "
              "COSTUME (never vary this): a mid GREEN two-piece business suit with lighter green piping along the "
@@ -73,6 +84,11 @@ MONKEY_LINE=("MASCOT CONSISTENCY — THE CHARACTER IS FIXED. Monkey is ONE speci
              "RENDERING: keep the soft hand-drawn illustrated look of the reference — gentle shading and a warm "
              "sketched line, NOT a hard flat vector or thick uniform black outline, and never a different art style "
              "from the reference. "
+             # Added 24 Dec 2026 after a Flash sample: "businesslike" rendered as a scowl and "strained" as
+             # bared teeth. The anchor was fine — effort/tension words in the scene prompt were overriding the
+             # mascot's face. The expression range is now capped here, in ONE place, for every image.
+             "EXPRESSION RANGE — HARD LIMIT: whatever the scene prompt says, Monkey keeps a warm, friendly face — a gentle closed-mouth smile, a soft neutral mouth, or an open happy smile. He is NEVER angry, never scowling, never snarling, never grimacing, never baring or gritting his teeth. Effort, worry, surprise or concern are shown with the EYEBROWS and the HANDS only, never by changing the mouth into a grimace. "
+             "The gold 'M' badge on the left breast is REQUIRED in every image and must never be omitted. "
              "ONLY his pose and facial expression may change between images. His design, face, fur colour, costume "
              "and drawing style may NOT.")
 # v3 (FULL-BLEED DARK) WAS RETIRED 24 Dec 2026 — DARK_LINE/DARK_TEXT_LINE deliberately deleted.
@@ -226,7 +242,7 @@ def main():
     ap.add_argument('--slug',required=True)
     ap.add_argument('--aspect',default='16:9',choices=['16:9','9:16'])
     ap.add_argument('--model',default=FLASH)
-    ap.add_argument('--anchors',default='Monkey.webp')
+    ap.add_argument('--anchors',default='Monkey-v2-bust.png,Monkey-v2.png')  # v2 = white eyes (24 Dec 2026)
     ap.add_argument('--suffix',default='')   # e.g. _short
     ap.add_argument('--thumbnail',action='store_true')
     # Thumbnail background. v4 (Sham, 15 Dec 2026) is the PACKED-WHITE Wealth Logic

@@ -235,10 +235,12 @@ Live infrastructure only. **Per-episode folder and video IDs are in `EPISODES.md
 | **Character References (on-model anchors)** | `1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps` |
 | Monkey Finance (old root) | `1Z-aB7dKK9T9EpndozU-6lAvbxdo6yknS` |
 
-**Character reference filenames (exact, verified 26 Oct 2026):** `Monkey.webp`
-(green suit, M badge — NOT "Monkey-mascot.webp"), `Tom.webp`, `Sarah.webp`,
+**Character reference filenames (exact).** ⚠️ **The Monkey anchor is now `Monkey-v2-bust.png`
++ `Monkey-v2.png` (Sham, 24 Dec 2026) — large WHITE eyes with dark pupils, replacing the old small
+dark eyes.** They are the `--anchors` default in `gen_images_api.py`, bust FIRST. The old `Monkey.webp`
+and `Monkey-bust.png` are superseded — do not pass them. Others unchanged: `Tom.webp`, `Sarah.webp`,
 `Aisha.webp`, `James.webp`, `Emma.jpg` (Emma is `.jpg`, the rest `.webp`).
-Pass these exact names to `gen_images_api.py --anchors`.
+`--anchors` is **COMMA-separated**, never space-separated.
 
 **Playlists — the 3-category system (Sham, 16 Dec 2026).** Every main video goes in
 **The Real Math (UK)** plus **one** topic list. Shorts get the topic list only.

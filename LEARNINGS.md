@@ -649,3 +649,48 @@ read your own written description against it, feature by feature. Ours had been 
 no amount of rewording the *rest* of the prompt could have fixed it.
 
 Note `--anchors` is COMMA-separated (`a.png,b.webp`), not space-separated.
+
+## The mascot's eyes were the missing half of the identity (24 Dec 2026)
+
+Three sessions were spent trying to stop the monkey drifting between images. Correcting the written
+description (ears, quiff, face mask) helped but did not fix it. The actual remaining cause was that
+**the reference had small dark oval eyes, which carry almost no identity** — any two renders of "small
+dark eyes" look like different animals, because there is nothing distinctive to copy.
+
+Sham supplied a 157x140 crop of the look he wanted: **large white eyes with dark pupils and catchlights,
+open happy grin.** That one change did more for consistency than every wording fix before it.
+
+**What worked, in order:**
+1. Update `MONKEY_LINE` FIRST. It still said "small dark oval eyes", and it would have fought any new
+   anchor — the text beats the reference image when they disagree.
+2. Upscale the supplied crop 5x (LANCZOS) and upload it as `Monkey-eyes-ref.png`.
+3. Generate the new anchor with TWO anchors: the eyes reference for the face, `Monkey.webp` for the
+   costume and build.
+4. **Flash could not do it — Pro could, first time.** Two Flash attempts produced eyes that were too
+   small, and the second was worse than the first. Pro (`gemini-3-pro-image`, 11p) matched the reference
+   immediately. **For the ANCHOR image specifically, always use Pro** — every other image inherits it,
+   so it is the one frame where 11p vs 3p is irrelevant.
+5. Crop the bust 3x from the Pro render, upload both as `Monkey-v2-bust.png` / `Monkey-v2.png`, and make
+   them the `--anchors` default.
+
+## Expression words in a scene prompt override the mascot's face (24 Dec 2026)
+
+A Flash sample came back with the monkey **scowling** in one frame and **snarling with bared teeth** in
+another. The anchor was fine. The cause was wording in our own prompts: *"expression businesslike"* drew
+a scowl and *"expression strained"* drew bared teeth. 40 such words were in the 128-prompt file.
+
+Two fixes, and the second is the one that generalises:
+- Swapped ~34 effort/tension adjectives for calm equivalents in the prompts file.
+- **Added an EXPRESSION RANGE hard limit to `MONKEY_LINE`** so it applies to every episode: effort,
+  worry and surprise are shown with the EYEBROWS and HANDS only, never by turning the mouth into a
+  grimace. Also made the gold 'M' badge explicitly required (it was being dropped at random).
+
+Note a limit found while testing: where the ACTION implies effort (hauling a rope), the face still
+furrows even with a calm adjective. That is acceptable — it is a frown, not a snarl.
+
+## "£ only" made the model write £32.69p (24 Dec 2026)
+
+`MONEY_LINE` said *"show money only in UK pounds using the £ symbol"*, so a per-unit price of `32.69p`
+rendered as **`£32.69p`**, which is nonsense. Any episode quoting a unit price hits this — energy, fuel,
+mobile data. `MONEY_LINE` now states that a trailing `p` means pence and must never also take a `£`,
+and that money figures are copied exactly as the scene states them. Verified on two scenes.
