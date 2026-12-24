@@ -87,6 +87,32 @@ References, Completed archive) — they are needed every session.
 - Backfill **Related video** on the EV (`G9HIE6Wy2RY`), Gold (`shuRaMnuEq8`),
   Annuity (`DKNmWm24kik`) and ISA (`RGBZtmd7Wz8`) Shorts.
 
+## ⚠️ OUTSTANDING — needs Sham in the UI (added 24 Dec 2026)
+
+**Two scheduled tasks cannot restore `token.json` and WILL fail silently.** Both have
+`mcp_connections: []`. `update_trigger` cannot attach connectors, and `create_trigger`'s
+`connectors` argument did **not** take from this session either (tried 24 Dec — the new task
+still stored none). So this can only be fixed in the routines UI:
+
+| Task | Fires | Add the Google Drive connector at |
+|---|---|---|
+| Housing go-live comment (`om5jt7uM9f8`) — now `trig_014RUPdobScPiDsHBwM7C9Tf` | 30 Dec 16:10 UTC | https://claude.ai/code/routines/trig_014RUPdobScPiDsHBwM7C9Tf |
+| Weekly performance review `trig_01M7LBCSZNm994FEigiwH3Es` | Mondays 08:52 | https://claude.ai/code/routines/trig_01M7LBCSZNm994FEigiwH3Es |
+
+**Proof this is real, not theoretical (23 Dec):** the salary go-live task
+`trig_01E8rtYqgSKtYHz2vtMFAVvb` fired at 16:10:25 and finished at **16:10:37 — 12 seconds** —
+and reported `SUCCEEDED`. The video was public with **zero comments**. The comment was posted
+by hand from this session instead (`UgzlE_2pG-kWoSCuScF4AaABAg`). A `SUCCEEDED` status on these
+tasks proves only that a session started and exited.
+
+The old housing task `trig_0155WcoYbaXvyywHvzkvv9n1` was deleted on 24 Dec and replaced by
+`trig_014RUPdobScPiDsHBwM7C9Tf`, whose prompt additionally checks for an existing comment
+before posting and re-reads the thread afterwards to confirm the post landed.
+
+**Also outstanding in Studio:** PIN the salary comment on `ELNNdlxXkyY`; set Related video on
+Shorts `Qp_CvYDJamg` → `Q8jgqdQKTe8` (2,106 views, the channel's best funnel), plus
+`G9HIE6Wy2RY` (668), `shuRaMnuEq8`, `DKNmWm24kik`, `RGBZtmd7Wz8`.
+
 ## Episode table
 
 | Episode | Folder ID / status |
