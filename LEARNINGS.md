@@ -702,3 +702,24 @@ repointed at the v2 pair first; deleting first would have left the thumbnail wor
 that no longer existed. `Monkey.webp`, `Monkey-bust.png` and `Monkey-eyes-ref.png` are now in Drive trash
 (recoverable to ~23 Jan 2027). References in `EPISODES.md` were deliberately left alone — they are the
 historical record of what each past episode was actually built with.
+
+### Unlabelled anchors collapse every named character into one person (24 Dec 2026)
+
+A five-scene spot check caught two bugs that had been invisible while every episode's images were
+made in Flow (where Sham attaches references by hand and names them).
+
+**1. Anchors were passed as bare image parts.** Fine with one anchor — with `Monkey.png` alone the model
+cannot misattribute it. With `Monkey.png,Tom.webp,Emma.jpg,James.webp` attached and no labels, the model
+has no mapping from image to name, so it invented all three humans: Tom and Emma did not match their
+references, and in a later scene **James was drawn as the same man the model had used for Tom**. Each
+anchor now gets a text part naming it immediately before the image. After the fix James and Tom are
+plainly different people in the same batch. **Any episode with named characters generated on the API
+before this date has mismatched humans** — worth knowing if one is ever re-rendered.
+
+**2. The model invents numbers that are not in the prompt.** Scene 1 asked for no text at all and came
+back captioned "Estimated savings: £7,600 / year" — £7,600 is the SYSTEM COST, so the invented caption
+was factually wrong on canvas. Scene 44 asked for four labelled icons and no figures, and the model
+added a "12-13p" disc carried over from a different scene. `NO_INVENT_LINE` now tells it to draw only
+the words and numbers the scene asks for. After the fix both invented items were gone from scene 1 and
+the 12-13p disc from scene 44. **It is a reduction, not a cure** — scene 44 still put £7,600 on the
+meter. Check any frame whose number a viewer could act on.

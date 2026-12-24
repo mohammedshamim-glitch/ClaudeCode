@@ -40,6 +40,7 @@ WHITE_LINE=("Pure flat #FFFFFF white background that fills the entire frame edge
             "no marker rail and no rounded corners. The illustration bleeds straight to all four edges on plain white.")
 # Pence clause added 24 Dec 2026: "only in UK pounds using the £ symbol" made the model render a unit price
 # of 32.69p as "£32.69p", which is nonsense. Any episode quoting a per-unit price hits this.
+NO_INVENT_LINE=("TEXT ACCURACY — HARD RULE: draw ONLY the words and numbers this scene explicitly asks for. Do NOT add any other caption, heading, label, figure, percentage or price of your own, and never carry a number over from another scene. If the scene names no text, the image has NO text in it at all. An invented number is worse than no number.")
 MONEY_LINE=("CRITICAL: show money only in UK currency. Pounds take the £ symbol (£7,600). "
             "A figure written with a trailing 'p' is PENCE and must NEVER also take a £ — write 32.69p, "
             "15p, 12-13p exactly as given, never £32.69p. Copy every money figure EXACTLY as the scene "
@@ -204,7 +205,7 @@ def validate(im, aspect, light=False):
 def gen_one(prompt, aspect, model, anchor_parts, retries=2, light=False):
     bg_line  = LIGHT_LINE      if light else WHITE_LINE
     txt_line = LIGHT_TEXT_LINE if light else TEXT_LINE
-    body_parts=[{"text": prompt+"\n\n"+bg_line+"\n"+MONEY_LINE+"\n"+txt_line+"\n"+MONKEY_LINE}]+anchor_parts
+    body_parts=[{"text": prompt+"\n\n"+bg_line+"\n"+NO_INVENT_LINE+"\n"+MONEY_LINE+"\n"+txt_line+"\n"+MONKEY_LINE}]+anchor_parts
     payload={"contents":[{"parts":body_parts}],
              "generationConfig":{"responseModalities":["IMAGE"],
                                  "imageConfig":{"aspectRatio":aspect}}}
@@ -269,9 +270,19 @@ def main():
         shutil.rmtree(a.out_dir)
     os.makedirs(a.out_dir,exist_ok=True)
     at=drive_token()
+    # Anchors are LABELLED (24 Dec 2026). They used to be bare image parts, which is fine for a single
+    # anchor but breaks the moment there are several: with Monkey + Tom + Emma + James attached and no
+    # labels, the model has no way to tell which image is which name, so it invented all three humans
+    # and drew James as a different man entirely. Each anchor now gets a text part naming it first.
     anchors=[]
     for nm in [x for x in a.anchors.split(',') if x.strip()]:
-        mime,b64=load_anchor_b64(nm.strip(),at)
+        nm=nm.strip()
+        mime,b64=load_anchor_b64(nm,at)
+        who=os.path.splitext(nm)[0].split('-')[0]
+        anchors.append({"text":
+            f"The next image is the character reference for {who}. Whenever {who} appears in the scene, "
+            f"draw {who} to match this reference exactly — same face, hair, build, clothing and colours. "
+            f"Do not invent a different-looking {who}."})
         anchors.append({"inline_data":{"mime_type":mime,"data":b64}})
     # --thumbnail always runs on Pro at 16:9 regardless of --model/--aspect, so report
     # what will ACTUALLY be used (the banner used to print the unused Flash default).
