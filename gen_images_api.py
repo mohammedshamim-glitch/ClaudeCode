@@ -219,7 +219,8 @@ def validate(im, aspect, light=False):
         return False, f'pervasive grey wash corners min={mins}'
     return True, 'ok'
 
-def gen_one(prompt, aspect, model, anchor_parts, retries=2, light=False):
+THROTTLE_WAITS=[60,120,240,300,300,300]  # spend-cap throttle needs minutes, not seconds
+def gen_one(prompt, aspect, model, anchor_parts, retries=6, light=False):
     bg_line  = LIGHT_LINE      if light else WHITE_LINE
     txt_line = LIGHT_TEXT_LINE if light else TEXT_LINE
     body_parts=[{"text": prompt+"\n\n"+bg_line+"\n"+NO_INVENT_LINE+"\n"+MONEY_LINE+"\n"+txt_line+"\n"+MONKEY_LINE}]+anchor_parts
@@ -230,8 +231,18 @@ def gen_one(prompt, aspect, model, anchor_parts, retries=2, light=False):
     for attempt in range(retries+1):
         r=requests.post(url,json=payload,timeout=180)
         if r.status_code!=200:
+            # A 429 here is usually the spend-cap THROTTLE ("temporarily rate-limited ... wait before
+            # retrying"), not the hard cap, and it lasts minutes rather than seconds. Two 30s retries
+            # were nowhere near enough: a 128-image run died twice partway through. Back off properly
+            # and the batch rides it out unattended. The hard cap ("has exceeded") cannot be waited
+            # out, so that one still fails fast and says so.
+            if r.status_code==429 and 'has exceeded' in r.text:
+                raise RuntimeError('Gemini project has EXCEEDED its monthly spend cap - raise it at '
+                                   'https://aistudio.google.com/spend. Waiting will not clear this.')
             if r.status_code in (429,503) and attempt<retries:
-                time.sleep(30); continue
+                wait=THROTTLE_WAITS[min(attempt,len(THROTTLE_WAITS)-1)] if r.status_code==429 else 30
+                print(f'    {r.status_code} - waiting {wait}s then retrying', flush=True)
+                time.sleep(wait); continue
             raise RuntimeError(f'API {r.status_code}: {r.text[:200]}')
         parts=r.json()['candidates'][0]['content']['parts']
         b64=next((p['inlineData']['data'] for p in parts if 'inlineData' in p), None)
