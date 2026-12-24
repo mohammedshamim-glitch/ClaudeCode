@@ -615,3 +615,37 @@ character in every image — the thing he complains about most.
    Generate a corrected candidate and let him pick FIRST; only edit the template once a specific
    output has been approved. Both loosenings are reverted and the settled state is commented in
    `LIGHT_LINE` so it is not "improved" again.
+
+---
+
+## The mascot drifted because our WRITTEN description of him was wrong
+
+Fixed 24 Dec 2026, after two earlier attempts that only reworded the prompt and did not work.
+Sham, escalating: *"you really need to lock in the Mascot!!!!! it looks different all the time!"*
+
+**The anchor was never missing.** `--anchors Monkey.webp` passed the real reference on every single
+generation. Two things were actually wrong, and both are in our control:
+
+**1. The text described a different animal.** `MONKEY_LINE` said *"small rounded ears set low on the
+sides of the head"*. A 3x bust crop of the reference shows the opposite: **large round ears that
+stick out wide**. It also never mentioned two defining features — the **pointed brown quiff** on top
+and the **pale tan heart-shaped mask covering brow and muzzle in one continuous area**, framed by
+brown fur. The model resolved those gaps differently on every roll. **These models treat a reference
+image as a suggestion and the prompt text as instructions: where the two disagree, the text wins.**
+
+**2. The reference face was too small to copy.** `Monkey.webp` is a full-body standing pose on a
+1376x768 canvas, so the head is only ~190px and the face perhaps 120px. There was not enough detail
+to reproduce.
+
+**The fix, both halves together:**
+- `Monkey-bust.png` added to Character References (`1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps`) — the head,
+  shoulders and gold 'M' cropped from the reference and upscaled 3x. **Pass it FIRST for thumbnails:
+  `--anchors Monkey-bust.png,Monkey.webp`.**
+- `MONKEY_LINE` corrected to match the artwork: large wide ears, the quiff, the heart-shaped mask,
+  small close-set eyes, small head on broad shoulders, lighter green lapel piping, mint shirt.
+
+**Lesson for any recurring character:** before blaming the generator, crop the reference large and
+read your own written description against it, feature by feature. Ours had been wrong for weeks and
+no amount of rewording the *rest* of the prompt could have fixed it.
+
+Note `--anchors` is COMMA-separated (`a.png,b.webp`), not space-separated.
