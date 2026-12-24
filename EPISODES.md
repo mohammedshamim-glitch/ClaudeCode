@@ -183,3 +183,16 @@ James, Aisha — never Emma + Sarah together).
   (40p headline needs you to buy from that supplier; floor 3–4p). **The £10,000 in the 23 Dec
   kickoff draft is WRONG.**
 - Grand Payoff: at year 10 the owner has roughly broken even — then is handed the ~£800 inverter bill.
+
+**Stage 3 DONE (24 Dec 2026).** 2,098 words, 128 scenes, clean paragraphs == structured scenes.
+Source transcript saved (`00-source-transcript-wealth-logic-original.txt`, 3,208 words, pulled with
+`gemini-3.5-flash`). Structure follows Wealth Logic beat for beat: install day → the warranty folder's
+three clocks → year-10 good news → car analogy → four clocks (inverter / installer / roof / tariff) →
+year-10 total → was it worth it → the neighbour with microinverters → year-nine checklist → CTA.
+UK swaps: no tax credit (0% VAT to 31 Mar 2027), Feed-in Tariff in place of net metering, SEG for new
+installs, GivEnergy's April 2026 administration, and the Insurance-Backed Guarantee — which makes the
+UK "installer vanished" outcome genuinely less bleak than the US original.
+⚠️ **3 named characters (Tom, Emma, James) in a single-journey episode**, where the character rule says
+0–1 for an explainer. Done deliberately to mirror the source (Curtis, Lisa, Sam) under Sham's
+"follow the Wealth Logic scripts as priority" instruction. Within the hard ceiling of 4. Flagged to Sham.
+Awaiting approval before Stage 4.
