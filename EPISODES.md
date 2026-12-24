@@ -162,3 +162,10 @@ Root cause of the mascot drift is written up in `LEARNINGS.md`.
 
 **Not done:** `ELNNdlxXkyY` (salary) was already correct v4 and was left alone. `om5jt7uM9f8` has no
 maxres thumbnail and was not reviewed.
+
+### Solar episode thumbnail — "YEAR 0" is INTENTIONAL, do not re-roll
+24 Dec 2026. The live `thumbnail` in `1VupaCjR5PstfVx5YJbej3Mu8anzIG8XY` is the first render made
+with the new `Monkey-bust.png` anchor. Monkey's thumb covers the "1" so the sheet reads **"YEAR 0"**
+rather than "YEAR 10". This was flagged to Sham and he chose to keep it. **Do not re-roll it and do
+not raise it again at upload.** The earlier clean version is kept as `thumbnail-variant-approved-24dec`
+if he ever changes his mind.
