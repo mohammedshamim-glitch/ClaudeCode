@@ -204,3 +204,12 @@ scene map and a note that James never shares a frame with Tom or Emma. Policy sw
 distress words, no $ or €, no suit colour, no channel branding, no "a monkey". The car analogy deliberately
 says "car shell"/"bodywork" rather than "body", which is a Flow trigger word.
 Not yet handed to Sham for generation — that comes after Stages 5 and 6.
+
+**Stage 5 DONE (24 Dec 2026).** `narration.mp3` — 12:24 (744.7s), 2,098 words, **169.0 wpm absolute**,
+inside the 165–171 target. 14 chunks; batch median came in at 187 wpm so the 170 ceiling applied and 12 of
+14 chunks were slowed. Chunks 6 (158 wpm) and 7 (169 wpm) were already at or under the ceiling and were
+kept at natural pace, so there is a mild pace dip around those two — acceptable, and slow chunks are never
+sped up by rule. Drive: 1ScciO7QS8eZglpCpun5048-8v-wQBV2n. Chunk WAVs preserved in `tts_chunks/`.
+⚠️ **Doc inconsistency worth fixing:** `mf-2-script`'s STRUCTURE.md still says 1,900–2,100 words is
+"14–16 min at ~130 wpm", but the real ceiling is 170 wpm, which puts 2,000 words at ~12 min. Every episode
+will land ~3 minutes under what the script spec claims. Raised with Sham, not yet changed.
