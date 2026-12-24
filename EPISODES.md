@@ -196,3 +196,11 @@ UK "installer vanished" outcome genuinely less bleak than the US original.
 0–1 for an explainer. Done deliberately to mirror the source (Curtis, Lisa, Sam) under Sham's
 "follow the Wealth Logic scripts as priority" instruction. Within the hard ceiling of 4. Flagged to Sham.
 Awaiting approval before Stage 4.
+
+**Stage 4 DONE (24 Dec 2026).** 128 image prompts, 1:1 with the script's 128 scenes, consecutive 1–128.
+Monkey in 85 scenes (66%, inside the 60–80% band), always mid-action with a prop. 43 stat-dominant scenes
+carry no Monkey. `00b-character-references.txt` created — Tom (amber), Emma (teal), James (navy), with the
+scene map and a note that James never shares a frame with Tom or Emma. Policy sweep clean: no anatomy or
+distress words, no $ or €, no suit colour, no channel branding, no "a monkey". The car analogy deliberately
+says "car shell"/"bodywork" rather than "body", which is a Flow trigger word.
+Not yet handed to Sham for generation — that comes after Stages 5 and 6.
