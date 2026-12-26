@@ -749,3 +749,12 @@ appear in a scene that names them. The Stage 4 check had compared prompts agains
 cannot catch this. **Add to the Stage 4 quality pass: grep the CLEAN SCRIPT for every roster name and
 assert each hit has that character in the matching prompt.** 93, 99 and 121 were still unbuilt and were
 fixed free; 16 and 20 were already generated.
+
+**A prompt that names a document but not its contents invites invented US figures (26 Dec 2026).**
+Solar scene 85 asked for "a hand-drawn payback calculation on a sheet with a missing line circled" and
+named no numbers at all. Flow filled the table itself and defaulted to **US dollars** — `-$100,000`,
+`+$30,000`, `+$35,000`, `+$40,000` — figures with no relation to a £7,600 UK system. The £-only rule
+in the header did not save it, because the header is guidance and the scene text is the instruction.
+**Rule: whenever a prompt shows a form, table, invoice, bill, statement or calculation, write out every
+line it should contain and add "add no other row or number".** The API route is partly protected by
+`NO_INVENT_LINE`, but Flow sees only the prompt, so the protection has to live in the prompt text.
