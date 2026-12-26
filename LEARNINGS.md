@@ -739,3 +739,13 @@ downloaded and compared side by side against the renders, rather than assumed. F
 - **Correction to an earlier claim in this session:** the first unlabelled sample was described as Tom
   and Emma not matching their references. That was wrong — checked against the files, both matched;
   only James was wrong, drawn in Tom's clothes. The bug was narrower than first reported.
+
+**Check character coverage against the NARRATION, not the prompts file (26 Dec 2026).** Sham asked why
+the later solar scenes were Monkey-only. The structural answer was fine — the Wealth Logic blueprint
+puts the household at the start, the mechanism in the middle and the neighbour late — but checking it
+exposed a real defect. Five scenes **name Tom or Emma in the narration and had no character in the
+image prompt**: 16, 20, 93, 99 and 121. That breaks the standing rule that a named character must
+appear in a scene that names them. The Stage 4 check had compared prompts against prompts, which
+cannot catch this. **Add to the Stage 4 quality pass: grep the CLEAN SCRIPT for every roster name and
+assert each hit has that character in the matching prompt.** 93, 99 and 121 were still unbuilt and were
+fixed free; 16 and 20 were already generated.
