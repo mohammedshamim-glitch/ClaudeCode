@@ -242,3 +242,14 @@ depleted** — a funds problem, not a code fault. **Remaining 54 handed to Flow*
 the standard header tells Flow to rename images `001, 002, 003…` in order, which on a non-consecutive
 set would have silently desynced the whole video against the aeneas timings. NEXT: Flow images in,
 then Stage 7 assembly.
+
+**Solar images — 127/128 in Drive (26 Dec 2026).** The first Flow export silently contained only 38 of
+the 54 requested; the images existed in the Flow project but did not make it into the zip. A second
+export (`solar panel (2).zip`) held all 54. Both zips also carry the attached `Monkey_wearing_green_suit`
+reference back out — discard it, it is not a scene. **Outstanding: scene 85 only**, rejected because
+Flow invented a payback table in US dollars. **Known imperfections shipped-or-pending:** 93, 99 and 121
+lack Tom and Emma (Flow was run from the prompt file before they were added, and the re-export returns
+byte-identical images, so these need regenerating to fix); 117 and 118 render 'THREE' and 'FOUR' in
+outlined gold while 115 renders 'TWO' in black, so the counted sequence is visually inconsistent; 96 has
+a stray human hand holding a pen and a grey background (the grey is harmless — `image_prep.py` whitens
+it during assembly).
