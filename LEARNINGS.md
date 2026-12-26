@@ -758,3 +758,15 @@ in the header did not save it, because the header is guidance and the scene text
 **Rule: whenever a prompt shows a form, table, invoice, bill, statement or calculation, write out every
 line it should contain and add "add no other row or number".** The API route is partly protected by
 `NO_INVENT_LINE`, but Flow sees only the prompt, so the protection has to live in the prompt text.
+
+### An apostrophe in the episode title kills the Drive upload after a 25-minute render (26 Dec 2026)
+
+`create_video_kb.py` built the full solar episode — 128 scenes, Ken Burns, karaoke subtitles,
+all of it — and then died with `400 Bad Request` on the very last step. Cause: Drive query
+strings are single-quoted, and `drive_delete_existing()` interpolated the filename raw. The
+folder is `2026-12-23 — Solar Panels UK vs No Solar — Who's Richer After 10 Years`, so the
+apostrophe in "Who's" closed the quote and malformed the query. **The render itself was fine
+and `video_kb.mp4` was sitting on disk** — nothing had to be re-rendered, only re-uploaded.
+Fixed by escaping backslashes then quotes before building `q`. **Check any other script that
+interpolates a name into a Drive `q=` the same way**, and remember the local output survives a
+failed upload — never re-run a long render before looking for the file on disk.

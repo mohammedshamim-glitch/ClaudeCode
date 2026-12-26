@@ -109,11 +109,16 @@ def drive_download_file(token, file_id, local_path):
 
 def drive_delete_existing(token, filename, folder_id):
     """Delete any existing files with this name in the folder before uploading."""
+    # Drive query strings are single-quoted, so a name containing an apostrophe has to be
+    # escaped or the query is malformed and Drive answers 400. This bit the solar episode:
+    # the folder is "... Who's Richer After 10 Years", so the whole render finished and then
+    # the upload died at the very last step. Backslashes must be escaped before quotes.
+    safe = filename.replace("\\", "\\\\").replace("'", "\\'")
     r = requests.get(
         "https://www.googleapis.com/drive/v3/files",
         headers={"Authorization": f"Bearer {token}"},
         params={
-            "q": f"'{folder_id}' in parents and name='{filename}' and trashed=false",
+            "q": f"'{folder_id}' in parents and name='{safe}' and trashed=false",
             "fields": "files(id,name)",
         },
     )
