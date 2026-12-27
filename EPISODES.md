@@ -309,3 +309,26 @@ references first, which surfaced a worse problem: `mf-5-seo/references/SEO.md` c
 timestamps **proportionally at ~130 wpm** (banned — aeneas only), and *"if the script doesn't exist
 yet, create it as a next step"* — which would have had the next session rebuild the script we had just
 deleted. Section replaced with an explicit do-not-generate note.
+
+## ⏳ IN FLIGHT — How Much Do You Need To Retire UK? (Wed 6 Jan 2027, 16:00 UK)
+**Folder:** `1kCihIBZxVv4xh4GqU1u5y4u6Lu8_SwBJ` · `01-trend-report.md` = `17K8xh74Xse-bPrk_-04ubn3ScZpXgAY5`
+**Stage 1 complete and APPROVED by Sham 27 Dec 2026.** Next: **Stage 2, the packaging gate**
+(title + thumbnail via `mf-5-seo`), which must be approved BEFORE any script.
+- **Source video (blueprint):** Wealth Logic "You Can Stop Saving Once You Hit This Amount
+  (Here's Why)!", 21 Aug 2026, 90,310 views = **7.9x their median of 11,462**. Single-journey
+  explainer — follow its actual structure per the 24 Dec source-fidelity override, do NOT reshape
+  it into a 2-character comparison. Transcript via Gemini is mandatory before Stage 3.
+- **Demand (vidIQ, GB, 27 Dec):** "how much do you need to retire uk" volume 56, **competition 20**,
+  5,672 searches/mo. Supporting: "retirement planning uk" 60/22/11,236; "how much do i need to
+  retire uk" 53/16/3,430.
+- **Rejected:** EV battery after 10 years — their hottest format (hybrid 14.3x, Tesla 9.2x) but
+  "electric car battery replacement cost uk" is **under 750/mo**, and EV vs Petrol is already
+  published. Net worth by age — under 750/mo for the UK phrase. Housing-crash stages — parked.
+- ⚠️ **RISKS, both unresolved:** (1) adjacent to ISA vs Pension, Annuity vs Drawdown and Pension
+  Tax 2027 — near ground, not new ground. (2) **A ranking may out-pull a target number** —
+  Damien's "Average UK Savings By Age" did 902,447; it was passed over ONLY because the salary
+  ranking shipped 23 Dec. **It is the strongest backlog item — give it a Saturday slot.**
+- ⚠️ **Thumbnail blocker for Stage 2:** `gen_images_api.py --thumbnail` needs the Gemini API,
+  which returns HTTP 402 (no credit). The thumbnail must come from Flow, or the project needs
+  funding at https://aistudio.google.com/projects.
+- **Sat 9 Jan is still unfilled** — the Wednesday kickoff task fires 30 Dec 07:52 and will pick it.
