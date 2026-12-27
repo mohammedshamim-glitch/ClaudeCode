@@ -109,7 +109,7 @@ Authorization: Bearer {youtube_access_token}
 2. Present the top 3–5 videos with view counts and titles. Ask Sham to pick one.
 3. Extract the transcript via Gemini:
 ```
-POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}
+POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={gemini_key}
 Body: {"contents": [{"parts": [{"text": "Please provide a full word-for-word transcript of this YouTube video."}, {"file_data": {"mime_type": "video/*", "file_uri": "https://www.youtube.com/watch?v=VIDEO_ID"}}]}]}
 ```
 4. Save transcript to Drive as `00-source-transcript-wealth-logic-original.txt`.

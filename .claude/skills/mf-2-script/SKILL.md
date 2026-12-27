@@ -64,7 +64,7 @@ Get the video ID from the result. If the access token is expired, refresh it usi
 **Step 2 — Extract the transcript via Gemini**
 yt-dlp and youtube-transcript-api are both 403-blocked from this server. Use Gemini instead:
 ```
-POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}
+POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={gemini_key}
 
 Body:
 {
