@@ -157,6 +157,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 - **NEVER generate images via the API** — Flow is the default, and Sham generates them himself. The only exception is when Sham explicitly authorises the API *in that same message*. Do not offer the API repeatedly.
 - **When the API IS authorised:** use `gen_images_api.py` (never hand-roll), default to Flash (`gemini-2.5-flash-image`) unless Sham says "Pro", and **generate a sample FIRST, view it, get sign-off, then batch.**
 - **Always invoke the `mf-3-images` skill** before writing any prompt. Never guess the format.
+- **🔗 EVERY `04-image-prompts.txt` MUST CARRY THE CHARACTER REFERENCE LINKS (Sham, 27 Dec 2026)** in its Flow header — Monkey always, plus only the characters in that episode, each with its colour and scene count, as clickable Drive links. He pastes that one file into Flow and should never have to ask where the references are. Re-read the ids from the Character References folder at Stage 4; the Monkey anchor has already changed once.
 - **£ only — never $ or €.** Single solid colour on-canvas text (black default, red for a key stat) — **never rainbow or per-letter colours.**
 - **Write "Monkey"** — capital M, no article, and never a suit colour in scene prompts (Flow anchors it; the API route injects the green suit in text).
 - **No real people's names** in any prompt — generators reject them. **No channel branding** on canvas, ever, including the final scene.

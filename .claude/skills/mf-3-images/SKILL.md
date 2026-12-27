@@ -243,8 +243,31 @@ INSTRUCTIONS FOR FLOW (read first):
 - After each batch, rename the generated images to match the scene number at the start of each prompt below (001, 002, 003 ...). Use a leading zero-padded number, e.g. 001_[slug], 002_[slug].
 - All money shown must be in UK pounds (£) only. Never use $ or €.
 - 16:9 landscape.
+
+CHARACTER REFERENCE IMAGES — download these and upload them to Flow BEFORE generating:
+- Monkey (the mascot) https://drive.google.com/file/d/1JPTyOPPI1bJsw_bX6K_O-DkurNpZ1IeM/view
+- [NAME] ([colour], [N] scenes) [link]
+Do NOT upload any other character — no one else appears in this episode.
 ============================================================
 ```
+
+**🔗 THE CHARACTER LINKS ARE MANDATORY IN EVERY `04-image-prompts.txt` (Sham, 27 Dec 2026):**
+*"can you also give me the links to the characters on G Drive, including the monkey, so I can download
+them and upload it to Flow?"* Put them in the Flow header so they travel with the prompts — he pastes
+that one file into Flow and must not have to come back and ask where the references live.
+**List Monkey ALWAYS, plus only the characters that actually appear in this episode**, each with its
+colour and scene count. Listing a character who is not in the episode invites Flow to draw them.
+Live ids in the Character References folder (`1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps`) — re-read them at
+Stage 4 rather than trusting this table, because the Monkey anchor has already been replaced once:
+
+| Character | File | Link |
+|---|---|---|
+| Monkey | `Monkey.png` | https://drive.google.com/file/d/1JPTyOPPI1bJsw_bX6K_O-DkurNpZ1IeM/view |
+| Emma | `Emma.jpg` | https://drive.google.com/file/d/1XtvQFgJSI5ROYkk-gyiik7IDbT-1parh/view |
+| Aisha | `Aisha.webp` | https://drive.google.com/file/d/1Fvds3YIKyEjqLQ-d6QA3p4mZ6eiIXe_H/view |
+| Tom | `Tom.webp` | https://drive.google.com/file/d/1bdk91ZAd2YkFzv5SJAKAWa-Y0mLdrBGS/view |
+| James | `James.webp` | https://drive.google.com/file/d/1IztxLoPEjStNSA4w5YEXxFxAfLhVkn6s/view |
+| Sarah | `Sarah.webp` | https://drive.google.com/file/d/1SHZxcZz2j_7PKDcP4fie--ZJga5ZhIFP/view |
 
 Save `04-image-prompts.txt` to Drive in the episode folder.
 Total prompt count: matches the narration scene count exactly — typically 80–120 prompts.
