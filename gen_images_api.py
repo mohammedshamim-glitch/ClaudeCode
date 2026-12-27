@@ -29,6 +29,12 @@ import json, requests, os, sys, time, re, argparse, base64, io, shutil
 from PIL import Image
 import numpy as np
 
+
+def _dq(s):
+    """Escape a filename for a Drive `q=` string, which is single-quoted.
+    An episode title with an apostrophe ("Who's Richer") otherwise makes the query
+    malformed and Drive answers 400. Backslashes must be escaped before quotes."""
+    return s.replace("\\", "\\\\").replace("'", "\\'")
 TOKEN='/home/user/ClaudeCode/token.json'
 CHAR_REF_FOLDER='1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps'  # Character References
 # Written descriptions of the five fixed characters, read off their reference artwork on 24 Dec 2026.
@@ -169,7 +175,7 @@ def drive_token():
 def load_anchor_b64(name, at):
     """Fetch a character-reference image from Drive, return (mime,b64)."""
     r=requests.get('https://www.googleapis.com/drive/v3/files',
-        params={'q':f"'{CHAR_REF_FOLDER}' in parents and name='{name}' and trashed=false",
+        params={'q':f"'{CHAR_REF_FOLDER}' in parents and name='{_dq(name)}' and trashed=false",
                 'fields':'files(id,name,mimeType)'},headers={'Authorization':f'Bearer {at}'}).json()
     f=r['files'][0]
     data=requests.get(f"https://www.googleapis.com/drive/v3/files/{f['id']}",params={'alt':'media'},

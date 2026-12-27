@@ -21,6 +21,12 @@ Usage:
 
 import csv, json, os, re, subprocess, sys, tempfile, requests
 
+
+def _dq(s):
+    """Escape a filename for a Drive `q=` string, which is single-quoted.
+    An episode title with an apostrophe ("Who's Richer") otherwise makes the query
+    malformed and Drive answers 400. Backslashes must be escaped before quotes."""
+    return s.replace("\\", "\\\\").replace("'", "\\'")
 TOKEN_FILE = "/home/user/ClaudeCode/token.json"
 
 SCRIPT_NAMES_PRIORITY = [
@@ -131,7 +137,7 @@ def drive_delete_existing(token, filename, folder_id):
         "https://www.googleapis.com/drive/v3/files",
         headers={"Authorization": f"Bearer {token}"},
         params={
-            "q": f"'{folder_id}' in parents and name='{filename}' and trashed=false",
+            "q": f"'{folder_id}' in parents and name='{_dq(filename)}' and trashed=false",
             "fields": "files(id,name)",
         },
     )

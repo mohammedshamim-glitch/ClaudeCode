@@ -12,6 +12,12 @@ Gemini TTS pipeline
 import base64, json, re, time, wave, io, os, sys
 import requests
 
+
+def _dq(s):
+    """Escape a filename for a Drive `q=` string, which is single-quoted.
+    An episode title with an apostrophe ("Who's Richer") otherwise makes the query
+    malformed and Drive answers 400. Backslashes must be escaped before quotes."""
+    return s.replace("\\", "\\\\").replace("'", "\\'")
 # ── Config ────────────────────────────────────────────────────────────────────
 TOKEN_FILE      = "/home/user/ClaudeCode/token.json"
 TTS_MODEL       = "gemini-2.5-flash-preview-tts"
@@ -102,7 +108,7 @@ def drive_get_or_create_subfolder(token, parent_id, name):
         "https://www.googleapis.com/drive/v3/files",
         headers={"Authorization": f"Bearer {token}"},
         params={
-            "q": f"'{parent_id}' in parents and name='{name}' and mimeType='application/vnd.google-apps.folder' and trashed=false",
+            "q": f"'{parent_id}' in parents and name='{_dq(name)}' and mimeType='application/vnd.google-apps.folder' and trashed=false",
             "fields": "files(id)",
         },
     )
@@ -148,7 +154,7 @@ def drive_delete_existing(token, filename, folder_id):
         "https://www.googleapis.com/drive/v3/files",
         headers={"Authorization": f"Bearer {token}"},
         params={
-            "q": f"'{folder_id}' in parents and name='{filename}' and trashed=false",
+            "q": f"'{folder_id}' in parents and name='{_dq(filename)}' and trashed=false",
             "fields": "files(id,name)",
         },
     )

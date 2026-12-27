@@ -16,13 +16,45 @@ Usage:
 import json, os, re, sys, tempfile, shutil, requests, time
 from datetime import datetime, timedelta, timezone, date
 
+_PROGRESS_SEEN = {}
+
+def _progress(label, done, total):
+    """Print transfer progress sparingly.
+
+    On a terminal this behaves as before: one line rewritten in place with \r.
+    When stdout is CAPTURED (a log file, or an agent session reading the output)
+    \r does nothing, so every update became its own line -- the solar upload
+    emitted several hundred of them, which is noise in a log and real token cost
+    in a Claude session. Captured output therefore gets one line per 25%.
+    """
+    if not total:
+        return
+    pct = int(done / total * 100)
+    mb = f"{done // 1024 // 1024}MB/{total // 1024 // 1024}MB"
+    if sys.stdout.isatty():
+        if _PROGRESS_SEEN.get(label) == pct:
+            return
+        _PROGRESS_SEEN[label] = pct
+        print(f"\r  {label}... {pct}% ({mb})", end="", flush=True)
+    else:
+        step = pct - pct % 25
+        if _PROGRESS_SEEN.get(label) == step:
+            return
+        _PROGRESS_SEEN[label] = step
+        print(f"  {label}... {step}% ({mb})", flush=True)
+
+
+
+
 TOKEN_FILE        = "/home/user/ClaudeCode/token.json"
 VIDEO_MIME        = "video/mp4"
 YT_CATEGORY       = "27"   # Education
 YT_LANGUAGE       = "en-GB"
 PUBLISH_HOUR_UK   = 16     # 4:00pm UK time
 MIN_DAYS_BUFFER   = 2      # minimum days between upload and publish
-BEST_WEEKDAY      = 2      # Wednesday (Mon=0 … Sun=6)
+PUBLISH_WEEKDAYS  = (2, 5)  # Wednesday and Saturday (Mon=0 … Sun=6).
+                           # Two long-forms a week since 26 Dec 2026; the
+                           # soonest of the two is chosen, not always Wednesday.
 
 # The ONLY channel this script may ever upload to. Checked against the live API
 # before a single byte is sent — a stale or re-authorised token pointing at any
@@ -69,18 +101,29 @@ def get_scheduled_publish_time(override_date=None):
             raise SystemExit(f"ERROR: --publish={override_date} is not in the future.")
         return pub
 
-    # Determine UK UTC offset for the target date (approximate: BST Apr–Oct)
+    # Determine the UK UTC offset for the target date.
+    # This used to hardcode 2026's clock-change dates ("month == 10 and day >= 26"),
+    # which silently goes wrong in every other year: measured against the real
+    # boundaries it gets 9 days wrong in each of 2027, 2028 and 2029 (e.g. 26-30
+    # Oct 2027 are still BST but were treated as GMT). An episode published on one
+    # of those days would go live an hour off. Compute the real boundaries instead:
+    # BST runs from the last Sunday of March to the last Sunday of October.
+    def _last_sunday(year, month):
+        d = date(year, month, 31)
+        while d.weekday() != 6:
+            d -= timedelta(days=1)
+        return d
+
     def uk_utc_offset(d):
-        # BST runs last Sun of March → last Sun of Oct. 2026: GMT from 25/26 Oct.
-        if d.month == 10 and d.day >= 26: return 0
-        if d.month == 3 and d.day < 29: return 0
-        return 1 if 4 <= d.month <= 10 else 0
+        return 1 if _last_sunday(d.year, 3) <= d < _last_sunday(d.year, 10) else 0
 
     today = datetime.now(timezone.utc).date()
     earliest = today + timedelta(days=MIN_DAYS_BUFFER)
 
-    # Find next Wednesday on or after earliest
-    days_ahead = (BEST_WEEKDAY - earliest.weekday()) % 7
+    # Find the SOONEST publishing slot on or after `earliest`. With two slots a
+    # week this must not default to Wednesday: when Saturday comes first, an
+    # episode uploaded on a Thursday would otherwise sit idle for five days.
+    days_ahead = min((wd - earliest.weekday()) % 7 for wd in PUBLISH_WEEKDAYS)
     publish_date = earliest + timedelta(days=days_ahead)
 
     offset = uk_utc_offset(publish_date)
@@ -264,9 +307,7 @@ def drive_download(token, file_id, local_path):
         for chunk in r.iter_content(65536):
             f.write(chunk)
             downloaded += len(chunk)
-            if total:
-                pct = downloaded / total * 100
-                print(f"\r  Downloading... {pct:.0f}% ({downloaded//1024//1024}MB/{total//1024//1024}MB)", end="", flush=True)
+            _progress("Downloading", downloaded, total)
     print()
 
 # ── SEO parser ────────────────────────────────────────────────────────────────
@@ -501,8 +542,7 @@ def youtube_resumable_upload(yt_token, video_path, metadata, publish_at=None):
                     break
 
                 uploaded += len(chunk)
-                pct = uploaded / file_size * 100
-                print(f"\r  Uploading... {pct:.0f}% ({uploaded//1024//1024}MB/{file_size//1024//1024}MB)", end="", flush=True)
+                _progress("Uploading", uploaded, file_size)
 
                 if r.status_code in (200, 201):
                     print()
