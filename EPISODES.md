@@ -280,3 +280,14 @@ confirm. 49 MB of local build artifacts removed (128 `seg_*.mp4` + `video_kb.mp4
 Also noted: `trig_01AC35gDc3p92K4ysoWUWDrN` is a disabled duplicate of the growth-comments task, harmless
 but dead. The live growth-comments task `trig_01CfXW5rP3ZuVEhEnFrvfacj` has its connectors and runs fine.
 **Connectors cannot be added from a session — only Sham can, per task, in the claude.ai routines UI.**
+
+**DAILY PINNED-COMMENT TASK CREATED (27 Dec 2026) — `trig_01Rd6MCtqSHWvK5CgfTuhRW1`**, every day 17:12 UK.
+Replaces the per-episode go-live task, which failed on three consecutive episodes. Dedupes on our own
+authorChannelId, so running it daily cannot double-post. **Created with `mcp_connections: []` as always —
+Sham must switch Google Drive on once at https://claude.ai/code/routines/trig_01Rd6MCtqSHWvK5CgfTuhRW1
+before it can do anything.** NOTHING WAS DELETED: the solar (`trig_01Qyt7YNWjD3z4xPyaPeZRUn`, Mon 28 Dec)
+and housing (`trig_014RUPdobScPiDsHBwM7C9Tf`, Wed 30 Dec) one-shots were deliberately KEPT as a safety net,
+because the daily task is inert until its connector is ticked and deleting them would have left those two
+episodes with no comment at all. They are one-shots and disable themselves after firing. The disabled
+duplicate `trig_01AC35gDc3p92K4ysoWUWDrN` was left alone: it is bound to this session as its persistent
+session, and a session cannot delete the task bound to it — it is disabled and harmless.
