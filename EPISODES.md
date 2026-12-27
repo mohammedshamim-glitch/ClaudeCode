@@ -255,3 +255,28 @@ a stray human hand holding a pen and a grey background (the grey is harmless —
 it during assembly).
 
 **Solar episode UPLOADED (26 Dec 2026) — YT `GxssuctyEEM`** (https://www.youtube.com/watch?v=GxssuctyEEM). Folder `1VupaCjR5PstfVx5YJbej3Mu8anzIG8XY`. Title `Solar Panels UK — Worth It After 10 Years?`, 12 tags, description 3,859 chars, thumbnail applied (212KB), channel gate returned "Monkey See Money". Added to **The Real Math (UK)** and **Property, Cars & Tax (UK)**. MP4 `1NUcdM4KbeL8FZ8zo4rj8jMq_zV2LfCal`, 12:24.70 / 744.70s vs 744.68s audio, 128 scenes, karaoke subs, frame-verified. Images 128/128 after a split API(74)/Flow build; the first Flow export silently held 38 of 54 and a re-export fixed it. **PUBLISH: Monday 28 December 2026 16:00 GMT** — moved twice on 26 Dec: first Wed 6 Jan -> Sat 2 Jan when Sham set the two-a-week Wed+Sat cadence, then Sat 2 Jan -> Mon 28 Dec at his request. Monday is NOT a cadence slot; it was chosen to get the episode out sooner, and it lands two days before the housing episode on Wed 30 Dec. YouTube processing confirmed `succeeded`/`processed` before the move. **NO SHORT this episode.** ⚠️ **OUTSTANDING: there is NO go-live comment task** — Sham declined its creation, so the pinned comment in `06-seo-metadata.txt` must be posted BY HAND on 2 Jan, and pinned in Studio (the API cannot pin regardless). ⚠️ Known: the spoken sign-off says "Monkey Finance", not the channel name "Monkey See Money" — Sham chose to leave it rather than re-run TTS; it will recur in any episode reusing this outro.
+
+**Solar episode — STAGE 10 CLEANUP DONE (26–27 Dec 2026).** Images re-counted at **128/128 before**
+trashing anything; `solar panel (2).zip` (21 MB) trashed from the `Images` folder and the folder
+re-counted at 128 with **zero non-image files left** (the earlier `solar panel.zip` was already gone).
+Episode folder moved to **Completed** (`1cDd34RWgXFKzpLZ--d5JfUIocu5pZJGR`) and `parents` read back to
+confirm. 49 MB of local build artifacts removed (128 `seg_*.mp4` + `video_kb.mp4`); none were tracked.
+
+**⚠️ TRIGGER AUDIT (27 Dec 2026) — FOUR PROBLEMS FOUND, NONE FIXED, ALL NEED SHAM:**
+1. **Solar go-live `trig_01Qyt7YNWjD3z4xPyaPeZRUn`** (Mon 28 Dec 16:10) — `mcp_connections: []`. Connectors
+   were passed at creation and the server did not store them. Without Drive it cannot restore `token.json`,
+   so it cannot authenticate. It will also start **without the repository**, so its `EPISODES.md` handoff
+   cannot run either.
+2. **Housing go-live `trig_014RUPdobScPiDsHBwM7C9Tf`** (Wed 30 Dec 16:10) — same: `mcp_connections: []`,
+   **despite its own prompt asserting "this task HAS the Google Drive connector attached".** The prompt is
+   wrong. It will fail exactly as the 23 Dec salary task did.
+3. **Weekly review `trig_01M7LBCSZNm994FEigiwH3Es`** — still no connectors. Its 21 Dec run lasted **16
+   seconds** and reported SUCCEEDED; no Learnings Log entry and no commit exist for December, so it has
+   been a silent no-op. This is why the doctrine's evidence base is stale since October.
+4. **Wednesday kickoff `trig_01NmJM7GJgyFiNsh8XonECFb`** — has connectors and works, but its stored prompt
+   is **doctrinally stale on two counts**: it still orders "character-driven X vs Y … NO explainers", which
+   the 24 Dec source-fidelity override replaced, and it is a **once-weekly** kickoff under a now
+   **twice-weekly** cadence, so it will only ever feed one of the two slots.
+Also noted: `trig_01AC35gDc3p92K4ysoWUWDrN` is a disabled duplicate of the growth-comments task, harmless
+but dead. The live growth-comments task `trig_01CfXW5rP3ZuVEhEnFrvfacj` has its connectors and runs fine.
+**Connectors cannot be added from a session — only Sham can, per task, in the claude.ai routines UI.**
