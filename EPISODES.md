@@ -301,3 +301,11 @@ Saturday, ideally one Investing and one Property so they file to different playl
 warning telling it to say so plainly if the week looks undeliverable, since images (~128/episode, by hand
 in Flow) are the real constraint. Schedule unchanged (Wed 07:52 UK) and its three connectors (Drive,
 Gmail, vidIQ) survived the edit — verified in the response. Next run Wed 30 Dec picks for Wed 6 + Sat 9 Jan.
+
+**DEAD SCRIPTS DELETED (27 Dec 2026).** `create_video.py`, `create_video_from_clips.py`,
+`generate_prompts_car_finance.py`, `generate_srt.py` — all recoverable from git history. Checked for
+references first, which surfaced a worse problem: `mf-5-seo/references/SEO.md` carried a whole
+"Closed Captions & SRT Files" section telling a session to RUN `generate_srt.py`, to calculate
+timestamps **proportionally at ~130 wpm** (banned — aeneas only), and *"if the script doesn't exist
+yet, create it as a next step"* — which would have had the next session rebuild the script we had just
+deleted. Section replaced with an explicit do-not-generate note.
