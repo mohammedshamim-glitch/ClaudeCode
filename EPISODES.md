@@ -291,3 +291,13 @@ because the daily task is inert until its connector is ticked and deleting them 
 episodes with no comment at all. They are one-shots and disable themselves after firing. The disabled
 duplicate `trig_01AC35gDc3p92K4ysoWUWDrN` was left alone: it is bound to this session as its persistent
 session, and a session cannot delete the task bound to it — it is disabled and harmless.
+
+**WEDNESDAY KICKOFF PROMPT UPDATED (27 Dec 2026) — `trig_01NmJM7GJgyFiNsh8XonECFb`.** Two stale rules
+removed and one added. (1) It still ordered "character-driven X vs Y … NO explainers", which the 24 Dec
+source-fidelity override replaced — it now says to adapt the Wealth Logic video's ACTUAL structure and
+explicitly NOT to reject a single-journey or explainer format. (2) It asked for ONE topic a week; it now
+asks for **TWO, one per slot (Wed + Sat)**, chosen as a non-cannibalising pair with the stronger topic on
+Saturday, ideally one Investing and one Property so they file to different playlists. (3) Added a capacity
+warning telling it to say so plainly if the week looks undeliverable, since images (~128/episode, by hand
+in Flow) are the real constraint. Schedule unchanged (Wed 07:52 UK) and its three connectors (Drive,
+Gmail, vidIQ) survived the edit — verified in the response. Next run Wed 30 Dec picks for Wed 6 + Sat 9 Jan.
