@@ -63,6 +63,24 @@ Copy the one-liner prompt directly into `00b-character-references.txt` for the e
 
 ---
 
+## 👥 Two named characters = one man and one woman (Sham, 28 Dec 2026) — BINDING
+
+| | Characters |
+|---|---|
+| **Men** | Tom, James |
+| **Women** | Emma, Sarah, Aisha |
+
+**A 2-character episode takes ONE from each row.** Never two women, never two men.
+
+Why: a man and a woman are impossible to mix up — on screen, in the narration, and in a
+reference file. The 27 Dec retirement episode paired Emma with Aisha, Flow drew them as each
+other across all 27 of their scenes, and it took a human spotting it to catch. With a mixed
+pair that failure is visible in the first generated frame.
+
+Applies to 2-character episodes only. A 3- or 4-character ranking can be any mix, because
+ranking characters are waypoints on one scale rather than rival options the viewer must hold
+apart.
+
 ## Selection Rules
 
 **The count is decided by the FORMAT, never by preference. Hard ceiling: 4 in any episode.**

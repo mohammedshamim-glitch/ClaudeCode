@@ -93,7 +93,7 @@ Read the transcript and identify:
 Keep the proven structure and emotional beats intact. Change everything UK-specific:
 - Swap $ for £ and US figures for UK equivalents
 - Replace US products/laws with UK equivalents (ISA, SIPP, Section 24, CGT, Section 75, stamp duty, etc.)
-- Select characters from the fixed roster in `references/CHARACTERS.md` (Emma, Tom, Sarah, James, Aisha) — **count set by format: 2 for a comparison (hard max), up to 4 for a ranking, 0–1 for an explainer; hard ceiling 4.** Never create new characters
+- Select characters from the fixed roster in `references/CHARACTERS.md` (Emma, Tom, Sarah, James, Aisha) — **if the episode has exactly TWO named characters they must be one man (Tom, James) and one woman (Emma, Sarah, Aisha)** — **count set by format: 2 for a comparison (hard max), up to 4 for a ranking, 0–1 for an explainer; hard ceiling 4.** Never create new characters
 - Replace US examples and analogies with UK ones
 - Never copy sentences verbatim — rewrite in Monkey Finance voice
 
