@@ -1,3 +1,16 @@
+# Character References
+
+> ⚠️ **AUDITED AND CORRECTED 28 Dec 2026 — all five descriptions below were WRONG.**
+> The text here had drifted from the actual reference artwork in Drive
+> (`1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps`), and nobody had compared the two. Every
+> description now matches the real image, verified by opening each file and looking at it.
+> **This caused a real production defect:** on the 27 Dec retirement episode the text said
+> Emma had dark hair (she is blonde) and Aisha had long straight black hair (she has dark
+> curly hair). Flow was given both the images and the text, resolved the conflict in favour
+> of the text, and **swapped the two characters through all 27 of their scenes.**
+> **Rule: if you change a reference image, change the description in the same commit, and
+> open the image to check. Never write a description from memory.**
+
 # CHARACTERS.md — Fixed Character Roster
 
 Five characters. **How many appear is set by the episode's FORMAT — see Selection Rules below.
@@ -11,42 +24,42 @@ Copy the one-liner prompt directly into `00b-character-references.txt` for the e
 ## The Five Characters
 
 ### Emma
-**Colour identity:** Teal (#2EC4B6)
+**Colour identity:** Navy & green
 **Role:** Young professional, early starter, optimistic
 **One-liner prompt:**
-`Emma: 2D colourful whiteboard animation style. Clean white background. Emma standing, arms at sides, neutral expression, young woman in her late twenties with shoulder-length dark hair, wearing a teal blazer and white shirt, smart-casual. Bold colourful hand-drawn illustration.`
+`Emma: 2D colourful whiteboard animation style. Clean white background. Emma standing, arms at sides, neutral expression, woman with long wavy blonde hair, wearing a navy cardigan over a rust-orange blouse, a long dark-green skirt and brown ankle boots. Bold colourful hand-drawn illustration.`
 
 ---
 
 ### Tom
-**Colour identity:** Amber (#F4A261)
+**Colour identity:** Teal & denim
 **Role:** Mid-career professional, late starter, relatable
 **One-liner prompt:**
-`Tom: 2D colourful whiteboard animation style. Clean white background. Tom standing, hands in pockets, neutral expression, man in his late thirties with short brown hair, wearing an amber shirt and dark trousers, smart-casual. Bold colourful hand-drawn illustration.`
+`Tom: 2D colourful whiteboard animation style. Clean white background. Tom standing, hands in pockets, neutral expression, man with short brown hair and a short beard, wearing a teal denim jacket over a navy t-shirt, dark blue jeans and brown trainers. Bold colourful hand-drawn illustration.`
 
 ---
 
 ### Sarah
-**Colour identity:** Purple (#9B59B6)
+**Colour identity:** Coral & teal
 **Role:** Homeowner, property-focused, cautious decision-maker
 **One-liner prompt:**
-`Sarah: 2D colourful whiteboard animation style. Clean white background. Sarah standing, arms crossed loosely, neutral expression, woman in her mid-thirties with curly auburn hair, wearing a purple cardigan and grey trousers, smart-casual. Bold colourful hand-drawn illustration.`
+`Sarah: 2D colourful whiteboard animation style. Clean white background. Sarah standing, arms crossed loosely, neutral expression, woman with long wavy dark-brown hair, wearing a coral cardigan over a mustard top, teal trousers and brown ankle boots. Bold colourful hand-drawn illustration.`
 
 ---
 
 ### James
-**Colour identity:** Navy (#2C3E7A)
+**Colour identity:** Grey & denim
 **Role:** Experienced professional, higher earner, tax-aware
 **One-liner prompt:**
-`James: 2D colourful whiteboard animation style. Clean white background. James standing, arms at sides, neutral expression, man in his mid-forties with short greying hair, wearing a navy jumper and dark chinos, smart-casual. Bold colourful hand-drawn illustration.`
+`James: 2D colourful whiteboard animation style. Clean white background. James standing, arms at sides, neutral expression, man with short brown hair and a beard, wearing a grey hooded sweatshirt, blue jeans and grey trainers. Bold colourful hand-drawn illustration.`
 
 ---
 
 ### Aisha
-**Colour identity:** Coral (#E8694A)
+**Colour identity:** Navy & olive
 **Role:** First-time investor, career-focused, numbers-driven
 **One-liner prompt:**
-`Aisha: 2D colourful whiteboard animation style. Clean white background. Aisha standing, arms at sides, neutral expression, woman in her early thirties with long straight black hair, wearing a coral blouse and black trousers, smart-casual. Bold colourful hand-drawn illustration.`
+`Aisha: 2D colourful whiteboard animation style. Clean white background. Aisha standing, arms at sides, neutral expression, woman with brown skin and shoulder-length dark curly hair, wearing a navy blazer over a blue-and-white striped shirt, olive-green trousers and brown loafers. Bold colourful hand-drawn illustration.`
 
 ---
 
