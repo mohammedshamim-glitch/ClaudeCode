@@ -208,6 +208,7 @@ Before delivering, verify:
 
 ## ⚠️ Binding guardrails — these override anything above
 
+**DESCRIPTION LENGTH: target ~1,800-2,500 chars INCLUDING appended chapters, 3,000 hard ceiling (Sham, 29 Dec 2026 — "way too long").** YouTube's 5,000 limit is NOT the target. Keyword-first line 1, a 2-3 line hook that lands before "Show more", headline numbers, 4-6 bullets max, caveat, links, T212, disclosure. Cut anything that re-tells the video or repeats figures. Report the character count.
 Take chapter timestamps from the REAL `audio_timings_new.csv`, never estimated.
 **The `[CHAPTERS]` section ALWAYS starts with a literal `Chapters:` line, then the timestamps**
 (Sham, 17 Dec 2026 — "keep the format consistent for all descriptions"). `upload_youtube.py`
