@@ -66,7 +66,7 @@ Use arrows, lines, and pointing to guide the viewer's eye through the compositio
 
 ### Monkey (guide, narrator, reactor — appears in many scenes)
 - The same monkey mascot, used as the consistent guide and emotional anchor
-- Aim for the monkey in a large share of scenes (roughly 60–80% is a good target) — present enough to anchor the video, while leaving pure stat/data scenes to breathe
+- Aim for the monkey in **60–70% of scenes** (Sham narrowed this from 60–80% on 29 Dec 2026) — present enough to anchor the video, while leaving pure stat/data scenes to breathe. 70% is a CEILING, not a target: when in doubt now, leave him OUT and let the number fill the frame.
 
 **THE GOLDEN RULE: The monkey must always be DOING something — never just standing.**
 

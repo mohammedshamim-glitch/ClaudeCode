@@ -5,7 +5,7 @@ description: >
   Generates one eye-catching, narrative-aligned prompt per narration scene, ready for Grok text-to-image generation (Stage 4 of the pipeline).
   Outputs static image prompts only (04-image-prompts.txt). Each prompt ties 
   directly to the script moment, extracts statistics for on-canvas visualisation, and respects 
-  strict character and style rules (the monkey mascot appears in many scenes — target ~60–80%; write just "Monkey", never a suit colour).
+  strict character and style rules (the monkey mascot appears in 60–70% of scenes; write just "Monkey", never a suit colour).
   Use this skill whenever Sham asks to generate image prompts, create scene visuals,
   turn a script into animation prompts, run Stage 4 of the pipeline, or says anything like
   "generate the image prompts", "create the scene visuals", "what does scene X look like",
@@ -159,10 +159,10 @@ Full action library is in `references/VISUAL-RULES.md`.
 |---|---|
 | **Scene 01** | Monkey — brand intro |
 | **Final scene** | Monkey — brand sign-off |
-| **Most scenes** | Monkey — present in ~60–80% of all scenes as guide, narrator, reactor |
+| **Most scenes** | Monkey — present in **60–70%** of all scenes as guide, narrator, reactor |
 | **Stat-heavy / diagram scenes** | No monkey — pure data/diagram visuals only (~20% of scenes) |
 
-**Monkey threshold:** Use a monkey in approximately 60–80% of scenes. The monkey is the consistent visual narrator throughout the video — always active, always doing something with a prop. Reserve no-monkey treatment only for scenes where a large statistic or diagram must dominate the entire frame without distraction (e.g. a full-canvas £680,000 reveal, a 40% tax threshold chart). If in doubt, include the monkey.
+**Monkey threshold: 60–70% of scenes — NARROWED from 60–80% by Sham on 29 Dec 2026** after the savings episode came in at 78% and he asked why it was so high. **70% is a hard ceiling, not a target.** The monkey is the consistent visual narrator — always active, always doing something with a prop — but roughly a third of the video should now be monkey-free so the big statistics and diagrams dominate the frame on their own. **If in doubt, LEAVE HIM OUT** (this reverses the old "if in doubt, include the monkey"). Count the percentage before delivering and cut monkey from pure-stat scenes until it lands in band.
 
 **Never use:**
 - ❌ Specifying any suit colour on the monkey — write just "Monkey" and let the look stay consistent
@@ -282,7 +282,7 @@ Total prompt count: matches the narration scene count exactly — typically 80�
 - [ ] **Scene numbers match the structured script** — consecutive 1, 2, 3 … through to the end (never `X.Y`)
 - [ ] **Every prompt starts** with `2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners.`
 - [ ] **Monkey written as just "Monkey"** — no suit colour specified
-- [ ] **Monkey** used in ~60–80% of scenes as guide, narrator, reactor
+- [ ] **Monkey in 60–70% of scenes** — count it; 70% is a ceiling, not a target
 - [ ] **Every monkey scene** has the monkey performing an active action with a prop — never just standing
 - [ ] **Named characters appear in scenes that reference them** — monkey never replaces a named character, only accompanies them
 - [ ] **Every stat scene** has the number explicitly drawn on the canvas
