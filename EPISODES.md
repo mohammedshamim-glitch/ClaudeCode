@@ -32,6 +32,14 @@ References, Completed archive) — they are needed every session.
 - **FLAG: Sham reinstated the Union Jack (29 Dec)**, reversing his own 24 Dec ⛔ NO FLAG rule. He was
   told it reverses that rule and chose it anyway. `PROMPTS.md` still bans it — **resolve before the
   next thumbnail** rather than leaving the contradiction.
+- **✅ SHAM CHOSE v1 AS THE LIVE THUMBNAIL (29 Dec).** It is now the file named exactly `thumbnail`;
+  v3 was demoted to `thumbnail-variant-c-no-silhouette.jpg` and `07-thumbnail-prompt.txt` was restored
+  to the prompt that actually produced v1. He was shown that v1 breaks two of his own 24 Dec rules —
+  the Parliament silhouette passes behind "BRITS" (no-overlap) and Monkey's head is ~34% of frame
+  height (ceiling is 25%) — and chose it anyway on taste. **Do not "fix" it.** Note v1's stack heights
+  are factually correct, so nothing misleading ships. ⚠️ **Two 24 Dec hard rules are now overridden by
+  Sham's own later choices (flag, overlap). `PROMPTS.md` contradicts the live thumbnail on both —
+  settle it before the next episode's Stage 2 instead of leaving a doc that the shipped work disproves.**
 - **Thumbnail took 3 rolls** (~pennies): v1 had the Parliament silhouette running behind "BRITS"
   (breaks the no-overlap rule) and Monkey's head at ~34% frame height; v2 fixed both but flattened the
   55+ stack, which is factually wrong (£33,420 vs £13,379). v3 is live as `thumbnail`; the other two
