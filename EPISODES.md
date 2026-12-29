@@ -12,6 +12,39 @@ fresh episode.
 **Live infrastructure folder IDs stay in `CLAUDE.md`** (root, Character
 References, Completed archive) — they are needed every session.
 
+## 2027-01-06 — Average Savings By Age UK (Wed slot) — STAGE 2 DONE
+
+- **Folder:** `1NELZtfaXiiIDyaHfFPlKNFYrTXoZEyLC` — `2026-12-29 — Average Savings By Age UK`
+- **Title (approved):** `Average Savings By Age UK — Are You Behind?` — search phrase in the first 25 chars.
+  Deliberately NOT "How Do You Compare?", which is word-for-word the salary episode 12 days earlier.
+- **Stage 1 evidence:** "average savings by age uk" 3,813/mo at competition 24; head term "savings by
+  age" 64,470/mo and **+58.3%**, GB 15%. Beat Premium Bonds (3,672/mo, competition 42, head term
+  **-73.2%**, Martin Lewis at 163k). Ranking format is our own best long-form (salary 357 views).
+- **Topics RULED OUT — already cloned in the UK:** Wealth Logic's Toyota Hybrid After 10 Years
+  (207,723) was taken by UK Finance Simplified on 27 Dec → **18,330 views in 2 days**; Tesla After
+  8 Years taken by British Finance with Jack on 13 Dec → 23,506. The clone farm localises their hits
+  within ~5 days, so any US-generic subject is a race we lose. **Our edge is UK-only subjects.**
+- **SOURCE VIDEO:** `A3SnyjiuMLE` "How Wealthy Are You Compared to Most?" (149,947, 13x) — the wealth
+  ranking, not the salary one. ⚠️ **Layout comes from the SALARY thumbnail (`2Bq_--kHwuM`, 748k, 65x)
+  instead**, because the wealth video's own thumbnail is a 4-tier pyramid of unlabelled clip-art that
+  breaks our subject-density rule and performs 5x worse. Sham compared both and chose the salary layout.
+  Source image saved as `00-source-thumbnail-wealth-logic.jpg`.
+- **FLAG: Sham reinstated the Union Jack (29 Dec)**, reversing his own 24 Dec ⛔ NO FLAG rule. He was
+  told it reverses that rule and chose it anyway. `PROMPTS.md` still bans it — **resolve before the
+  next thumbnail** rather than leaving the contradiction.
+- **Thumbnail took 3 rolls** (~pennies): v1 had the Parliament silhouette running behind "BRITS"
+  (breaks the no-overlap rule) and Monkey's head at ~34% frame height; v2 fixed both but flattened the
+  55+ stack, which is factually wrong (£33,420 vs £13,379). v3 is live as `thumbnail`; the other two
+  are `thumbnail-variant-a/b`. **Lesson: state relative heights numerically in the prompt** — "rising
+  left to right" is not enough when the real data is not a clean staircase.
+- **DATA (Finder/Censuswide, 2,000 GB adults, 12-14 Jan 2026):** 18-24 £2,699 · 25-34 £11,023 ·
+  35-44 £13,379 · 45-54 **£12,452 (DIPS)** · 55+ £33,420. All-adult mean £19,214; 16% have nothing.
+  The 45-54 dip is the hook. ⚠️ GB not UK, and a survey not ONS — ONS WAS (2020-22) gives a £10,400
+  median household financial wealth on a different definition. **Verify and state the definition in
+  the script.**
+- **NEXT:** Stage 3 script. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
+  structure (source-fidelity rule). Ranking format → up to 4 named characters.
+
 ## Current state (16 Dec 2026)
 - **⏳ IN FLIGHT — STAGE 2 (packaging gate), awaiting Sham's approval:**
   `2026-12-23 — Solar Panels UK vs No Solar — Who's Richer After 10 Years` →
