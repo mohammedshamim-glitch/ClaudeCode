@@ -126,7 +126,10 @@ References, Completed archive) — they are needed every session.
   bust the limit. Nothing in the pipeline was checking this before.
 - **Watch-next ids verified against the live uploads playlist**, not guessed: ELNNdlxXkyY (356 views,
   our best long-form) and lB5opl7lE_w (Cash ISA vs S&S ISA).
-- **NEXT:** images. 130 prompts to Flow (ask about a Short first), then Stage 7 assembly. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
+- **NO SHORT (Sham, 29 Dec)** — third episode running without one. Short assets not built.
+- **NEXT:** Sham generates the 130 images in Flow, uploads them to an `images/` subfolder, then
+  Stage 7 assembly (`create_video_kb.py <folder> --subs --crossfade`) and Stage 8 upload for
+  **Wed 6 Jan 2027, 16:00 UK**. Everything else for this episode is DONE and in Drive. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
   structure (source-fidelity rule). Ranking format → up to 4 named characters.
 
 ## Current state (16 Dec 2026)
