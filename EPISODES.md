@@ -82,6 +82,10 @@ References, Completed archive) — they are needed every session.
 - **Children handled as labelled icons, never figures** — scene 40 is three cost cards
   (MORTGAGE/FAMILY/NURSERY FEES) and scene 48 is three price tags (UNIVERSITY/DRIVING LESSONS/FIRST
   CAR) with 'x3', so the teenager-cost beat lands with no child drawn anywhere.
+- **💬 NEW BINDING RULE (29 Dec):** the character links must ALSO be posted as plain text in the chat
+  every time image prompts are created — not only in the file. Sham asked three times before it was
+  written down; the 27 Dec note covered the Flow header only, which is why it kept coming back.
+  Added to `CLAUDE.md` and `mf-3-images/SKILL.md`.
 - **Character links are in the Flow header** with the counts corrected to the real 102/22 (the first
   draft header carried placeholder counts of 84 and 33 — check these match before every handoff).
 - ⚠️ **130 images is the largest batch yet** (solar 128, retirement 116). Flagged to Sham.

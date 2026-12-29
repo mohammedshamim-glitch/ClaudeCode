@@ -269,6 +269,12 @@ Stage 4 rather than trusting this table, because the Monkey anchor has already b
 | James | `James.webp` | https://drive.google.com/file/d/1IztxLoPEjStNSA4w5YEXxFxAfLhVkn6s/view |
 | Sarah | `Sarah.webp` | https://drive.google.com/file/d/1SHZxcZz2j_7PKDcP4fie--ZJga5ZhIFP/view |
 
+**💬 ALSO POST THE LINKS AS PLAIN TEXT IN THE CHAT — EVERY TIME (Sham, 29 Dec 2026):**
+*"So every time you create the image prompts."* Putting them in the file is **not enough on its own**.
+When you report Stage 4 complete, list Monkey and only that episode's characters in the reply itself,
+each as a bare clickable URL on its own line, so he can tap them straight from the chat instead of
+opening a Drive file to get at them. He asked for this three times before it was written here.
+
 Save `04-image-prompts.txt` to Drive in the episode folder.
 Total prompt count: matches the narration scene count exactly — typically 80–120 prompts.
 
