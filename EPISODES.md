@@ -126,6 +126,19 @@ References, Completed archive) — they are needed every session.
   bust the limit. Nothing in the pipeline was checking this before.
 - **Watch-next ids verified against the live uploads playlist**, not guessed: ELNNdlxXkyY (356 views,
   our best long-form) and lB5opl7lE_w (Cash ISA vs S&S ISA).
+- **✅ STAGE 7 + 8 DONE (29 Dec). SHIPPED.**
+  MP4 11m53s, 1920x1080, 31MB, 2,009 karaoke events.
+  https://drive.google.com/file/d/15QPVsluuzYlNqJK3cTTj4xHUC6iHulwl/view
+  **Frame-verified at 0:55, 6:35 and 11:40** — Emma on-model (the reference image alone held her
+  identity with no written description in the prompts file), right images in the right places,
+  subtitles in sync.
+  **YouTube `0vTEAYdeiY4` — scheduled Wednesday 6 January 2027, 16:00 GMT.** Channel gate returned
+  "Monkey See Money". Both playlists inserted OK (The Real Math + Investing, ISAs & Pensions).
+  Thumbnail compressed to 206KB and uploaded. Studio: https://studio.youtube.com/video/0vTEAYdeiY4/edit
+- ⚠️ **DESCRIPTION WAS TOO LONG AND SHAM CAUGHT IT** — written to 5,104, trimmed to 4,943 against
+  YouTube's limit, and he still called it "way too long". Cut to **2,806** before upload. New binding
+  rule in `CLAUDE.md` + `mf-5-seo`: **target 1,800-2,500 chars, 3,000 hard ceiling, print the count**.
+  The retirement episode shipped just as bloated; the limit was being treated as the target.
 - **NO SHORT (Sham, 29 Dec)** — third episode running without one. Short assets not built.
 - **NEXT:** Sham generates the 130 images in Flow, uploads them to an `images/` subfolder, then
   Stage 7 assembly (`create_video_kb.py <folder> --subs --crossfade`) and Stage 8 upload for
