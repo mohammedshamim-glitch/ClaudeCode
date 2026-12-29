@@ -244,10 +244,9 @@ INSTRUCTIONS FOR FLOW (read first):
 - All money shown must be in UK pounds (£) only. Never use $ or €.
 - 16:9 landscape.
 
-CHARACTER REFERENCE IMAGES — download these and upload them to Flow BEFORE generating:
-- Monkey (the mascot) https://drive.google.com/file/d/1JPTyOPPI1bJsw_bX6K_O-DkurNpZ1IeM/view
-- [NAME] ([colour], [N] scenes) [link]
-Do NOT upload any other character — no one else appears in this episode.
+CHARACTERS IN THIS EPISODE — Monkey (the mascot, [N] scenes) and [NAME] ([N] scenes).
+Nobody else appears. [NAME] is [the written description from CHARACTERS.md].
+Never draw them as any other character.
 ============================================================
 ```
 

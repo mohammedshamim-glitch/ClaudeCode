@@ -82,7 +82,16 @@ References, Completed archive) — they are needed every session.
 - **Children handled as labelled icons, never figures** — scene 40 is three cost cards
   (MORTGAGE/FAMILY/NURSERY FEES) and scene 48 is three price tags (UNIVERSITY/DRIVING LESSONS/FIRST
   CAR) with 'x3', so the teenager-cost beat lands with no child drawn anywhere.
-- **💬 NEW BINDING RULE (29 Dec):** the character links must ALSO be posted as plain text in the chat
+- **💬 TWO LINKED RULE CHANGES (29 Dec), both from Sham:**
+  1. The character links must be posted as **plain text in the chat every time image prompts are
+     created** — he taps them from his phone. He asked three times before it was written down.
+  2. The links must **NOT** go in `04-image-prompts.txt` at all. **Flow cannot reach Google Drive**,
+     and he uploads the reference images to Flow by hand, so a Drive URL in the pasted file is dead
+     text that can only confuse the model. The 27 Dec Flow-header rule that put them there is
+     RETIRED. The file keeps the character names, scene counts and written descriptions — the
+     description is what Flow actually obeys when image and text disagree.
+  `04-image-prompts.txt` was rebuilt without the links and re-uploaded over the same file id.
+- **(superseded note kept for history):** the character links must ALSO be posted as plain text in the chat
   every time image prompts are created — not only in the file. Sham asked three times before it was
   written down; the 27 Dec note covered the Flow header only, which is why it kept coming back.
   Added to `CLAUDE.md` and `mf-3-images/SKILL.md`.
