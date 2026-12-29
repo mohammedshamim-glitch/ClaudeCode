@@ -110,7 +110,23 @@ References, Completed archive) — they are needed every session.
 - **🧹 ALSO SETTLED 29 Dec:** `04-image-prompts.txt` carries **no character section at all** — no Drive
   links, no reference block, no descriptions. Sham uploads the references to Flow by hand and Flow
   cannot reach Drive. The links go to him **in the chat** every time the prompts are made.
-- **NEXT:** Stage 6 — aeneas timings + the rest of the SEO package. Image handoff to Flow comes after. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
+- **✅ STAGE 6 DONE (29 Dec).** `audio_timings_new.csv` + `06-seo-metadata.txt`.
+  **aeneas REAL forced alignment: 130 rows, total 713.08s vs audio 713.16s — 0.08s drift.**
+  **Three-way gate CLEAR: 130 CSV rows == 130 clean paragraphs == 130 image prompts.**
+  Scene durations 1.88s-9.92s. Run as `/usr/bin/python3.11 generate_timings.py <folder>`.
+  CSV: https://drive.google.com/file/d/1qMmUR4MGHuNCnaBcjI1xhuDt4EwIFvAF/view
+- **15 chapters from the REAL timings** (never word counts): 0:00, 0:50, 1:21, 2:08, 2:43, 3:22,
+  3:56, 4:49, 5:44, 6:55, 8:09, 8:59, 9:35, 10:12, 11:00. A 16th at scene 102 (9:06) was dropped —
+  it sat only 7s after the 8:59 chapter, under YouTube's 10s minimum.
+- ⚠️ **CAUGHT BEFORE UPLOAD: the description came out at 5,104 chars, over YouTube's 5,000 limit.**
+  Trimmed the redundant "three paths in full" paragraph to **4,943**. **Verified by actually running
+  `parse_seo_metadata()` from `upload_youtube.py` over the file** — title, 12 tags, T212 block,
+  subscribe link and the `Chapters:` line all parse. **Add the length check to every Stage 6**: the
+  upload script appends the chapters section to the description, so the file can look fine and still
+  bust the limit. Nothing in the pipeline was checking this before.
+- **Watch-next ids verified against the live uploads playlist**, not guessed: ELNNdlxXkyY (356 views,
+  our best long-form) and lB5opl7lE_w (Cash ISA vs S&S ISA).
+- **NEXT:** images. 130 prompts to Flow (ask about a Short first), then Stage 7 assembly. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
   structure (source-fidelity rule). Ranking format → up to 4 named characters.
 
 ## Current state (16 Dec 2026)
