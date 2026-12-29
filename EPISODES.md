@@ -50,7 +50,28 @@ References, Completed archive) — they are needed every session.
   The 45-54 dip is the hook. ⚠️ GB not UK, and a survey not ONS — ONS WAS (2020-22) gives a £10,400
   median household financial wealth on a different definition. **Verify and state the definition in
   the script.**
-- **NEXT:** Stage 3 script. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
+- **✅ STAGE 3 DONE (29 Dec).** `02-narration-script-structured.txt` + `03-narration-script-clean.txt`:
+  **2,008 words, 130 scenes**, clean-script paragraphs == structured scene count == 130 (gate clear).
+  Longest scene 25 words, shortest 7. Source transcript saved (2,967 words).
+- ⚠️ **ONE NAMED CHARACTER, NOT FOUR — the source forced this and it overrode the plan.** The brief
+  said 4 characters (Tom/Emma/James/Aisha as age waypoints). The transcript says in its own words
+  *"we're going to follow one person's numbers the entire way through"* — Tyler, 34, carried from hook
+  to final scenario. The 24 Dec source-fidelity rule binds on **how many people it follows**, so the
+  script follows **Emma, 38** alone. This also agrees with doctrine's "single journey gets 0 or 1".
+  **Sham was told the plan changed and why.**
+- **Their beats, kept in order:** hook question → it is one number, not income → promise to walk the
+  whole ladder → introduce the one person → define the metric → climb the tiers → **THE AGE REVEAL**
+  (their mid-video twist) → re-rank the person honestly → three scenarios → callback → CTA.
+  Our equivalent of their "age reveal" is **the mean is not the typical** (£19,214 average vs 43% of
+  Emma's band holding ≤£1,000), because age IS our whole subject and could not also be the twist.
+- **Every figure audited in-session:** £13,379−£12,452=£927 ✓ · £33,420−£27,949=£5,471 ✓ ·
+  £13,379−£9,400=£3,979 ✓ · £150/mo = £34.62/wk ✓ · scenario 1 £9,400 → £6,994 real at 3% ✓ ·
+  scenario 2 £36,101 = 2.90× band ✓ · scenario 3 £75,209 = 6.04× band ✓. No $/€, no US terms.
+- **Added beyond the source:** a "where the money should actually sit" section (easy-access → Cash ISA
+  → Premium Bonds, in that order) — UK-only product value the US original cannot have.
+- ⚠️ **130 images is the most of any episode** (solar 128, retirement 116). Already merged 13 short
+  scenes to get down from 142. Flag the Flow capacity cost at Stage 4.
+- **NEXT:** Stage 4 image prompts. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
   structure (source-fidelity rule). Ranking format → up to 4 named characters.
 
 ## Current state (16 Dec 2026)
