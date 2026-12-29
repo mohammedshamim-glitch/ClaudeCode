@@ -98,7 +98,19 @@ References, Completed archive) — they are needed every session.
 - **Character links are in the Flow header** with the counts corrected to the real 102/22 (the first
   draft header carried placeholder counts of 84 and 33 — check these match before every handoff).
 - ⚠️ **130 images is the largest batch yet** (solar 128, retirement 116). Flagged to Sham.
-- **NEXT:** Stage 5 TTS, then Stage 6 aeneas + SEO. Image handoff to Flow comes AFTER Stage 6. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
+- **✅ STAGE 5 DONE (29 Dec).** `narration.mp3` — all 14 chunks generated in one run, **no quota hit**.
+  **11m 53s / 2,008 words / 168.9 wpm absolute** (target 165-171, ceiling 170 — in band).
+  Pace-lock slowed 9 of 14 chunks to 170; the fastest raw chunk was 193 wpm (chunk 13).
+  https://drive.google.com/file/d/1Q1mSvRC_pmzxcHkbEIrrgeDSH8olRJZK/view
+  Chunk WAVs preserved in `tts_chunks/` — do NOT delete until the episode is assembled and uploaded.
+- **🐒 MONKEY BAND NARROWED TO 60-70% (Sham, 29 Dec)** after he saw this episode at 78% and asked why.
+  70% is now a CEILING not a target, and "if in doubt LEAVE HIM OUT" replaces "if in doubt include".
+  Changed in `CLAUDE.md`, `mf-3-images/SKILL.md` and `VISUAL-RULES.md`. **Applies from the NEXT
+  episode** — this one stays at 78%, offered to Sham as a cheap rework and he did not take it up.
+- **🧹 ALSO SETTLED 29 Dec:** `04-image-prompts.txt` carries **no character section at all** — no Drive
+  links, no reference block, no descriptions. Sham uploads the references to Flow by hand and Flow
+  cannot reach Drive. The links go to him **in the chat** every time the prompts are made.
+- **NEXT:** Stage 6 — aeneas timings + the rest of the SEO package. Image handoff to Flow comes after. Pull the `A3SnyjiuMLE` transcript via Gemini first and follow its
   structure (source-fidelity rule). Ranking format → up to 4 named characters.
 
 ## Current state (16 Dec 2026)
