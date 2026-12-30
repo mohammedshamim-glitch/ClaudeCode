@@ -541,6 +541,8 @@ Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
   £ only, no character section in the file (no named characters in this episode anyway).
 - Outstanding: Stage 5 TTS (BLOCKED on the Gemini spend cap), 6 timings+SEO, 7 assembly, 8 upload.
   131 images to generate by hand in Flow — the capacity risk on two episodes in eight days.
+- Images subfolder `14BexMprdXoJRZtOtihbv6YINDW3Zr49D` created 30 Dec, awaiting Sham's Flow output.
+- Gemini cap re-tested 30 Dec after Stage 4: still HTTP 429. Stage 5 stays blocked until Sham raises it.
 - ⚠️ **Gemini API is over its monthly spend cap** — blocks TTS (`run_tts.py`) and `gen_images_api.py`.
   Sham must raise the cap at aistudio.google.com/spend before Stage 5 can run.
 - Corrections made to the brief's own figures: stamp duty surcharge is **5%** (not 3%, raised 31 Oct 2024);
