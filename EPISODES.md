@@ -558,3 +558,10 @@ Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
   Sham must raise the cap at aistudio.google.com/spend before Stage 5 can run.
 - Corrections made to the brief's own figures: stamp duty surcharge is **5%** (not 3%, raised 31 Oct 2024);
   UK 0% balance transfers run to **36 months** (not the US 18-21).
+
+## 30 Dec 2026 — weekly kickoff task DELETED (Sham)
+- `trig_01NmJM7GJgyFiNsh8XonECFb` (Wed 07:52 Stage 1 kickoff) deleted at Sham's request: it ran without the repo or vidIQ credit, skipped the demand and upload-list checks, and left no handoff here. Topics are now picked in a live session.
+- Its last run left two PROVISIONAL Stage 1 folders in the Drive root, NOT approved and NOT demand-checked:
+  - `2027-01-13 — New Build vs Old House UK (PROVISIONAL)` `14-YIecx2_cMvSVfma5oB8KvBQ_7xRtlF` (source aaASR9ze0N0, 90,986 views, 12.75x)
+  - `2027-01-16 — UK Gilts Explained (PROVISIONAL)` `1FT_KdAdMxQs3DKtdNXtKJaqgTOS1XFFe` (source qsOWmT7yVeI, 776,553 views, 17.71x)
+- Still running: daily pinned-comment poster, Mon weekly review, Mon/Wed/Fri growth comments, morning brief, one-shot housing go-live comment (30 Dec 16:10).
