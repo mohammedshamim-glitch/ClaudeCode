@@ -28,6 +28,18 @@ References, Completed archive) — they are needed every session.
 - ⚠️ **Honest deviation flagged to Sham:** the search phrase is NOT UK-specific, which bends
   Doctrine 2. Accepted because 80% of our audience is non-UK, but it is a deviation.
 - ⚠️ **Capacity risk:** second episode in 8 days, ~130 Flow images by hand, Gemini API out of credit.
+- **TITLE (Sham, 30 Dec):** he first chose Wealth Logic's exact title, then switched to the
+  recommendation: **"How The Rich Use Debt — 6 Ways (UK)"** — their listicle promise, opening on
+  the phrase 28,482 people a month actually search. Their own title "6 Ways Rich People Make Money
+  With Debt" is NOT a searched phrase ("rich people debt" is under 750/mo); it works for them
+  because they get Browse traffic and we get none.
+- ⚠️ **ENVIRONMENT FAULT HIT HERE — small text files were silently not persisting.** `open(...,'w')`
+  and `cat > f` reported success, then the file was gone; `os.path.exists` returned True in the
+  parent while a subprocess got FileNotFoundError on the same path. `sync` after writing, or
+  `printf '%s' "$VAR" > f; sync; sleep 1`, makes it stick. **Do not pass `/dev/stdin` to
+  `gen_images_api.py`** — it reads the prompt file TWICE (`parse_prompts()` then a plain `open()`),
+  so a pipe is consumed by the first read and the model silently receives an EMPTY prompt and
+  invents an unrelated thumbnail. Two Pro generations were wasted proving this.
 - **Stage 2 in progress.** `00-source-thumbnail-wealth-logic.jpg` = `1M6OXMDwRqOGq97SWsLKFiNCBccppcWKi`.
   **The source thumbnail DIFFERS from our v4 standard** — reported, not silently followed:
   (1) title sits in a BLACK TOP BAR in white caps, with no red box anywhere;
