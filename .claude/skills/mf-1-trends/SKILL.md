@@ -55,6 +55,8 @@ GET /youtube/v3/videos?part=snippet,statistics,contentDetails&id=ID1,ID2,...
 ```
 Extract: title, viewCount, publishedAt, duration, tags.
 
+**🏆 PICK BY RAW POPULARITY FIRST (Sham, 30 Dec 2026: "Why are you using median? We need the most popular").** Rank Wealth Logic's uploads by VIEWS, show Sham the top of that list with what we have already made marked against it, and recommend the highest-ranked one we have NOT made that has real UK demand. Never lead with a mid-table video because its multiple looks good. The median below is context only.
+
 **Always compute their MEDIAN views and judge every video against it** — a raw view count means
 nothing without it. (Wealth Logic's median is ~11,450, so their 658k salary video is 57× median,
 and that multiple is the signal, not the 658k.)
