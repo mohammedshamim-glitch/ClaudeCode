@@ -536,7 +536,11 @@ Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
   not Gemini: the Gemini project is over its monthly spend cap (HTTP 429)**. Script
   `02-` `1h90FrdvDeSTG0tXCha3Vj8rTRr62zxdU` / `03-` `1kMqMndsF9RxQQYrfxUbpFLI6UHFvmPvH`.
   **2,099 words / 131 scenes, gate verified 131 == 131. NO named characters** (the source uses none).
-- Outstanding: Stage 4 image prompts (131 images — Flow capacity risk), 5 TTS, 6 timings+SEO, 7, 8.
+- **Stage 4 ✅** `04-image-prompts.txt` `10U7SQwTlaqgNy7AYnMYgq6L70qLIrrCk` — 131 prompts, 1:1 with scenes,
+  numbering contiguous, Monkey in **85 of 131 = 64.9%** (inside the 60-70% band), policy sweep clean,
+  £ only, no character section in the file (no named characters in this episode anyway).
+- Outstanding: Stage 5 TTS (BLOCKED on the Gemini spend cap), 6 timings+SEO, 7 assembly, 8 upload.
+  131 images to generate by hand in Flow — the capacity risk on two episodes in eight days.
 - ⚠️ **Gemini API is over its monthly spend cap** — blocks TTS (`run_tts.py`) and `gen_images_api.py`.
   Sham must raise the cap at aistudio.google.com/spend before Stage 5 can run.
 - Corrections made to the brief's own figures: stamp duty surcharge is **5%** (not 3%, raised 31 Oct 2024);
