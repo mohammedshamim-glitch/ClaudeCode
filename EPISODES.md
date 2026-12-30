@@ -597,4 +597,4 @@ Folder `1WWVaA5kpKCR3i7oG34-UxSixM2a5-jMP` · `01-trend-report.md` `1x1Rq468vyqt
 - Working title `Don't Pay Cash For Your Next Car (UK)`; `--topic=property`.
 - ⚠️ Risks: overlap with our PCP vs Buying (`AlBiKr1LkiE`) — keep it cash vs CHEAP finance; clone farm owns the verbatim UK title; verify US dealer-kickback claims for the UK.
 - **Lesson (Sham, 30 Dec): rank the source channel by RAW VIEWS and work down the list, skipping what we've made. Don't lead with the median multiple.**
-- Next: Stage 2 packaging (title + thumbnail).
+- **Stage 2 drafted 30 Dec, AWAITING APPROVAL (nothing generated).** Source thumb `1kd-kazY6pF4rJIzNzdiRRN-ydXx83cqM` (WL: NEVER PAY / CASH in red text, arrow to a red sports car, host pushing back a cash stack). Our v4: NEVER PAY / [CASH], Monkey left waist-up with a stop palm at a £50 stack banded YOUR SAVINGS, red UK hatchback with £25,000 windscreen sticker + 0% FINANCE sign. Titles: PRIMARY `Don't Pay Cash For Your Next Car (UK)` · ALT A `Pay Cash For A Car Or Finance It? (UK)` · ALT B `Should You Pay Cash For A Car? The UK Maths`.
