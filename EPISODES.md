@@ -539,10 +539,15 @@ Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
 - **Stage 4 ✅** `04-image-prompts.txt` `10U7SQwTlaqgNy7AYnMYgq6L70qLIrrCk` — 131 prompts, 1:1 with scenes,
   numbering contiguous, Monkey in **85 of 131 = 64.9%** (inside the 60-70% band), policy sweep clean,
   £ only, no character section in the file (no named characters in this episode anyway).
-- Outstanding: Stage 5 TTS (BLOCKED on the Gemini spend cap), 6 timings+SEO, 7 assembly, 8 upload.
   131 images to generate by hand in Flow — the capacity risk on two episodes in eight days.
 - Images subfolder `14BexMprdXoJRZtOtihbv6YINDW3Zr49D` created 30 Dec, awaiting Sham's Flow output.
-- Gemini cap re-tested 30 Dec after Stage 4: still HTTP 429. Stage 5 stays blocked until Sham raises it.
+- Gemini cap was raised by Sham on 30 Dec; both the text and TTS endpoints returned 200 and Stage 5 ran.
+- **Stage 5 ✅** `narration.mp3` `1AP4tCopf3lHIBO4Yp62pHNYBmhtovh2I` — 12m22s, **169.6 wpm** (target 165-171, ceiling 170). 14 chunks, 12 pace-locked, backed up in `tts_chunks/`.
+- **Stage 6 ✅** `audio_timings_new.csv` `1n-P7hJOiz2TadJ_DrtYtGoQPCYteXzJH` — 131 rows, total 742.44s vs audio 742.51s (0.07s drift). `06-seo-metadata.txt` `1IchG4mQRpQ8PZXDHA2EQUMFWIK37n9YI`, **description 2,442 chars** incl. chapters (target 1,800-2,500).
+- ⚠️ **`parse_seo_metadata()` needs `PRIMARY ...:` on its OWN line with the title on the NEXT line.** Writing `PRIMARY: <title>` on one line makes the regex capture the line BELOW, so the parser returned ALT A as the title. Caught by asserting the parsed title before upload - do that every episode.
+- **Images ✅** 131 uploaded to `14BexMprdXoJRZtOtihbv6YINDW3Zr49D`, no gaps, no duplicates. Zip trashed and re-counted. Flow's export also held 2 stray `Cartoon_monkey_in_green_suit_*.jpg` reference files - excluded.
+- **THREE-WAY GATE CLEAR: 131 CSV rows == 131 clean paragraphs == 131 images.** Frame-checked 43 and 131: on-model, £ only.
+- Outstanding: Stage 7 assembly, 8 upload (Sat 9 Jan 16:00 UK, --topic=invest), 9 Short (ASK first), 10 wrap-up.
 - ⚠️ **Gemini API is over its monthly spend cap** — blocks TTS (`run_tts.py`) and `gen_images_api.py`.
   Sham must raise the cap at aistudio.google.com/spend before Stage 5 can run.
 - Corrections made to the brief's own figures: stamp duty surcharge is **5%** (not 3%, raised 31 Oct 2024);

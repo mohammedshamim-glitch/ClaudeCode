@@ -781,3 +781,18 @@ first try, 2,879 words. **Rule: in any Gemini call, prefer `gemini-flash-latest`
 over a pinned version number.** The image generator is the exception: it names `gemini-3-pro-image`
 deliberately, because thumbnail quality is version-sensitive and a silent model change there would
 alter the house style.
+
+## `parse_seo_metadata()` title regex — `PRIMARY` must be on its own line (30 Dec 2026)
+`upload_youtube.py:392` uses `re.search(r'PRIMARY[^\n]*\n([^\n\[]+)', ...)`. `PRIMARY[^\n]*`
+swallows the whole line, so the capture group takes the line BELOW it. Writing
+`PRIMARY: How The Rich Use Debt — 6 Ways (UK)` on one line therefore parsed the title as
+`ALT A: How The Rich Use Debt To Get Richer (UK)` — the video would have gone live under the
+wrong title with a clean exit code. The shipped format is:
+
+```
+PRIMARY (LOCKED at Stage 2, <date>):
+<the title on its own line>
+```
+
+**Always import `parse_seo_metadata` and assert the parsed title equals the locked title before
+uploading `06-seo-metadata.txt`.** A format that merely looks right is not a format that parses.
