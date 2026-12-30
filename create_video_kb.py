@@ -39,7 +39,8 @@ def get_access_token():
             "https://www.googleapis.com/oauth2/v1/tokeninfo",
             params={"access_token": tokens["access_token"]}
         )
-        if r.ok and r.json().get("expires_in", 0) > 60:
+        # 900s, not 60s: a cached token with ~2 min left expired mid-download on 30 Dec 2026 (401 at scene 129)
+        if r.ok and r.json().get("expires_in", 0) > 900:
             return tokens["access_token"]
     r = requests.post("https://oauth2.googleapis.com/token", data={
         "client_id":     tokens["client_id"],
@@ -98,10 +99,10 @@ def drive_load_csv(token, file_id):
     return list(reader)
 
 def drive_download_file(token, file_id, local_path):
-    r = requests.get(
-        f"https://www.googleapis.com/drive/v3/files/{file_id}?alt=media",
-        headers={"Authorization": f"Bearer {token}"}, stream=True
-    )
+    url = f"https://www.googleapis.com/drive/v3/files/{file_id}?alt=media"
+    r = requests.get(url, headers={"Authorization": f"Bearer {token}"}, stream=True)
+    if r.status_code == 401:  # token expired mid-run: refresh once and retry
+        r = requests.get(url, headers={"Authorization": f"Bearer {get_access_token()}"}, stream=True)
     r.raise_for_status()
     with open(local_path, "wb") as f:
         for chunk in r.iter_content(chunk_size=8192):
