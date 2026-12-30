@@ -11,3 +11,16 @@ __pycache__/
 # transient render artifacts from create_video_kb.py
 pad_*.jpg
 video_kb.mp4
+
+# thumbnail scratch dirs (assets live in Drive)
+tbg/
+td2/
+td3/
+tdebt/
+monkey_anchor.png
+07tp.txt
+p*.txt
+seg_*.mp4
+video_kb.mp4
+merged.mp4
+narration.wav
