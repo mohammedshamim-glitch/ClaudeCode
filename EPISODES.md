@@ -567,10 +567,10 @@ Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
 - Still running: daily pinned-comment poster, Mon weekly review, Mon/Wed/Fri growth comments, morning brief, one-shot housing go-live comment (30 Dec 16:10).
 - **30 Dec — Drive root tidied (Sham).** → Completed: Gold vs Silver, Invest £5 A Day, Renting vs Buying, Average Savings By Age (scheduled 6 Jan). → Archive (`1xTY0ksZH8JAKAWmX1Io5h-lJ0Z9c0LZn`): AI Bubble Cracked, Oil Above £101, Overpay Mortgage (drafts), S&P 500 vs Global (parked), New Build + UK Gilts (provisional). Empty Budget 2026 folder trashed. Root now holds only infrastructure folders; new episodes start there.
 
-## 2027-01-09 — UK Gilts Explained  (Saturday slot) — STAGE 1 AWAITING APPROVAL
+## 2027-01-09 — UK Government Bonds Explained  (Saturday slot)
 Folder `1zBsz4ATnwo0-yR3aRf3T9a46od-jX8lc` · `01-trend-report.md` `1fYUgWkJJz_1vwKkbgHOBA-kBD1efTqNw` · publishes Sat 9 Jan 2027 16:00 UK
-- **Stage 1 done 30 Dec, NOT yet approved.** Source: Wealth Logic `qsOWmT7yVeI` "If You Don't Understand Bonds, You Don't Understand Money", 776,967 views = **67.7x** their median (11,485 across 245 long-forms). Biggest WL hit not yet made by us (own uploads paged: 58 videos, nothing on gilts/bonds).
-- Proposed title (Stage 2 confirms): **UK Gilts Explained — If You Don't Understand Bonds, You Don't Understand Money**.
+- **Stage 1 ✅ APPROVED by Sham 30 Dec.** Folder renamed to `2027-01-09 — UK Government Bonds Explained`. Source: Wealth Logic `qsOWmT7yVeI` "If You Don't Understand Bonds, You Don't Understand Money", 776,967 views = **67.7x** their median (11,485 across 245 long-forms). Biggest WL hit not yet made by us (own uploads paged: 58 videos, nothing on gilts/bonds).
+- Working title (Sham: lead with "UK government bonds", keep it short): **UK Government Bonds Explained (Gilts)** (37 chars). Stage 2 locks it after the vidIQ GB check on "uk government bonds" / "gilts" / "uk bonds".
 - **Demand = PROXY only.** vidIQ had 3 credits (needs 5); Google Trends/autocomplete blocked by proxy. Evidence is UK videos on the subject: Mitch Shoesmith 160k (Sep 26), Martin Lewis 134k (Oct 26), PensionCraft 105k + 65k (1 Dec 26). Re-run vidIQ GB keyword check after midnight UTC before Stage 2.
 - **Risks:** explainer format (our explainers died); clone-farm UK gilts video got only 10,077; Martin Lewis/PensionCraft own the terms; cash-ISA-limit status for Apr 2027 conflicts between sources — verify on GOV.UK at Stage 3.
 - Rejected: New Build vs Old House (7.9x, UK subject taken at 198k), Hybrid After 10 Years (UK clone live 27 Dec), Leasing vs Buying (overlaps PCP `AlBiKr1LkiE` → retitle candidate).
