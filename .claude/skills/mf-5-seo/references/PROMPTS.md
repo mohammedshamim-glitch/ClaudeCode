@@ -21,6 +21,14 @@ Why it changed: I pulled and VIEWED the actual thumbnails of the biggest perform
 - Say **"plain generic banknotes showing only a £ symbol and no portrait of any person"** or the model draws the monarch on them.
 - £ only, never $/€. No company/person names. Never spoil which option wins.
 
+### 🐒 IF PRO DRAWS AN OFF-MODEL MONKEY, FIX HIM ALONE ON FLASH (Sham, 30 Dec 2026: "the monkey doesn't look like ours... stop wasting credits")
+On the car thumbnail Pro drew flat vector Monkey with a round gold PIN for the 'M'. Fix that cost one Flash call, not a Pro re-roll:
+generate ONLY a waist-up Monkey on pure white with Flash + `Monkey.png`, with the RENDERING spelled out ("soft coloured-pencil and
+crayon rendering with visible hatching on fur and suit, sage-green suit with yellow-green edging, SMALL GOLD LETTER M STITCHED on the
+left chest, NOT a badge, NOT a pin, no circle; do not flatten into vector art"), then composite him into the left third with white
+keyed to alpha. Model-drawn and waist-up, so it obeys the "never paste the full-body anchor" rule. Put that rendering sentence in
+every thumbnail prompt from now on.
+
 ### 🔻 STEP ZERO — DOWNLOAD THE SOURCE THUMBNAIL FIRST, EVERY TIME (Sham, 27 Dec 2026)
 
 **Before writing a single word of a thumbnail prompt, fetch the Wealth Logic source video's own thumbnail at full size, LOOK at it, and save it to the episode folder as `00-source-thumbnail-wealth-logic.jpg`.** Sham's instruction: *"can you download the thumbnail from wealth logic. Do this every time moving forward."*
