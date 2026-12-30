@@ -819,3 +819,10 @@ uploading `06-seo-metadata.txt`.** A format that merely looks right is not a for
   cuts. Unknown flags now abort. Crossfade in the full render is not implemented - an open decision.
 - **Temp litter:** segments were written next to the output in the repo folder (262 files). Now a
   private temp dir, removed after the mux.
+
+## Keyword demand without vidIQ — `check_demand.py` (30 Dec 2026)
+- vidIQ ran out (3 credits, keyword tool costs 5) mid-Stage 1. Google Trends and YouTube autocomplete were both proxy-blocked.
+- Fix: `suggestqueries.google.com` and `trends.google.com` added to the `maxm cloud` environment allowlist (Sham approved).
+- **Autocomplete works and is the backup.** It returns real typed phrases in popularity order; a phrase that shows up under several seeds is the exact-match title (`uk government bonds explained` appeared under both "uk government bonds" and "uk bonds").
+- **Google Trends returns 429 every time** to scripted calls from this server, even after a 45s pause. Not worth more effort; use the Trends website by hand if a relative-volume graph is truly needed.
+- Autocomplete gives ORDER, not volume. Pair it with the Data API top-video views (built into the script) for the size signal.
