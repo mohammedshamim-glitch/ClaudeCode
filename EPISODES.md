@@ -565,3 +565,4 @@ Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
   - `2027-01-13 — New Build vs Old House UK (PROVISIONAL)` `14-YIecx2_cMvSVfma5oB8KvBQ_7xRtlF` (source aaASR9ze0N0, 90,986 views, 12.75x)
   - `2027-01-16 — UK Gilts Explained (PROVISIONAL)` `1FT_KdAdMxQs3DKtdNXtKJaqgTOS1XFFe` (source qsOWmT7yVeI, 776,553 views, 17.71x)
 - Still running: daily pinned-comment poster, Mon weekly review, Mon/Wed/Fri growth comments, morning brief, one-shot housing go-live comment (30 Dec 16:10).
+- **30 Dec — Drive root tidied (Sham).** → Completed: Gold vs Silver, Invest £5 A Day, Renting vs Buying, Average Savings By Age (scheduled 6 Jan). → Archive (`1xTY0ksZH8JAKAWmX1Io5h-lJ0Z9c0LZn`): AI Bubble Cracked, Oil Above £101, Overpay Mortgage (drafts), S&P 500 vs Global (parked), New Build + UK Gilts (provisional). Empty Budget 2026 folder trashed. Root now holds only infrastructure folders; new episodes start there.
