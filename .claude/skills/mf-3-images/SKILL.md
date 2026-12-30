@@ -2,12 +2,12 @@
 name: mf-3-images
 description: >
   State-of-the-art image prompt generator for Monkey Finance whiteboard animation videos.
-  Generates one eye-catching, narrative-aligned prompt per narration scene, ready for Grok text-to-image generation (Stage 4 of the pipeline).
+  Generates one eye-catching, narrative-aligned prompt per narration scene, ready for Grok text-to-image generation (Stage 6 of the pipeline).
   Outputs static image prompts only (04-image-prompts.txt). Each prompt ties 
   directly to the script moment, extracts statistics for on-canvas visualisation, and respects 
   strict character and style rules (the monkey mascot appears in 60–70% of scenes; write just "Monkey", never a suit colour).
   Use this skill whenever Sham asks to generate image prompts, create scene visuals,
-  turn a script into animation prompts, run Stage 4 of the pipeline, or says anything like
+  turn a script into animation prompts, run Stage 6 of the pipeline, or says anything like
   "generate the image prompts", "create the scene visuals", "what does scene X look like",
   "make the prompts for Grok", or "image prompt generation".
   Always consult this skill before writing a single image prompt for Monkey Finance — never
@@ -90,7 +90,7 @@ Example — stat scene (no monkey):
 
 ### Pass 3 — Quality Edit (The Director Again)
 Read all prompts as a sequence. Check:
-- [ ] **Run `check_prompt_alignment.py` and READ the side-by-side file, every pair** (see "Stage 4 gate" below). A matching count is NOT a matching sequence.
+- [ ] **Run `check_prompt_alignment.py` and READ the side-by-side file, every pair** (see "Stage 6 gate" below). A matching count is NOT a matching sequence.
 - [ ] **Every figure, label and price is a literal quoted string** — never "a figure", "a number", "a bundle of banknotes"
 - [ ] Visual variety across adjacent prompts
 - [ ] Emotional arc flows naturally
@@ -103,7 +103,7 @@ Read all prompts as a sequence. Check:
 
 ---
 
-## 🔒 Stage 4 gate — the alignment check (BINDING, added 30 Dec 2026)
+## 🔒 Stage 6 gate — the alignment check (BINDING, added 30 Dec 2026)
 
 **What went wrong on the debt episode:** one beat got two prompts (scene 62 repeated 61's "Step one. Buy"), and scene 122 ("use the float") got none. The count check returned 132; it was "fixed" by removing a prompt to hit 131, and the wrong one went. The file then held 131 prompts for 131 scenes, so every gate passed, while **every image from 62 to 121 showed the line before it**. "Six: the cost of your money" played over the wrong picture. Separately, Flow drew dollar signs in 14 images, including a full-frame "$100,000", because prompts said things like "a bold black figure" and left the currency to the model.
 
@@ -232,7 +232,7 @@ One dominant element with generous white space. Overcrowded compositions lose im
 
 ---
 
-## Character Reference File — Create at Stage 4 (if named characters present)
+## Character Reference File — Create at Stage 6 (if named characters present)
 
 If the episode uses named characters, create `00b-character-references.txt` and save it to the episode Drive folder alongside `04-image-prompts.txt`. This file is used by the TTS and image generation phases for consistent character identity.
 
@@ -285,7 +285,7 @@ to Flow himself, and Flow cannot reach Drive. Post the links in your reply inste
 **List Monkey ALWAYS, plus only the characters that actually appear in this episode.**
 Listing a character who is not in the episode invites Flow to draw them.
 Live ids in the Character References folder (`1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps`) — re-read them at
-Stage 4 rather than trusting this table, because the Monkey anchor has already been replaced once:
+Stage 6 rather than trusting this table, because the Monkey anchor has already been replaced once:
 
 | Character | File | Link |
 |---|---|---|
@@ -298,7 +298,7 @@ Stage 4 rather than trusting this table, because the Monkey anchor has already b
 
 **💬 ALSO POST THE LINKS AS PLAIN TEXT IN THE CHAT — EVERY TIME (Sham, 29 Dec 2026):**
 *"So every time you create the image prompts."* They never go in the file (above).
-When you report Stage 4 complete, list Monkey and only that episode's characters in the reply itself,
+When you report Stage 6 complete, list Monkey and only that episode's characters in the reply itself,
 each on its own line as `Name: https://drive.google.com/uc?export=download&id=<FILE_ID>` (a DIRECT-DOWNLOAD link labelled with the character's name, never a bare `/view` link — Sham, 30 Dec 2026), so he can tap them straight from the chat instead of
 opening a Drive file to get at them. He asked for this three times before it was written here.
 
@@ -337,7 +337,7 @@ Save to Drive in the episode folder:
 - `04-image-prompts.txt` — always
 - `00b-character-references.txt` — only if named characters are present in this episode
 
-Then confirm: *"Stage 4 complete — {scene_count} image prompts (1 per narration scene). [Character reference file created for Emma and Tom / No named characters — monkey only.] Saved to Drive. Ready for your review before Stage 5."*
+Then confirm: *"Stage 6 complete — {scene_count} image prompts (1 per narration scene). [Character reference file created for Emma and Tom / No named characters — monkey only.] Saved to Drive. Ready for your review before Stage 4."*
 
 ---
 
@@ -361,4 +361,4 @@ Write **"Monkey"** — capital M, no article, and never a suit colour.
 No real people's names, and no channel branding on canvas, ever, including the final scene.
 Sweep the finished file for Flow policy triggers (torso/anatomy words, objects aimed at a person, children,
 distress words) before handoff — a regex pass takes seconds and beats a refusal 53 images into a batch.
-Do **NOT** ask Sham to generate the images yet — that handoff comes after Stage 6.
+**Stage 6 runs AFTER TTS (4) and timings + SEO (5)** — moved there by Sham on 30 Dec 2026 so the prompts are written against the FINAL scene list (an aeneas N+1 merge at Stage 5 can no longer orphan a prompt). Once Sham approves the prompts, the Flow handoff follows straight away.
