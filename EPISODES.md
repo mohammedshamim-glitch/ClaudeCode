@@ -12,6 +12,30 @@ fresh episode.
 **Live infrastructure folder IDs stay in `CLAUDE.md`** (root, Character
 References, Completed archive) — they are needed every session.
 
+## 2027-01-09 — How The Rich Use Debt UK (Sat 9 Jan slot)
+
+- **Folder:** `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew`
+- **Stage 1 DONE (29 Dec), topic approved by Sham.**
+  Source: Wealth Logic `rCHYttyvaw8` "6 Ways Rich People Make Money With Debt" — 343,984 views
+  = **30.0x their median** (11,483 across 245 videos). They revisited the subject with
+  `oXzx2nH3vxo` at 205,321 (17.9x), so it is proven twice on their channel.
+  Demand (vidIQ GB): "how the rich use debt" 28,482/mo **+113.9%**, competition 49;
+  "good debt vs bad debt" 28,663/mo +50.8%.
+- **Rejected on data:** hybrid-after-10-years (19.5x but GB demand ~0, car-shopping intent from
+  IN/PK) and BONDS (their #1 at 67.6x, but "bonds explained uk", "uk government bonds" and
+  "how to buy gilts" are all under 750/mo; generic "bonds" is competition 60 and unwinnable at
+  16 subs; COMPETITORS.md also shows they copied it from Lock Stock, who did 3.2M first).
+- ⚠️ **Honest deviation flagged to Sham:** the search phrase is NOT UK-specific, which bends
+  Doctrine 2. Accepted because 80% of our audience is non-UK, but it is a deviation.
+- ⚠️ **Capacity risk:** second episode in 8 days, ~130 Flow images by hand, Gemini API out of credit.
+- **Stage 2 in progress.** `00-source-thumbnail-wealth-logic.jpg` = `1M6OXMDwRqOGq97SWsLKFiNCBccppcWKi`.
+  **The source thumbnail DIFFERS from our v4 standard** — reported, not silently followed:
+  (1) title sits in a BLACK TOP BAR in white caps, with no red box anywhere;
+  (2) there is NO host figure, only a suited hand dropping a coin;
+  (3) THREE curved red arrows, not one.
+  Its strength is a left-to-right labelled chain (LOAN -> house -> shop -> bank, captioned
+  BORROW / CONTROL / CASH OUT), which satisfies our "two thirds must carry real words" rule.
+
 ## 2027-01-06 — Average Savings By Age UK (Wed slot) — STAGE 2 DONE
 
 - **Folder:** `1NELZtfaXiiIDyaHfFPlKNFYrTXoZEyLC` — `2026-12-29 — Average Savings By Age UK`
