@@ -547,7 +547,11 @@ Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
 - ⚠️ **`parse_seo_metadata()` needs `PRIMARY ...:` on its OWN line with the title on the NEXT line.** Writing `PRIMARY: <title>` on one line makes the regex capture the line BELOW, so the parser returned ALT A as the title. Caught by asserting the parsed title before upload - do that every episode.
 - **Images ✅** 131 uploaded to `14BexMprdXoJRZtOtihbv6YINDW3Zr49D`, no gaps, no duplicates. Zip trashed and re-counted. Flow's export also held 2 stray `Cartoon_monkey_in_green_suit_*.jpg` reference files - excluded.
 - **THREE-WAY GATE CLEAR: 131 CSV rows == 131 clean paragraphs == 131 images.** Frame-checked 43 and 131: on-model, £ only.
-- Outstanding: Stage 7 assembly, 8 upload (Sat 9 Jan 16:00 UK, --topic=invest), 9 Short (ASK first), 10 wrap-up.
+- **30 Dec — image QA after the first assembly (MP4 `1Ewc-YfYj8I229eRBgziZ69QWCw40We1P` is NOT shippable):**
+  - **Drift:** images 62-121 each showed the PREVIOUS line. Prompt 62 duplicated 61's "Step one. Buy" beat and scene 122 ("use the float") never had a prompt; the 132-count had been "fixed" by trimming the wrong prompt. Fixed in Drive: surplus 062 trashed, 063-122 renamed down one, new 122 added. **All 131 now verified by eye against their own narration line.**
+  - **Dollar signs:** 10 found in the first sweep (13, 22, 31, 61, 63->62, 92->91, 97->96, 119->118, 124, 126) - re-run in Flow and placed. 107 re-made with correct 3.1% arithmetic. **8 more found in the full review: 15, 26, 38, 51, 83, 88, 101, 109** (51 also showed invented figures) - re-run file `04d-image-prompts-RERUN-8.txt` (`1f6CKCdjroZdSbhiSqPDEi7IqNT_PehOm`), WAITING on Sham.
+  - `04-image-prompts.txt` (`10U7SQwTlaqgNy7AYnMYgq6L70qLIrrCk`) overwritten with the corrected numbering; passes `check_prompt_alignment.py` with 0 hard failures.
+- Outstanding: 8 Flow re-runs -> place them -> re-assemble (Stage 7) -> frame-verify; 8 upload (Sat 9 Jan 16:00 UK, --topic=invest), 9 Short (ASK first), 10 wrap-up (trash the Flow zips in Images/).
 - ⚠️ **Gemini API is over its monthly spend cap** — blocks TTS (`run_tts.py`) and `gen_images_api.py`.
   Sham must raise the cap at aistudio.google.com/spend before Stage 5 can run.
 - Corrections made to the brief's own figures: stamp duty surcharge is **5%** (not 3%, raised 31 Oct 2024);

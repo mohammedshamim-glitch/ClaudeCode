@@ -131,5 +131,5 @@ Proportional and Whisper fallbacks are BANNED for final output; if aeneas fails,
 **Verify CSV rows == clean-script paragraphs == image count before assembling.** If any disagree, STOP and
 report. To fix an N+1 CSV, find and merge the *split* scene — never the last two rows blindly.
 Assemble with `create_video_kb.py <folder_id> --subs` — **never without `--subs`**.
-**Frame-verify the output** (ffmpeg-extract 2–3 frames and LOOK) before sending it to Sham. A clean exit code
+**BEFORE assembling, review every image against its own narration line** with `review_image_sheets.py` (see the `mf-3-images` skill). On 30 Dec 2026 a 3-frame check passed a video in which 60 images were a scene late. Then also **frame-verify the output** (ffmpeg-extract 2–3 frames and LOOK) before sending it to Sham. A clean exit code
 does not mean the right images were used.

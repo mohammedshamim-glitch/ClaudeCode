@@ -78,19 +78,20 @@ Generate one output file:
 
 **Note: `05-video-prompts.txt` is deprecated and no longer generated.** Image prompts only.
 
-Format image prompts: `1 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. [scene description] Bold colourful hand-drawn illustration.`
+Format image prompts: `1 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. [scene description] Bold colourful hand-drawn illustration. Any money shown is British pounds (£) only — never a dollar sign, a euro sign or green American banknotes.`
 
 The 60% border + 16:9 instruction is always the **second sentence** — immediately after "Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners." and before any scene description. Never at the end.
 
 Example — monkey with prop:
-`1 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. A monkey pulling back a large curtain to reveal a bold question mark drawn on the canvas behind it, expression curious and wide-eyed. Bold colourful hand-drawn illustration.`
+`1 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. A monkey pulling back a large curtain to reveal a bold question mark drawn on the canvas behind it, expression curious and wide-eyed. Bold colourful hand-drawn illustration. Any money shown is British pounds (£) only — never a dollar sign, a euro sign or green American banknotes.`
 
 Example — stat scene (no monkey):
-`2 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. Bold hand-drawn text reading '£4,500' in thick red marker, underlined once. A small hand-drawn house sketch beside it with an arrow pointing to the number. Bold colourful hand-drawn illustration.`
+`2 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. Bold hand-drawn text reading '£4,500' in thick red marker, underlined once. A small hand-drawn house sketch beside it with an arrow pointing to the number. Bold colourful hand-drawn illustration. Any money shown is British pounds (£) only — never a dollar sign, a euro sign or green American banknotes.`
 
 ### Pass 3 — Quality Edit (The Director Again)
 Read all prompts as a sequence. Check:
-- [ ] Prompt count matches narration scene count exactly (1:1)
+- [ ] **Run `check_prompt_alignment.py` and READ the side-by-side file, every pair** (see "Stage 4 gate" below). A matching count is NOT a matching sequence.
+- [ ] **Every figure, label and price is a literal quoted string** — never "a figure", "a number", "a bundle of banknotes"
 - [ ] Visual variety across adjacent prompts
 - [ ] Emotional arc flows naturally
 - [ ] Every stat has the number explicitly written on canvas
@@ -99,6 +100,32 @@ Read all prompts as a sequence. Check:
 - [ ] Central 60% / 20% border instruction present in every image prompt
 - [ ] **Policy sweep (Flow refuses prompts silently-ish — do this BEFORE handoff)**: regex the finished file for TORSO/ANATOMY words on a person (stomach, chest, belly, waist, torso, thigh, hip, skin, bare, body), objects held or aimed AT a person (mirror/anything 'up toward her'), depictions of children ('child figures' -> a labelled family icon), and distress words (crying, tears, dead, blood). Express emotion through FACE and HANDS only; point props at OBJECTS, never at a person's face. Reword even harmless hits ('dead centre', 'tears a payslip') — a naive keyword filter does not read context.
 - [ ] **Character expressions**: every named character scene has a contextually appropriate facial expression — anxious/worried for setbacks, confident/relieved for wins, surprised for reveals, thoughtful for realisations
+
+---
+
+## 🔒 Stage 4 gate — the alignment check (BINDING, added 30 Dec 2026)
+
+**What went wrong on the debt episode:** one beat got two prompts (scene 62 repeated 61's "Step one. Buy"), and scene 122 ("use the float") got none. The count check returned 132; it was "fixed" by removing a prompt to hit 131, and the wrong one went. The file then held 131 prompts for 131 scenes, so every gate passed, while **every image from 62 to 121 showed the line before it**. "Six: the cost of your money" played over the wrong picture. Separately, Flow drew dollar signs in 14 images, including a full-frame "$100,000", because prompts said things like "a bold black figure" and left the currency to the model.
+
+**Before handing `04-image-prompts.txt` over, run:**
+```
+python3 check_prompt_alignment.py <03-narration-script-clean.txt> <04-image-prompts.txt> --side-by-side <scratchpad>/04-side-by-side.txt
+```
+- **Exit 1 = do not hand off.** It hard-fails on: count or numbering mismatch, duplicate numbers, any `$`/`€`, a prompt without the sterling closer, and any **numbered-item anchor** ("One:" … "Ten:", "Option two:", "Step three:") whose prompt does not draw that numeral. Run against the drifted debt file, the anchor check failed at exactly the three shifted cards (81, 95, 108) and passed the aligned ones. That is the check that would have caught it.
+- **Then READ the side-by-side file, all of it**: each narration line directly above its prompt. Ask of every pair, "does this picture show THIS sentence, not the one before or after?" The anchor check only samples the numbered scenes; reading proves the rest.
+- **Resolve every WARN.** A warning means a scene mentions money or figures without naming a literal `£` string. Write the exact text in quotes, e.g. `'£100,000'` or `'£1.50'`.
+- **If the count is off, find the BEAT.** Locate the duplicated or missing beat in the side-by-side file and fix that. **Never delete or add a prompt just to make the number come out right**; that is exactly how the debt episode broke.
+
+## 🖼️ After Flow returns — review every image by eye, before assembly (BINDING)
+
+The prompts can be perfect and Flow can still drift or decorate: scenes 61, 83, 88 and 101 had no money in their prompts and came back with `$` signs anyway. So once the images are uploaded and before Stage 7:
+```
+python3 -I review_image_sheets.py <local_images_dir> <03-narration-script-clean.txt> <scratchpad>/review
+```
+It tiles all images, 9 to a sheet, each with **its own narration line printed underneath**. Read every sheet. For each tile, check it shows that line and any money on it is in pounds. About 15 sheets for a 130-scene episode.
+- **OCR is not a substitute.** tesseract found 1 of 10 dollar signs on 30 Dec; hand-drawn marker defeats it.
+- **Spot-checking 3 frames of the finished video is not a substitute either.** On 30 Dec all three sampled frames fell outside the drifted stretch and passed.
+- List every failing scene with the reason, write corrected prompts for only those, and hand them to Sham as one re-run file.
 
 ---
 
@@ -111,6 +138,12 @@ Every image prompt must begin with these two statements in this exact order:
 ```
 
 Statement 1: style + background. Statement 2: composition constraints + aspect ratio. Then the scene description. Then the closing style line. No exceptions. No variations.
+
+**Mandatory closer — EVERY prompt, money in it or not (30 Dec 2026):**
+```
+Bold colourful hand-drawn illustration. Any money shown is British pounds (£) only — never a dollar sign, a euro sign or green American banknotes.
+```
+It goes on every prompt, not only the money scenes, because Flow adds decorative coins and notes to scenes that never asked for them (61, 83, 88 and 101 on the debt episode). A "£ only" line in the file header does **not** bind it; the clause must be in the prompt itself.
 
 **On-canvas TEXT must be a SINGLE solid colour (Sham, 26 Oct 2026):** any words, numbers, labels or arrows written on the canvas must be bold BLACK by default (or bold RED only for a key stat/warning) — NEVER multicoloured, rainbow, or per-letter different colours (it looks gimmicky and childish). When a scene has text/stats, state the colour explicitly, e.g. "the stat '£440,000' hand-written large in bold black marker".
 
@@ -223,9 +256,9 @@ If the episode has no named characters, skip this file entirely.
 
 ### Image Prompts (`04-image-prompts.txt`)
 ```
-1 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. [full scene description] Bold colourful hand-drawn illustration.
+1 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. [full scene description] Bold colourful hand-drawn illustration. Any money shown is British pounds (£) only — never a dollar sign, a euro sign or green American banknotes.
 
-2 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. [full scene description] Bold colourful hand-drawn illustration.
+2 2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners. All critical elements within the central 60% of the frame — minimum 20% clear margin on all edges. 16:9 widescreen aspect ratio, landscape composition. [full scene description] Bold colourful hand-drawn illustration. Any money shown is British pounds (£) only — never a dollar sign, a euro sign or green American banknotes.
 ```
 
 **Critical formatting:**
@@ -278,7 +311,11 @@ Total prompt count: matches the narration scene count exactly — typically 80�
 ## Final Quality Check — Clear All Before Delivering
 
 **Image prompts:**
-- [ ] **Prompt count matches narration scene count exactly** — 1 prompt per scene, no grouping
+- [ ] **`check_prompt_alignment.py` exits 0** — count, numbering, anchors, currency all pass
+- [ ] **Side-by-side file READ, every pair** — each prompt shows its own line, not a neighbour's
+- [ ] **Every WARN resolved** — every figure, label and price is a literal quoted `£` string
+- [ ] **Sterling closer on every prompt**
+- [ ] **Prompt count matches narration scene count exactly** — 1 prompt per scene, no grouping (necessary, NOT sufficient)
 - [ ] **Scene numbers match the structured script** — consecutive 1, 2, 3 … through to the end (never `X.Y`)
 - [ ] **Every prompt starts** with `2D colourful whiteboard animation style. Clean white background that fills the entire frame edge to edge, with no whiteboard frame, border, edge, tray, marker rail or rounded corners.`
 - [ ] **Monkey written as just "Monkey"** — no suit colour specified
@@ -311,7 +348,13 @@ Then confirm: *"Stage 4 complete — {scene_count} image prompts (1 per narratio
 
 ## ⚠️ Binding guardrails — these override anything above
 
-One prompt per narration scene, 1:1, consecutively numbered.
+One prompt per narration scene, 1:1, consecutively numbered — and **ALIGNED**: run `check_prompt_alignment.py`
+and read the side-by-side file before handoff. **A count match is not alignment** (debt episode, 30 Dec 2026:
+131 = 131, and 60 images were a scene late). If the count is off, find the duplicated or missing beat; never trim
+or pad to hit the number.
+**Every figure is a literal quoted string**, and **every prompt ends with the sterling closer**.
+**After Flow returns, review every image against its own line** with `review_image_sheets.py`, before Stage 7.
+Neither OCR nor a 3-frame spot check of the video counts as that review.
 Only `04-image-prompts.txt` is produced — `05-video-prompts.txt` and `05-kb-movements.txt` are **DEPRECATED**;
 do not generate them.
 **£ only — never $ or €.** Single solid colour on-canvas text, never rainbow or per-letter colours.

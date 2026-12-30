@@ -146,7 +146,7 @@ The binding rules, one line each. **Full detail, fix sequences and evidence are 
 - **aeneas row count:** CSV rows == clean-script paragraphs == image count. If any disagree, STOP and report. To fix an N+1 CSV, find and merge the *split* scene — never the last two rows blindly.
 - **Pre-upload channel check — now AUTOMATED in `upload_youtube.py`** (16 Dec 2026). `verify_channel()` calls `GET /youtube/v3/channels?part=snippet&mine=true` before a single byte is uploaded and aborts unless it returns **"Monkey See Money"**; it also aborts if it cannot confirm the identity at all. No manual check needed. If it stops you, re-authenticate — do not bypass it.
 - **Verify Drive folder IDs at session start** before saving anything — never trust a cached ID.
-- **Frame-verify every assembled video/Short** (ffmpeg-extract 2–3 frames and LOOK) before sending to Sham. A clean exit code does not mean the right images were used.
+- **Frame-verify every assembled video/Short** (ffmpeg-extract 2–3 frames and LOOK) before sending to Sham. A clean exit code does not mean the right images were used. **It is a final sanity check, not the image review**: that is every image against its own line via `review_image_sheets.py` before assembly, and `check_prompt_alignment.py` before Flow (30 Dec 2026: three sampled frames passed a video with 60 images a scene late).
 
 ### Audio & timings
 - **ALWAYS use aeneas.** Proportional and Whisper fallbacks are BANNED for final output. If aeneas fails, FIX the environment — never silently downgrade. On this container it must run as `/usr/bin/python3.11 generate_timings.py <folder_id>`, and must be verified with a REAL alignment, not an import check. (Full setup sequence: `LEARNINGS.md` → Environment & auth.)

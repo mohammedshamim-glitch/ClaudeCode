@@ -796,3 +796,16 @@ PRIMARY (LOCKED at Stage 2, <date>):
 
 **Always import `parse_seo_metadata` and assert the parsed title equals the locked title before
 uploading `06-seo-metadata.txt`.** A format that merely looks right is not a format that parses.
+
+## Image drift that a count check cannot see — and stray $ signs (30 Dec 2026, debt episode)
+- **Symptom:** 131 prompts = 131 scenes = 131 images, every gate green, yet images 62-121 each showed the line
+  before. Cause: one beat had two prompts (62), another had none (122); the 132 count was "fixed" by trimming a
+  prompt to hit the number, and the wrong one went.
+- **Caught by:** reading narration and prompt side by side. A 3-frame check of the video MISSED it (all three
+  sampled frames sat outside the drifted band).
+- **Now enforced:** `check_prompt_alignment.py` (Stage 4, hard-fails on numbered-item anchors - it fails the drifted
+  file at exactly 81/95/108) and `review_image_sheets.py` (post-Flow, every image captioned with its own line).
+- **Dollar signs:** 18 images across the episode. A "£ only" header does not bind Flow, and it adds decorative
+  coins/notes to scenes that never mention money. tesseract found 1 of 10 - OCR is useless on marker glyphs.
+  Fix: literal quoted £ text, the sterling closer on EVERY prompt, and "Nothing else on the canvas: no coins,
+  no banknotes, no money bags and no currency symbols" where money is not the subject.
