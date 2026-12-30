@@ -831,3 +831,7 @@ uploading `06-seo-metadata.txt`.** A format that merely looks right is not a for
 - Gilts episode, chunk 7: 162 words came back as audio for ~95 words (309 wpm raw). `pace_lock` slowed it 0.75x to "170 wpm", so the merged file looked in-band while words were missing.
 - Fix in `run_tts.py`: `TRUNCATION_WPM = 230`. A freshly generated chunk above it raises and is retried; a resumed chunk above it aborts the merge with instructions (delete locally AND in Drive `tts_chunks/`).
 - Lesson: an in-band FINAL wpm proves nothing. Read the per-chunk RAW wpm line every run; anything far above ~200 is lost text, not fast speech.
+
+## A character's NAME in a prompt is not the character IN the picture (30 Dec 2026)
+- Gilts scene 48 narration names Tom; the prompt said "with Tom's loan document between them". A grep for "Tom" passed it, Flow drew no Tom, and the image review caught it only on a second look.
+- Rule: in a scene that names a character, the character must be the grammatical SUBJECT of a clause ("Tom holding…", "Tom looks…"), never only a possessive. Check that, not the bare name.
