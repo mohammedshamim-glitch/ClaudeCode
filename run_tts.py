@@ -23,6 +23,8 @@ TOKEN_FILE      = "/home/user/ClaudeCode/token.json"
 TTS_MODEL       = "gemini-2.5-flash-preview-tts"
 VOICE           = "Orus"
 CHUNK_WORDS     = 150    # small balanced chunks hold Flash's natural ~165 wpm pace
+TRUNCATION_WPM  = 230    # raw pace above this = Gemini SKIPPED words (30 Dec 2026: chunk 7 of the gilts
+                         # episode came back at 309 wpm and pace-lock silently slowed the gap away). Regenerate.
 # Absolute pace ceiling in words per minute. Shipped episodes sit at 164-171 wpm; this
 # caps the pace_lock ceiling so a uniformly fast batch can't ship faster than the norm.
 ABSOLUTE_WPM_CEILING = 170
@@ -433,6 +435,9 @@ def main():
                 m = re.search(r'rate=(\d+)', mime)
                 if m:
                     rate = int(m.group(1))
+                raw_wpm = len(chunk.split()) / ((len(pcm) / (2 * rate)) / 60)
+                if raw_wpm > TRUNCATION_WPM:
+                    raise RuntimeError(f"audio is too short for its text ({raw_wpm:.0f} wpm > {TRUNCATION_WPM}) - Gemini skipped words; regenerating")
                 wav_bytes = pcm_to_wav(pcm, sample_rate=rate)
                 with open(path, "wb") as f:
                     f.write(wav_bytes)
@@ -456,6 +461,13 @@ def main():
     # All chunks on disk — pace-lock then merge
     chunk_paths = [chunk_path(run_id, i, total) for i in range(1, total + 1)]
     word_counts = [len(c.split()) for c in chunks]
+    # Guard against a truncated chunk that was resumed from disk/Drive (the generation check cannot see those)
+    for p, w in zip(chunk_paths, word_counts):
+        with wave.open(p) as wf:
+            raw = w / ((wf.getnframes() / wf.getframerate()) / 60)
+        if raw > TRUNCATION_WPM:
+            print(f"  ✗ {os.path.basename(p)} is {raw:.0f} wpm raw - Gemini skipped words. Delete it locally AND in Drive tts_chunks/, then re-run.")
+            sys.exit(1)
     print(f"\nPace-locking {total} chunks...")
     merge_paths = pace_lock(chunk_paths, word_counts)
     print(f"\nMerging {total} chunks into WAV...")

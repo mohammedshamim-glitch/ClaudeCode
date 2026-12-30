@@ -826,3 +826,8 @@ uploading `06-seo-metadata.txt`.** A format that merely looks right is not a for
 - **Autocomplete works and is the backup.** It returns real typed phrases in popularity order; a phrase that shows up under several seeds is the exact-match title (`uk government bonds explained` appeared under both "uk government bonds" and "uk bonds").
 - **Google Trends returns 429 every time** to scripted calls from this server, even after a 45s pause. Not worth more effort; use the Trends website by hand if a relative-volume graph is truly needed.
 - Autocomplete gives ORDER, not volume. Pair it with the Data API top-video views (built into the script) for the size signal.
+
+## Gemini TTS can silently SKIP words — pace-lock then hides it (30 Dec 2026)
+- Gilts episode, chunk 7: 162 words came back as audio for ~95 words (309 wpm raw). `pace_lock` slowed it 0.75x to "170 wpm", so the merged file looked in-band while words were missing.
+- Fix in `run_tts.py`: `TRUNCATION_WPM = 230`. A freshly generated chunk above it raises and is retried; a resumed chunk above it aborts the merge with instructions (delete locally AND in Drive `tts_chunks/`).
+- Lesson: an in-band FINAL wpm proves nothing. Read the per-chunk RAW wpm line every run; anything far above ~200 is lost text, not fast speech.
