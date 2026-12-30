@@ -299,7 +299,7 @@ Stage 4 rather than trusting this table, because the Monkey anchor has already b
 **💬 ALSO POST THE LINKS AS PLAIN TEXT IN THE CHAT — EVERY TIME (Sham, 29 Dec 2026):**
 *"So every time you create the image prompts."* They never go in the file (above).
 When you report Stage 4 complete, list Monkey and only that episode's characters in the reply itself,
-each as a bare clickable URL on its own line, so he can tap them straight from the chat instead of
+each on its own line as `Name: https://drive.google.com/uc?export=download&id=<FILE_ID>` (a DIRECT-DOWNLOAD link labelled with the character's name, never a bare `/view` link — Sham, 30 Dec 2026), so he can tap them straight from the chat instead of
 opening a Drive file to get at them. He asked for this three times before it was written here.
 
 Save `04-image-prompts.txt` to Drive in the episode folder.
