@@ -215,7 +215,7 @@ so they are named here rather than left general:
   would have avoided writing the whole file twice.
 - **`grep` the section you need out of a reference file; never full-read it for two sections.**
   All 371 lines of `SEO.md` were read for the description template and the chapter rules.
-- **ONE SESSION PER STAGE, not one per episode.** A whole-episode session re-sends its entire
+- **⚠️ SUPERSEDED BY SHAM 30 Dec 2026: "do Stage 3 here and all future ones" — run every stage in the CURRENT session; never spawn a new session for a stage (he rejected a `create_session` hand-off).** Keep replies short to contain the cost instead. Old rule, kept for the record: **ONE SESSION PER STAGE, not one per episode.** A whole-episode session re-sends its entire
   history every turn. The 16 Dec housing session reached a 38.9 MB transcript and compacted once,
   so its history was paid for, paid again to summarise, then paid for alongside the summary. This
   is the single largest source of waste — larger than every other item here combined.
