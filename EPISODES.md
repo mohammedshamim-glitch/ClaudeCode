@@ -524,3 +524,20 @@ deleted. Section replaced with an explicit do-not-generate note.
 - **Source thumbnail pulled and VIEWED** (new standing rule, 27 Dec): `00-source-thumbnail-wealth-logic.jpg` = `1BSgAz95O4vgtQGNJY6LwdHxBvhQw1gzt`, from `AK_tJKaG8mI`. Two differences from our v4 template, both deliberate: their host sits on the RIGHT (mirrored, so Monkey is right here, not left) and their punch word is RED TEXT on white rather than white-in-a-red-box (we kept our red box, Sham's approved standard).
 - ✅ **THUMBNAIL GENERATED ON THE API 27 Dec** — `thumbnail` = `1y_qAP0DrQTciZZHqyfHOngYBF1pUoCxD`, 1376x768, 263KB, `gemini-3-pro-image`, first attempt, no re-roll. All nine text elements read correctly (YOU CAN STOP / SAVING / AT THIS NUMBER / WORK OPTIONAL / COASTING / HALFWAY / START / YOU ARE HERE / RETIREMENT: 100%), no dropped words, £ notes with no portrait, no flag, nothing overlapping the type band. ⚠️ One rule bent: Monkey's head is ~31% of frame height against the 25% ceiling — far short of the 45% that caused the rule, so shipped rather than re-rolled.
 - **Earlier the same day the API was DEPLETED** (402 RESOURCE_EXHAUSTED on both Pro and Flash, while `models.list` returned 200, so key valid / billing empty). Sham added funds and the retry succeeded. Both Gemini keys are byte-identical, so there is only ever ONE project's quota — when it empties, nothing falls back and Flow is the only route.
+
+## 2027-01-09 — How The Rich Use Debt UK  (Saturday slot)
+Folder `1xNTOdVq0YDcTXLexGwN6QkhHz7DW6tew` · publishes Sat 9 Jan 2027 16:00 UK
+- **Stage 1 ✅** Source: Wealth Logic `rCHYttyvaw8` "6 Ways Rich People Make Money With Debt",
+  343,984 views = 30.0x their median (11,483). Demand: "how the rich use debt" 28,482/mo GB, +113.9%, comp 49.
+- **Stage 2 ✅** Title locked: **How The Rich Use Debt — 6 Ways (UK)**. Thumbnail live
+  (`1R7PaaSOmSeggZH6x2M3DvMdeGFKe2KqI`), house style, Monkey drawn waist-up by the model.
+  Source thumbnail saved as `00-source-thumbnail-wealth-logic.jpg`.
+- **Stage 3 ✅** Transcript `1-qj3IoSvlfDr6vuBVPkJoT13Fu9CbkSv` (3,095 words) — pulled via **vidIQ captions,
+  not Gemini: the Gemini project is over its monthly spend cap (HTTP 429)**. Script
+  `02-` `1h90FrdvDeSTG0tXCha3Vj8rTRr62zxdU` / `03-` `1kMqMndsF9RxQQYrfxUbpFLI6UHFvmPvH`.
+  **2,099 words / 131 scenes, gate verified 131 == 131. NO named characters** (the source uses none).
+- Outstanding: Stage 4 image prompts (131 images — Flow capacity risk), 5 TTS, 6 timings+SEO, 7, 8.
+- ⚠️ **Gemini API is over its monthly spend cap** — blocks TTS (`run_tts.py`) and `gen_images_api.py`.
+  Sham must raise the cap at aistudio.google.com/spend before Stage 5 can run.
+- Corrections made to the brief's own figures: stamp duty surcharge is **5%** (not 3%, raised 31 Oct 2024);
+  UK 0% balance transfers run to **36 months** (not the US 18-21).
