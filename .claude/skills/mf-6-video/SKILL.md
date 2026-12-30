@@ -70,7 +70,7 @@ Auto-names the output after the Drive folder name (slugified). Uploads finished 
 ### Transitions
 | Setting | Value |
 |---|---|
-| Style | Crossfade 0.3s dissolve (preferred) |
+| Style | **Hard cuts.** `create_video_kb.py` has NO crossfade and now aborts on `--crossfade` (30 Dec 2026). Only the 30s preview supports it. |
 | Sample preview | `create_sample.py --crossfade` |
 | Full render | `create_video_kb.py --subs` |
 

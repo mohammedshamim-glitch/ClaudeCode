@@ -279,12 +279,11 @@ INSTRUCTIONS FOR FLOW (read first):
 ============================================================
 ```
 
-**🔗 THE CHARACTER LINKS ARE MANDATORY IN EVERY `04-image-prompts.txt` (Sham, 27 Dec 2026):**
-*"can you also give me the links to the characters on G Drive, including the monkey, so I can download
-them and upload it to Flow?"* Put them in the Flow header so they travel with the prompts — he pastes
-that one file into Flow and must not have to come back and ask where the references live.
-**List Monkey ALWAYS, plus only the characters that actually appear in this episode**, each with its
-colour and scene count. Listing a character who is not in the episode invites Flow to draw them.
+**🔗 THE CHARACTER LINKS GO IN THE CHAT, NEVER IN `04-image-prompts.txt` (settled 29 Dec 2026 — retires the 27 Dec "links in the header" rule):**
+No character section of any kind goes in the file — no links, no descriptions. Sham uploads the references
+to Flow himself, and Flow cannot reach Drive. Post the links in your reply instead (next section).
+**List Monkey ALWAYS, plus only the characters that actually appear in this episode.**
+Listing a character who is not in the episode invites Flow to draw them.
 Live ids in the Character References folder (`1ObdWnyzOsU6pOCvbd-I_bdDjShcC-yps`) — re-read them at
 Stage 4 rather than trusting this table, because the Monkey anchor has already been replaced once:
 
@@ -298,7 +297,7 @@ Stage 4 rather than trusting this table, because the Monkey anchor has already b
 | Sarah | `Sarah.webp` | https://drive.google.com/file/d/1SHZxcZz2j_7PKDcP4fie--ZJga5ZhIFP/view |
 
 **💬 ALSO POST THE LINKS AS PLAIN TEXT IN THE CHAT — EVERY TIME (Sham, 29 Dec 2026):**
-*"So every time you create the image prompts."* Putting them in the file is **not enough on its own**.
+*"So every time you create the image prompts."* They never go in the file (above).
 When you report Stage 4 complete, list Monkey and only that episode's characters in the reply itself,
 each as a bare clickable URL on its own line, so he can tap them straight from the chat instead of
 opening a Drive file to get at them. He asked for this three times before it was written here.

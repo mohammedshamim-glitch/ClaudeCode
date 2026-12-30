@@ -809,3 +809,13 @@ uploading `06-seo-metadata.txt`.** A format that merely looks right is not a for
   coins/notes to scenes that never mention money. tesseract found 1 of 10 - OCR is useless on marker glyphs.
   Fix: literal quoted £ text, the sterling closer on EVERY prompt, and "Nothing else on the canvas: no coins,
   no banknotes, no money bags and no currency symbols" where money is not the subject.
+
+## create_video_kb.py: lost end hold, ignored flags, temp litter (30 Dec 2026)
+- **Ending cut off:** the audio mux used `-shortest`, so the video was trimmed to the narration and the
+  5s LAST_SCENE_BONUS hold on the final scene was silently dropped - on every episode, despite the log
+  printing "Last scene extended by 5s". Fixed: `-af apad -t <sum of durations>`, plus a length gate that
+  aborts before upload if the file is shorter than narration + hold. Tested: 3s audio, 8s video.
+- **`--crossfade` did nothing:** unknown flags were silently ignored, so every episode shipped with hard
+  cuts. Unknown flags now abort. Crossfade in the full render is not implemented - an open decision.
+- **Temp litter:** segments were written next to the output in the repo folder (262 files). Now a
+  private temp dir, removed after the mux.

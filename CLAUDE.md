@@ -299,6 +299,6 @@ and `Songs` are already private.
 - **Drive uploads via Python `requests` + Drive API v3**, never the MCP create_file/update_file tools (approval-prompt loops, silent failures).
 - Scene splits by blank line in the narration script (one paragraph = one scene).
 - KB effects: 50% of scenes (every 2nd, skipping scene 0); cosine ease-in/out; 4-effect cycle (pan L→R, R→L, T→B, B→T). `KB_SCALE` 1.08 with `SAFE_FRAC` 0.82 white inset.
-- Preferred transition: 0.3s crossfade dissolve (`--crossfade`).
+- Transitions: **hard cuts in every shipped episode.** `--crossfade` exists only in `create_sample.py`; the full render never had it and now aborts on any unknown flag (30 Dec 2026). Implementing it is an open decision for Sham.
 - Timing method: aeneas forced alignment. Whisper is deprecated — never use.
 - Development branch: `claude/general-session-8o65N`.

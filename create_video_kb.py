@@ -445,7 +445,8 @@ def create_video_kb(image_paths, audio_path, output_path, durations=None, use_kb
     print(f"  Images          : {n}")
     print(f"  Duration range  : {min(durations):.2f}s – {max(durations):.2f}s per scene")
 
-    tmpdir = os.path.dirname(output_path)
+    # Private scratch dir: segments used to land in the repo folder (262 seg_/pad_ files left behind).
+    tmpdir = tempfile.mkdtemp(prefix="mf_seg_")
     segments = []
 
     static_vf = (
@@ -503,9 +504,13 @@ def create_video_kb(image_paths, audio_path, output_path, durations=None, use_kb
     result = subprocess.run(
         ["ffmpeg", "-y", "-i", merged, "-i", audio_path,
          "-c:v", "copy", "-c:a", "aac", "-b:a", AUDIO_BITRATE,
-         "-movflags", "+faststart", "-shortest", output_path],
+         # NOT -shortest: that cut the video to the narration and silently dropped the
+         # LAST_SCENE_BONUS hold on the final scene (found 30 Dec 2026). Pad audio with silence instead.
+         "-af", "apad", "-t", f"{sum(durations):.3f}",
+         "-movflags", "+faststart", output_path],
         capture_output=True, text=True
     )
+    shutil.rmtree(tmpdir, ignore_errors=True)
     if result.returncode != 0:
         print(f"  Mux error:\n{result.stderr[-1000:]}")
         sys.exit(1)
@@ -523,6 +528,14 @@ def main():
         sys.exit(1)
 
     folder_id  = args[0]
+    KNOWN = {"--no-kb", "--subs", "--no-subs", "--equal-splits"}
+    unknown = [f for f in flags if f not in KNOWN]
+    if unknown:
+        print(f"ERROR: unknown flag(s) {unknown}. Known: {sorted(KNOWN)}")
+        if "--crossfade" in unknown:
+            print("  Crossfades are NOT implemented in the full render (only create_sample.py has them).")
+            print("  Every shipped episode so far has used hard cuts. Drop the flag.")
+        sys.exit(1)
     use_kb     = "--no-kb" not in flags
     use_subs   = "--subs" in flags
     allow_equal_splits = "--equal-splits" in flags
@@ -704,6 +717,14 @@ def main():
             else:
                 print("\n  ⚠ --subs requested but timings CSV missing start_seconds column")
                 print("    Re-run generate_timings.py to regenerate the CSV")
+
+        # Length gate: the final file must cover narration + the last-scene hold.
+        if durations:
+            got, want = get_audio_duration(OUTPUT_VIDEO), sum(durations)
+            if got < want - 0.5:
+                print(f"\n  ✗ LENGTH ERROR — video is {got:.2f}s, expected {want:.2f}s (narration + {LAST_SCENE_BONUS_SECONDS}s hold).")
+                sys.exit(1)
+            print(f"  ✓ Length OK — {got:.2f}s (includes {LAST_SCENE_BONUS_SECONDS}s end hold)")
 
         print(f"\nUploading {out_name} to Drive...")
         token = get_access_token()
