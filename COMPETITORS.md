@@ -91,3 +91,12 @@ an **empty list**. They are long-form only — 13 to 21 minutes — and their to
 So their no-Shorts model is a *consequence* of already having distribution, not the cause of it.
 Copying it directly does not transfer, the same way the verbatim title translations did not.
 This bears on Doctrine 5 — flag it to Sham, do not change doctrine on it unilaterally.
+
+## Wealth Logic growth deep-dive (31 Dec 2026)
+- First visible upload 29 Jan 2026 (channel created Jul 2024). 246 long-forms in ~11 months (~22/month), **zero Shorts**. 104k subs, 15.58M views.
+- **NOT a human presenter** — AI-style 2D cartoon characters, same as us (thumbnails checked). Earlier "human presenter" guesses were wrong.
+- First 3 videos: 7.0k / 2.2k / 3.1k views at zero subs. 4th (Gen X money habits) 597k. Long-form median 11,505 views; median length **18.6 min**.
+- Engagement: 197k likes, 26k comments on long-form (~1.3% like rate).
+- Us at the same point: 36 long-forms, 25 Shorts, long-form median **13** views, median length 11.4 min, 8 likes / 17 comments total.
+- Early thumbnails: ONE cartoon character with a strong facial emotion, 2–4 words, very large text, simple — simpler than our packed v4.
+- Early topics: broad money psychology ("Psychology of People Who…", generations) — globally relatable, not country-specific.
