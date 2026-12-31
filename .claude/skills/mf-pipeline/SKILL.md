@@ -322,7 +322,7 @@ Wait for Sham's go-ahead on the preview before uploading to YouTube. Once upload
 
 ### ▶ STAGE 10 — Wrap Up (runs immediately after Stage 9 — no approval gate)
 
-**FIRST — Stage 11 sweep on the OLDER videos (BINDING, Sham 31 Dec 2026):** run `python3 review_analytics.py` straight after the upload and report standout, laggard and what it changes for the next topic. Log it in CLAUDE.md's Weekly SEO Learnings Log. Never close an episode without it.
+**LAST — once the cleanup is done, run Stage 11 on the OLDER videos (BINDING, Sham 31 Dec 2026):** `python3 review_analytics.py`, report standout, laggard and what it changes for the next topic, and log it in CLAUDE.md's Weekly SEO Learnings Log. The episode is not closed until it is done.
 
 Once the Short is uploaded to YouTube:
 
@@ -363,7 +363,7 @@ Run all four, every episode, without being asked. None of it is optional and non
 
 ### ▶ STAGE 11 — Analytics Review (7–14 days after publish)
 
-**When to run:** after EVERY upload (Stage 10), across every video live 7+ days — `python3 review_analytics.py`. This replaces the old "7 days after publish" trigger, which never fired because the episode's session had already ended.
+**When to run:** as the final step of EVERY episode, after the Stage 10 cleanup, across every video live 7+ days — `python3 review_analytics.py`. This replaces the old "7 days after publish" trigger, which never fired because the episode's session had already ended.
 
 **Trigger:** Sham says "review the video performance", "check the analytics", "how did the video do", or 7+ days have passed since publish and he asks about the video.
 
