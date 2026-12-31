@@ -20,9 +20,17 @@ def yt_token():
         refresh_token=t['youtube_refresh_token'], grant_type='refresh_token')).json()['access_token']
 
 def suggest(q):
-    r = requests.get('https://suggestqueries.google.com/complete/search',
-                     params=dict(client='firefox', ds='yt', q=q, hl='en', gl='GB'), timeout=15)
-    return json.loads(r.content.decode('utf-8', 'ignore'))[1]
+    # Google intermittently answers 403 "Sorry..." (rate limit) to scripted calls.
+    # Retry with backoff; if still blocked, return [] and say so rather than crash.
+    import time
+    for wait in (0, 3, 8):
+        time.sleep(wait)
+        r = requests.get('https://suggestqueries.google.com/complete/search',
+                         params=dict(client='firefox', ds='yt', q=q, hl='en', gl='GB'), timeout=15)
+        if r.status_code == 200:
+            return json.loads(r.content.decode('utf-8', 'ignore'))[1]
+    print(f'  ! autocomplete blocked for "{q}" (HTTP {r.status_code}) — skipped', file=sys.stderr)
+    return []
 
 def top_videos(q, H):
     B = 'https://www.googleapis.com/youtube/v3/'
