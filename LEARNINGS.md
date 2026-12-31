@@ -847,3 +847,4 @@ uploading `06-seo-metadata.txt`.** A format that merely looks right is not a for
 - **Thumbnail figures must match the script** (£1,064,820 placeholder vs the script's £1,146,941).
 - **Save every prompt to Drive by default**, not only in the chat (Sham, 31 Dec).
 - **Search the title as well as the thumbnail text** when looking for a source video: Wealth Logic's "Better off on welfare?" was titled "Are You Loosing For Going To Work In America?".
+- **Two bearded brown-haired men (Tom and James) get swapped by Flow** (benefits episode, 31 Dec): Tom was drawn in James's grey hoodie in 7 scenes and James in Tom's teal shirt in 6, including a high-five that read as Tom with Aisha. Naming them is not enough. **When Tom and James share an episode, write each man's clothing into every prompt that shows him** — Tom: open teal shirt over a navy T-shirt; James: grey hoodie — or avoid pairing them.
