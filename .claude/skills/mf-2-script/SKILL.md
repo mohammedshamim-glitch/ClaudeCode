@@ -215,3 +215,5 @@ explainer; hard ceiling 4.** Full rule in `references/CHARACTERS.md` → Selecti
 The spoken subscribe CTA and sign-off are mandatory — each outro line is its own scene.
 
 **⏱️ FIRST 60 SECONDS (BINDING, 31 Dec 2026 — Studio retention):** named person + a number in the first 15s; NO agenda/"you will find out" section (salary lost ~20% of viewers on exactly that, 0:50–1:15); one statistic per scene until 2:00. Overrides the source structure for the opening only. See CLAUDE.md → Script.
+
+**SIGN-OFF (Sham, 31 Dec 2026):** the final scene is the channel sign-off — "This is Monkey Finance, see you in the next one." Spoken only; never on canvas. See CLAUDE.md → Script.
