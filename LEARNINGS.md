@@ -835,3 +835,15 @@ uploading `06-seo-metadata.txt`.** A format that merely looks right is not a for
 ## A character's NAME in a prompt is not the character IN the picture (30 Dec 2026)
 - Gilts scene 48 narration names Tom; the prompt said "with Tom's loan document between them". A grep for "Tom" passed it, Flow drew no Tom, and the image review caught it only on a second look.
 - Rule: in a scene that names a character, the character must be the grammatical SUBJECT of a clause ("Tom holding…", "Tom looks…"), never only a possessive. Check that, not the bare name.
+
+## Lessons from 31 Dec 2026 (car, investing and benefits episodes)
+- **Retention, not the thumbnail, was the main leak.** Studio screenshots: Salary and Rent vs Buy both lost 55-60% of viewers in the first ~60s; on Salary the cliff sat exactly on the "you will find out…" agenda section. Rule now in CLAUDE.md (first 60 seconds).
+- **Stage 11 had never run once** (defined as "7 days after publish", when the session had already ended). Now the last step of every episode via `review_analytics.py`. The Monday weekly task also fired for ~5 weeks with no commits; **cause still not diagnosed**.
+- **Verify before stating facts about competitors.** I told Sham Wealth Logic had "a human presenter" and "years of uploads"; both wrong (AI cartoon channel, first video Jan 2026). Pull the data first, then speak.
+- **Verify announced policy before scripting.** The "Cash ISA cut to £12,000 from April 2027" had been scrapped in the Oct 2026 Budget; caught by a web search before TTS.
+- **Gemini monthly spend cap blocks TTS, transcripts AND thumbnails at once.** Backups: vidIQ `vidiq_video_transcript` for transcripts (5 credits); Flow for thumbnails. Raise the cap at aistudio.google.com/spend.
+- **Vague prompt words get misread by Flow.** "A phone review screen" came back as a phone product advert; an unstated amount came back as £250. Name the exact on-screen text in quotes.
+- **On-image text errors are fixed locally in PIL, not re-generated** (scenes 154/155, thumbnail figure, car badge). Free and exact.
+- **Thumbnail figures must match the script** (£1,064,820 placeholder vs the script's £1,146,941).
+- **Save every prompt to Drive by default**, not only in the chat (Sham, 31 Dec).
+- **Search the title as well as the thumbnail text** when looking for a source video: Wealth Logic's "Better off on welfare?" was titled "Are You Loosing For Going To Work In America?".
