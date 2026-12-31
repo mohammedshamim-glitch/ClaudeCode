@@ -213,3 +213,5 @@ Characters come from the fixed roster only (Emma, Tom, Sarah, James, Aisha), nev
 explainer; hard ceiling 4.** Full rule in `references/CHARACTERS.md` → Selection Rules.
 **Never Emma + Sarah in the same episode** until Sarah's reference is redrawn.
 The spoken subscribe CTA and sign-off are mandatory — each outro line is its own scene.
+
+**⏱️ FIRST 60 SECONDS (BINDING, 31 Dec 2026 — Studio retention):** named person + a number in the first 15s; NO agenda/"you will find out" section (salary lost ~20% of viewers on exactly that, 0:50–1:15); one statistic per scene until 2:00. Overrides the source structure for the opening only. See CLAUDE.md → Script.

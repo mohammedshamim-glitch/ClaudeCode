@@ -609,3 +609,7 @@ Folder `1WWVaA5kpKCR3i7oG34-UxSixM2a5-jMP` · `01-trend-report.md` `1x1Rq468vyqt
 - **Stage 7 done 31 Dec.** MP4 `1EoaJkmbux9dOT7WMzTdbloE5mvMFntdV` (683.2s incl. 5s hold, subs). Frame-verified at scenes 20/62/105, each matches its line. 
 - **Stage 8 done 31 Dec.** YouTube `UBaneQWjQA0`, scheduled Sat 9 Jan 2027 16:00 GMT, channel verified, thumbnail set, in The Real Math (UK) + Property, Cars & Tax (UK). 
 - **Stage 9 skipped (Sham: no Short). Stage 10 done 31 Dec:** `car cash.zip` trashed, Images re-counted 111/111; folder renamed `2027-01-09 — Pay Cash For A Car Or Finance It` and archived to Completed (parents read back). Triggers already audited this session after the stage renumber. **EPISODE COMPLETE.** Only outstanding: Sham pins the comment after go-live Sat 9 Jan (daily task posts it).
+
+## 2027-01-13 — How To Start Investing In 2027 UK (Wed 13 Jan 2027, 16:00 UK)
+- Folder `1HYfKLrKqQshTBxWCoPmsM9l04ZMOFlSC` (Monkey See Money root).
+- **Stage 1 done 31 Dec, AWAITING APPROVAL.** `01-trend-report.txt` `10E_vHzUjnR7UiJMXmPRzMG0sU2YgdAmQ`. Picked by Sham on the vidIQ audit (start-investing-2027 breakout: Humphrey Yang 1.29M; small channels 121×/272×). Demand via check_demand.py: "how to start investing uk" and "how to start investing 2027" both autocompleted. ⚠️ Source is Humphrey Yang `pdsN6vcT7to`, NOT Wealth Logic (they have no such video) — Sham's call. First episode under the new first-60-seconds script rules. Next: Stage 2 packaging.
