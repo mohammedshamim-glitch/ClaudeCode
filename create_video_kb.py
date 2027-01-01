@@ -388,6 +388,44 @@ def build_subtitle_overlay(events, font, tmpdir, total_duration):
     print(f"  ✓ Subtitle overlay: {len(cache)} unique frames, {len(concat_entries)} events")
     return overlay
 
+SUB_ASS_FONT_SIZE = 40   # libass size that matches the old PIL 36px width (tested 1 Jan 2027)
+SUB_ASS_BOX_PAD   = 7    # opaque-box padding around the active word
+
+def burn_subtitles_ass(events, video_path, output_path, tmpdir):
+    """DEFAULT since 1 Jan 2027 (Sham approved): writes the karaoke events as an ASS file and burns
+    it in with ffmpeg/libass in one encode. Same look as the PIL overlay (white bold caps, black
+    outline, active word on a solid green box) except the box corners are square. About 3x faster:
+    10s test clip 7.3s (PIL) vs 2.6s (ASS). Two layers per event: layer 0 draws only the active
+    word's green box (other words fully transparent), layer 1 draws the whole phrase on top."""
+    def ts(x):
+        return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
+    font = os.path.splitext(os.path.basename(SUB_FONT_PATH))[0].replace("-Bold", "").replace("Sans", " Sans")
+    fmt = ("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+           "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+           "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding")
+    lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {RESOLUTION_W}", f"PlayResY: {RESOLUTION_H}",
+             "WrapStyle: 2", "", "[V4+ Styles]", fmt,
+             f"Style: Txt,{font},{SUB_ASS_FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,2,0,2,10,10,{SUB_MARGIN_V},1",
+             f"Style: Box,{font},{SUB_ASS_FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H0000C800,&H0000C800,-1,0,0,0,100,100,0,0,3,{SUB_ASS_BOX_PAD},0,2,10,10,{SUB_MARGIN_V},1",
+             "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    hide, show = r"{\1a&HFF&\3a&HFF&\4a&HFF&}", r"{\1a&H00&\3a&H00&\4a&H00&}"
+    for t_start, t_end, words, ai in events:
+        box = " ".join((show if i == ai else hide) + w for i, w in enumerate(words))
+        lines.append(f"Dialogue: 0,{ts(t_start)},{ts(t_end)},Box,,0,0,0,,{box}")
+        lines.append(f"Dialogue: 1,{ts(t_start)},{ts(t_end)},Txt,,0,0,0,,{' '.join(words)}")
+    ass_path = os.path.join(tmpdir, "subs.ass")
+    with open(ass_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    esc = ass_path.replace("\\", "/").replace(":", r"\:").replace("'", r"\'")
+    result = subprocess.run([
+        "ffmpeg", "-y", "-i", video_path, "-vf", f"ass='{esc}'",
+        "-c:v", "libx264", "-preset", "fast", "-crf", str(VIDEO_CRF), "-c:a", "copy", output_path,
+    ], capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f"  ASS burn-in error:\n{result.stderr[-2000:]}")
+        sys.exit(1)
+    print(f"  ✓ Subtitles burned (ASS/libass): {len(events)} events")
+
 def composite_subtitles(video_path, overlay_path, output_path):
     """Overlay transparent subtitle MOV on top of main video."""
     result = subprocess.run([
@@ -529,7 +567,7 @@ def main():
         sys.exit(1)
 
     folder_id  = args[0]
-    KNOWN = {"--no-kb", "--subs", "--no-subs", "--equal-splits"}
+    KNOWN = {"--no-kb", "--subs", "--no-subs", "--equal-splits", "--pil-subs"}
     unknown = [f for f in flags if f not in KNOWN]
     if unknown:
         print(f"ERROR: unknown flag(s) {unknown}. Known: {sorted(KNOWN)}")
@@ -539,6 +577,7 @@ def main():
         sys.exit(1)
     use_kb     = "--no-kb" not in flags
     use_subs   = "--subs" in flags
+    use_pil_subs = "--pil-subs" in flags   # legacy PIL overlay; default is ASS burn-in (1 Jan 2027)
     allow_equal_splits = "--equal-splits" in flags
 
     # --subs is non-negotiable for final output, but it used to be a silent
@@ -706,12 +745,17 @@ def main():
         if use_subs:
             if timing_rows and "start_seconds" in timing_rows[0]:
                 audio_dur = get_audio_duration(audio_path)
-                print("\nGenerating karaoke subtitles (PIL)...")
                 events, font = build_subtitle_events(timing_rows)
-                overlay = build_subtitle_overlay(events, font, tmpdir, audio_dur + LAST_SCENE_BONUS_SECONDS)
                 sub_video = os.path.join(tmpdir, "video_with_subs.mp4")
-                print("  Compositing subtitles onto video...")
-                composite_subtitles(OUTPUT_VIDEO, overlay, sub_video)
+                if use_pil_subs:
+                    # Legacy path (rounded box corners, ~3x slower). Kept behind --pil-subs.
+                    print("\nGenerating karaoke subtitles (PIL, legacy)...")
+                    overlay = build_subtitle_overlay(events, font, tmpdir, audio_dur + LAST_SCENE_BONUS_SECONDS)
+                    print("  Compositing subtitles onto video...")
+                    composite_subtitles(OUTPUT_VIDEO, overlay, sub_video)
+                else:
+                    print("\nBurning karaoke subtitles (ASS/libass)...")
+                    burn_subtitles_ass(events, OUTPUT_VIDEO, sub_video, tmpdir)
                 os.replace(sub_video, OUTPUT_VIDEO)
                 size_mb = os.path.getsize(OUTPUT_VIDEO) / 1024 / 1024
                 print(f"  ✓ Subtitles composited ({size_mb:.1f} MB)")

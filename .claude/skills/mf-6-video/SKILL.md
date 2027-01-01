@@ -77,7 +77,7 @@ Auto-names the output after the Drive folder name (slugified). Uploads finished 
 ### Karaoke subtitles (`--subs`) — confirmed working values
 | Setting | Value |
 |---|---|
-| Method | PIL RGBA frames → MOV overlay via `ffmpeg overlay` |
+| Method | **ASS file burned in with ffmpeg/libass (DEFAULT since 1 Jan 2027, Sham approved)** — `burn_subtitles_ass()`. ~3x faster than the old PIL RGBA overlay (10s clip: 2.6s vs 7.3s), same look except square box corners. Legacy PIL path: `--pil-subs`. ASS font size 40 = old PIL 36px width. |
 | Font | LiberationSans-Bold |
 | Font size | 42pt |
 | Font path | `/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf` |
