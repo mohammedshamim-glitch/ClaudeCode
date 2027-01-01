@@ -147,58 +147,35 @@ Producing 3 title variants is worthless unless you actually test them. Every vid
 
 ## Description Architecture
 
-### The 3-Zone Structure
+### DESCRIPTION TEMPLATE — REVISED 1 Jan 2027 (Sham asked for a review). This replaces the old 3-zone template.
 
-**Zone 1: The Hook (lines 1–2, ~60 words)**
-This is what appears BEFORE "Show More." It must work as a standalone hook. Write it for a human, not a crawler.
-
-- Line 1: State the core value proposition directly. Include primary keyword naturally.
-- Line 2: Expand the promise. Add urgency or specificity.
-
-> `Pensions are about to be taxed at death for the first time — and most UK savers have no idea it's coming. In this video, we break down exactly what's changing, who it affects, and the steps you can take right now.`
-
-**Zone 2: The Body (150–300 words)**
-This is where YouTube's algorithm reads for keyword signals. Write naturally — no stuffing. Cover:
-- What the video covers (2–4 bullet points using keywords)
-- Key secondary keywords woven into sentences
-- A soft CTA: "Subscribe for weekly UK finance explained in plain English"
-
-**Zone 3: The Links & Hashtags (bottom)**
-- 3–5 internal links (related videos or playlists)
-- 1 channel link
-- 3–5 hashtags on the final line
-
----
-
-### Description Template
+Target 1,000–1,500 characters INCLUDING the chapters that `upload_youtube.py` appends; 1,800 hard ceiling.
 
 ```
-[HOOK LINE 1 — primary keyword + core value. Under 125 characters.]
-[HOOK LINE 2 — expand promise, add urgency or specificity.]
+[EXACT SEARCH PHRASE first, then the hook. ONE sentence, under ~140 characters — that is all mobile shows before "…more".]
+[Line 2: what we did + the single headline number that makes someone tap "more".]
 
-In this video:
-• [Point 1 — includes secondary keyword]
-• [Point 2 — includes secondary keyword]
-• [Point 3 — includes LSI keyword]
-• [Point 4 — includes long-tail keyword]
+• [Keyword-led point 1]
+• [Keyword-led point 2]
+• [Keyword-led point 3]
 
-[2–3 sentences of natural body copy using keywords conversationally. 
-Mention the channel name: "Here at Monkey See Money, we break down 
-your money in plain English — no suits, no jargon."]
+[ONE-line source caveat, e.g. "Figures from ONS and Moneyfacts; the families are illustrations."]
+Watch next: [title of ONE related video of ours, same topic playlist]: [URL]
 
-Subscribe for new UK finance videos every week 👇
-https://www.youtube.com/@MonkeySeeMoney
-
-📌 Related videos:
-[Related video 1]
-[Related video 2]
-[Playlist link]
-
----
-#[Hashtag1] #[Hashtag2] #[Hashtag3]
+👉 I invest through a Trading 212 ISA (no account fee). Join with my link and we both get a free share worth up to £100 after a £1 deposit: https://www.trading212.com/invite/4DuUBHsi26P
+(Referral link: I may get a free share, at no cost to you.)
+Educational, not financial advice.
 ```
+`[CHAPTERS]` and `[HASHTAGS]` are SEPARATE sections in `06-seo-metadata.txt` — never put them inside `[DESCRIPTION]`. `upload_youtube.py` appends the chapters (a literal `Chapters:` line + ~8 timestamps from the REAL aeneas CSV) and then the hashtags line, so writing hashtags in the description prints them twice (caught 1 Jan 2027).
 
----
+**What changed and why (1 Jan 2027):**
+- **No subscribe line.** The Subscribe button is already under every video; the line was dead words (Sham).
+- **Trading 212 block cut from ~420 to ~250 characters** (Sham: "too long and repeats itself"). The £1-deposit condition and the referral disclosure stay — they are what make it honest and ASA-compliant.
+- **Disclosure shortened** to "Educational, not financial advice."
+- **Line 1 under ~140 characters** so the exact phrase AND the hook survive mobile truncation.
+- **The FIRST hashtag is the exact search phrase.** YouTube shows the first three hashtags above the title and links them to a search page, so the first one should be the phrase we want to rank for.
+- **Watch next = a video from the same topic playlist** (Doctrine 4: build the cluster), never a random one.
+- **No "In this video:" header, no channel name in body copy** — wasted words above the fold.
 
 ## Tags
 
@@ -229,17 +206,15 @@ Structure tags from broad → specific → long-tail. 10–12 tags total. Only t
 
 ## Hashtags
 
-Use 3–5 hashtags. Place them at the very end of the description (not in the title).
+Use exactly 3 hashtags, on their own line after the disclosure (revised 1 Jan 2027). YouTube shows the first three above the title and links each to a search page.
 
-YouTube displays the top 3 hashtags above the video title — choose the first 3 carefully.
-
-**Format:** `#UKPersonalFinance #PensionTax #MonkeySeeMoney`
+**Format:** `#MovingOutOfLondon #UKProperty #UKFinance`
 
 **Rules:**
-- First hashtag: broad niche (`#PersonalFinanceUK` or `#UKFinance`)
-- Second hashtag: specific topic (`#PensionTax` or `#MortgageRates`)
-- Third hashtag: channel brand (`#MonkeySeeMoney`)
-- Fourth/fifth: optional — additional topic or trending term
+- First hashtag: the EXACT search phrase from the title, with no spaces (`#MovingOutOfLondon`, `#ISAvsPension`)
+- Second hashtag: the topic (`#UKProperty`, `#UKPensions`)
+- Third hashtag: `#UKFinance`
+- No channel-brand hashtag: nobody searches it, and it wastes one of the three visible slots.
 
 ---
 

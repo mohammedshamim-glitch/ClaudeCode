@@ -36,7 +36,7 @@ Every run outputs a complete **Click Package** containing:
 | **Chapters** | Timestamped sections for watch time and search visibility |
 | **Upload timing** | Best day and time to publish for maximum launch-window impact |
 | **Pinned comment** | Ready-to-post comment — paste within 60 minutes of going live |
-| **Community post** | 3–4 sentence YouTube Community post — hook + teaser + video link placeholder + question. Post in Studio → Community on publish day. |
+| ~~Community post~~ | **DROPPED 1 Jan 2027** — drafted every episode but never posted (no API for posts, and the Posts tab may not be open to a channel our size). Only draft one if Sham asks. |
 | **Caption note** | YouTube auto-generates captions — no SRT needed. Language set to en-GB on upload. |
 | **Thumbnail Brief** | Visual concept, emotional trigger, layout direction |
 | **AI Image Prompt** | Ready-to-paste Grok/Midjourney prompt for the thumbnail |
@@ -60,7 +60,7 @@ Every run outputs a complete **Click Package** containing:
 | Run | When | Produces |
 |---|---|---|
 | **1 — Stage 2, the PACKAGING GATE** | straight after the topic is picked, **before a word of script** | **title variants + the thumbnail brief + `07-thumbnail-prompt.txt`** |
-| **2 — Stage 5** | alongside aeneas timings, before assembly | description, tags, hashtags, **chapters**, pinned comment, community post → `06-seo-metadata.txt` |
+| **2 — Stage 5** | alongside aeneas timings, before assembly | description, tags, hashtags, **chapters**, pinned comment → `06-seo-metadata.txt` |
 
 **Run 1 is a kill gate.** If no title and thumbnail worth clicking can be written for this
 topic, say so and drop the topic — that costs one conversation instead of 2,000 words, 120
@@ -156,20 +156,17 @@ Then generate tags, hashtags, and chapters per `SEO.md`. Tag list should blend c
 
 Output the complete Click Package in clean, labelled sections. Then automatically:
 
-> **Description link rule — non-negotiable:**
-> Every description must end with the Monkey See Money subscribe link:
-> `Subscribe: https://www.youtube.com/@MonkeySeeMoney`
-> Never copy subscribe links from competitor videos. Never include any external channel links. Only the Monkey See Money channel URL goes in the description.
+> **Description link rule (revised by Sham, 1 Jan 2027):** **NO subscribe link** in any description, long-form or Short — the Subscribe button already sits under every video, so the line was dead weight. Never copy links from competitor videos and never include any external channel links. The only links are ONE watch-next video of ours and the Trading 212 referral.
 
 > **Trading 212 referral block — MANDATORY in every LONG-FORM description (standing rule, Sham 22 Oct 2026):**
-> Every long-form episode description must include this exact block, placed just before the "Not financial advice" line (and before the subscribe link):
+> Every long-form episode description must include this exact block (SHORTENED by Sham, 1 Jan 2027 — the old one was too long and repeated itself), placed just before the disclosure line:
 > ```
-> 👉 Want to start? I use Trading 212 — it offers both a Cash ISA and a Stocks & Shares ISA with no account fee, so more of your money keeps compounding. Sign up with my link and we both get a free fractional share (worth up to £100) when you deposit at least £1: https://www.trading212.com/invite/4DuUBHsi26P
-> (Referral link — if you sign up I may receive a free share, at no extra cost to you.)
+> 👉 I invest through a Trading 212 ISA (no account fee). Join with my link and we both get a free share worth up to £100 after a £1 deposit: https://www.trading212.com/invite/4DuUBHsi26P
+> (Referral link: I may get a free share, at no cost to you.)
 > ```
 > This is Sham's own referral link. Keep the referral-disclosure line — it's required by YouTube/ASA. Shorts do NOT get this block (long-form only). If Sham ever supplies a branded Bitly short link, swap the raw invite URL for it.
 
-1. **Save the SEO package** to Google Drive in the run's project folder as `06-seo-metadata.txt` — title variants, description, tags, hashtags, chapters, pinned comment, community post draft, thumbnail brief, and AI thumbnail prompt. Community post goes under a `COMMUNITY POST` section — 3–4 sentences, hook + teaser + `[video URL]` placeholder + engagement question.
+1. **Save the SEO package** to Google Drive in the run's project folder as `06-seo-metadata.txt` — title variants, description, tags, hashtags, chapters and pinned comment. No community post (dropped 1 Jan 2027). Follow the DESCRIPTION TEMPLATE in `references/SEO.md` exactly.
 
 2. **Save the thumbnail prompt alone** as `07-thumbnail-prompt.txt` — the AI image generation prompt only, nothing else. No labels, no headers, no brief. Just the raw prompt text ready to paste directly into Grok.
 
@@ -197,7 +194,7 @@ Before delivering, verify:
 - [ ] Thumbnail brief and AI prompt are specific enough to produce a distinctive, clickable image
 - [ ] All 3 title variants use different emotional hooks — not just word swaps
 - [ ] Everything is UK-first — no American products, platforms, or terminology
-- [ ] **Description contains `https://www.youtube.com/@MonkeySeeMoney`** — the channel subscribe link must be present in every description, no exceptions
+- [ ] **Description has NO subscribe link** (Sham, 1 Jan 2027) and uses the SHORT Trading 212 block, word for word
 - [ ] **No competitor channel links** — never copy subscribe links or URLs from reference videos into the description. Strip them out before saving.
 
 ---
@@ -208,7 +205,7 @@ Before delivering, verify:
 
 ## ⚠️ Binding guardrails — these override anything above
 
-**DESCRIPTION LENGTH: target ~1,000-1,500 chars INCLUDING appended chapters, 1,800 hard ceiling (tightened by Sham 30 Dec 2026; was 1,800-2,500).** One-line hook (exact phrase first), 3 bullets, 1-line caveat, 1 watch-next link, ~8 chapters, then the fixed T212/disclosure/subscribe lines. YouTube's 5,000 limit is NOT the target. Keyword-first line 1, a 2-3 line hook that lands before "Show more", headline numbers, 4-6 bullets max, caveat, links, T212, disclosure. Cut anything that re-tells the video or repeats figures. Report the character count.
+**DESCRIPTION LENGTH: target ~1,000-1,500 chars INCLUDING appended chapters, 1,800 hard ceiling (tightened by Sham 30 Dec 2026; was 1,800-2,500).** One-line hook (exact phrase first), 3 bullets, 1-line caveat, 1 watch-next link, ~8 chapters, then the fixed two-line T212 block and the one-line disclosure (no subscribe line). YouTube's 5,000 limit is NOT the target. Keyword-first line 1, a 2-3 line hook that lands before "Show more", headline numbers, 4-6 bullets max, caveat, links, T212, disclosure. Cut anything that re-tells the video or repeats figures. Report the character count.
 Take chapter timestamps from the REAL `audio_timings_new.csv`, never estimated.
 **The `[CHAPTERS]` section ALWAYS starts with a literal `Chapters:` line, then the timestamps**
 (Sham, 17 Dec 2026 — "keep the format consistent for all descriptions"). `upload_youtube.py`

@@ -417,8 +417,6 @@ def main():
             f"{args.episode_title.split('—')[0].strip()} explained in under a minute.\n\n"
             f"Watch the full video 👇\n"
             f"https://www.youtube.com/watch?v={args.youtube_video_id}\n\n"
-            f"Subscribe for new UK finance videos every week 👇\n"
-            f"https://www.youtube.com/@MonkeySeeMoney\n\n"
             f"#PersonalFinanceUK #MoneyTips #MonkeySeeMoney #UKFinance #Shorts"
         )
         tags = ["personal finance UK", "money tips UK", "UK finance explained",

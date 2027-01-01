@@ -24,7 +24,7 @@ Every Monkey Finance video flows through these stages in order:
 | **3** | `mf-2-script` | Content brief **+ the locked title** | `02-narration-script-structured.txt` + `03-narration-script-clean.txt` |
 | **4** | `mf-3-images` | Clean narration script | `04-image-prompts.txt` + `00b-character-references.txt` (if named chars) |
 | **5** | `mf-4-tts` | `03-narration-script-clean.txt` | `narration.mp3` |
-| **6** | `mf-5-seo` (run 2) | `narration.mp3` + script | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, **chapters from real timings**, pinned comment, community post) |
+| **6** | `mf-5-seo` (run 2) | `narration.mp3` + script | `audio_timings_new.csv` + `06-seo-metadata.txt` (description, tags, **chapters from real timings**, pinned comment) |
 | **7** | `mf-6-video` | Images + `narration.mp3` + `audio_timings_new.csv` | `<episode-title>.mp4` |
 | **8** | `mf-7-upload` | MP4 + `06-seo-metadata.txt` + thumbnail | Published/scheduled YouTube video |
 | **9** | Bespoke Short | Short script + vertical images + Short TTS/timings | `short_preview_vX.mp4` → scheduled YouTube Short |
@@ -185,7 +185,7 @@ Run `mf-5-seo` skill using the narration script and the real timestamps from `au
 
 Save `06-seo-metadata.txt` and `07-thumbnail-prompt.txt` to Drive.
 
-**Community post (draft at the same time as SEO):**
+**Community post — DROPPED 1 Jan 2027 (never posted; no API). Only draft one if Sham asks.**
 Draft the YouTube Community post while writing the SEO package — both pull from the same script. Format:
 
 ```
@@ -310,7 +310,7 @@ python3 /home/user/ClaudeCode/create_short.py <folder_id> <yt_video_id> "<episod
 
 **Step 3 — Review, then upload to YouTube:**
 - **Title:** Curiosity-gap hook, emoji, `#Shorts` — under 60 chars
-- **Description:** One teaser line + link to full video + `Subscribe: https://www.youtube.com/@MonkeySeeMoney` + relevant hashtags
+- **Description:** One teaser line + link to full video + relevant hashtags (no subscribe line — Sham, 1 Jan 2027)
 - **Pinned comment:** Link to full video, posted immediately after upload. Pin manually in Studio within 60 min of going live.
 
 **Approval gate (preview only):**
