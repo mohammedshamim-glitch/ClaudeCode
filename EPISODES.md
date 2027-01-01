@@ -661,3 +661,13 @@ Folder `1WWVaA5kpKCR3i7oG34-UxSixM2a5-jMP` · `01-trend-report.md` `1x1Rq468vyqt
 
 ## (was QUEUED NEXT, now started above)
 - Wealth Logic `aseZpZLhBAM` "How Many Americans Are Actually Millionaires Without Counting Their Home? (New Fed Data)" — 23,823 views (~2x their median), 17:16, 25 Nov 2026. Sham: "This will be the next video!!!" UK twist: how many Brits are millionaires excluding their home (ONS Wealth and Assets Survey). Not started.
+
+## ⚠️ NEXT EPISODE — ASS subtitles are ON PROBATION (Sham, 1 Jan 2027)
+The faster ASS/libass subtitle burn-in is the default in `create_video_kb.py` but has only been tested on a 10s clip.
+Sham wants it **thoroughly tested on the next full render before it is confirmed**. On that render:
+1. Time the subtitle step and compare with the old ~5 min.
+2. Extract frames at the start, ~25%, 50%, 75% and the last scene; check the green box sits on the word being spoken.
+3. Check a long scene (25+ words), a scene with £ figures and a scene with punctuation/apostrophes render correctly, with no wrapping onto two lines.
+4. Check the final length gate passes and audio is untouched.
+5. Show Sham 3 frames next to the same moments from a `--pil-subs` render of 10s.
+If anything is off, render with `--pil-subs` (the old method) and report. Only after Sham confirms, drop the probation note.
