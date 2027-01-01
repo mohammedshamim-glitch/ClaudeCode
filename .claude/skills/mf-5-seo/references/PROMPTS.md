@@ -191,3 +191,11 @@ no hand-drawn or marker text, no outlined or glowing text, no rainbow text,
 no $ or € symbols, no company or brand names, no photorealistic style,
 no cluttered background, no small illegible text, no American references
 ```
+
+### 🐒 STANDARD MONKEY SENTENCE FOR EVERY THUMBNAIL PROMPT (1 Jan 2027 — paste verbatim, do not re-describe him)
+The `Monkey.png` anchor is ALWAYS sent by `gen_images_api.py --thumbnail`, but on the London episode the model still drew him
+off-model (white shirt, gold coin badge, flat heavy-outline comic style, scowling realistic chimp) because the prompt's own
+description was loose. Sham: "why aren't you using the monkey anchor template?" — this sentence IS the template. Use it as is:
+> the Monkey mascot, drawn EXACTLY as in the reference image and in the same soft coloured-pencil-and-marker style as the rest of the picture (NOT a flat heavy-outlined comic style): a friendly cartoon monkey with a round light-tan face, large round white eyes with small dark pupils, big rounded ears and fluffy brown fur; a textured mid-green suit with lighter yellow-green edging on the lapels and cuffs, a LIGHT GREEN shirt (never white) and a darker green tie, and a small gold embroidered capital letter M stitched directly on the left breast of the jacket (a letter, never a coin or badge); brown furry monkey hands.
+Then add only: size (about one third of frame width), waist-up and cropped by the bottom edge, the expression ("a friendly cartoon face, never a realistic or angry chimp") and the gesture/prop.
+**Before spending a second generation, show Sham the first one.**
