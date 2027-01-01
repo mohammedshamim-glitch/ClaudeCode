@@ -673,3 +673,7 @@ Sham wants it **thoroughly tested on the next full render before it is confirmed
 If anything is off, render with `--pil-subs` (the old method) and report. Only after Sham confirms, drop the probation note.
 
 - **1 Jan 2027:** Monday weekly-review task `trig_01M7LBCSZNm994FEigiwH3Es` DISABLED (Sham). Root cause of its silent failure: no repository attached to the routine, so nothing could be committed. Stage 11 per episode replaces it. Daily pinned-comment task `trig_01Rd6MCtqSHWvK5CgfTuhRW1` checked: works without the repo, posted the investing comment on `Wt9MNzCkdM8` at 17:13 UK (`Ugxs8RrH3HOzrw85cJl4AaABAg`) — Sham to pin.
+
+## 2027-01-16 — Moving Out Of London UK (Sat 16 Jan 2027, 16:00 UK) — PROPOSED
+- Folder `1cSDDm-uq-KPbL4qutCbMZIBR8kW3dJL0`. Source: Wealth Logic `tmDfrDf-cHM` "Why Moving to a Cheaper State Is Backfiring on Americans (The Real Math)", 438,545 views (38x median), 19:43, 22 Nov 2026 — their highest-ranked video we have not made.
+- **Stage 1 done 1 Jan, AWAITING APPROVAL.** `01-trend-report.txt` `10Q6BgT0bvHudkODjXfRnH1z25LdHAZiy`. Demand: "moving out of london" + "cheapest place to live in uk" autocomplete; Russell Howard 1.15m, no finance channel owns it. Runners-up: #14 high-yield savings (332k), #16 Toyota hybrid after 10 years (264k, copycats already, global). Risk: no UK state income tax — swap for regional pay + return-to-office.
