@@ -848,3 +848,9 @@ uploading `06-seo-metadata.txt`.** A format that merely looks right is not a for
 - **Save every prompt to Drive by default**, not only in the chat (Sham, 31 Dec).
 - **Search the title as well as the thumbnail text** when looking for a source video: Wealth Logic's "Better off on welfare?" was titled "Are You Loosing For Going To Work In America?".
 - **Two bearded brown-haired men (Tom and James) get swapped by Flow** (benefits episode, 31 Dec): Tom was drawn in James's grey hoodie in 7 scenes and James in Tom's teal shirt in 6, including a high-five that read as Tom with Aisha. Naming them is not enough. **When Tom and James share an episode, write each man's clothing into every prompt that shows him** — Tom: open teal shirt over a navy T-shirt; James: grey hoodie — or avoid pairing them.
+
+## Lessons from 1 Jan 2027 (millionaires episode, image fixes)
+- **Flow invents data on any chart that has more slots than the prompt filled.** Asked for one labelled slice or bar, it drew 4–6 more with made-up numbers (pie slices, age bars, ladder rungs). Prompts for charts must say exactly how many bars/slices/rungs to draw and "no other numbers or labels anywhere".
+- **Removing an invented number is not a fix if it leaves the chart empty.** Scene 93 was blanked and Sham caught it: an empty chart reads as broken. When a wrong figure comes off, draw the REAL figure back on in PIL (or re-run), never leave a blank.
+- **Show Sham a before/after sheet of every local fix BEFORE rendering** (he asked for it on 1 Jan). Build it with PIL: one row per scene, original left, fixed right, one line saying what changed.
+- **Whiting out near an axis can erase the axis.** Re-check each fix image by eye at full size after editing.
