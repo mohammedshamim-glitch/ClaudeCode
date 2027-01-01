@@ -638,5 +638,9 @@ Folder `1WWVaA5kpKCR3i7oG34-UxSixM2a5-jMP` · `01-trend-report.md` `1x1Rq468vyqt
 - **Stage 10 done 31 Dec.** `Benefits.zip` trashed; Images re-counted = 108. Folder archived to Completed, parents read back = `1cDd34RWgXFKzpLZ--d5JfUIocu5pZJGR`. No skill/stage renames this episode, so no trigger audit needed.
 - **Stage 11 done 31 Dec** (second sweep today, same numbers as the morning log): standout Average UK Salary `ELNNdlxXkyY` 357 views / 44.6 a day; laggard ISA vs Pension `5VBrrgEGkWI` 0 views (retitle candidate). **EPISODE CLOSED.**
 
-## QUEUED NEXT (Sham, 31 Dec 2026)
+## 2027-01-16 — How Many Millionaires In The UK (Sat 16 Jan 2027, 16:00 UK)
+- Folder `1QrNa8leo_AXJ5lBaH9l56O2T0wQdmBmx`. Source Wealth Logic `aseZpZLhBAM` (23,823 views, 17:16). Single journey (one man takes his net worth apart layer by layer) = 1 named character.
+- **Stage 1 done 1 Jan, AWAITING APPROVAL.** `01-trend-report.txt` `10HTBPvN_6YDVvJ5i4VuZuxoREwj1p3Qq`; `00-source-thumbnail-wealth-logic.jpg` `10xKRQoTQQoth2uIvVW_gPkD-jNUwghus`. Demand: "how many millionaires in the uk" autocompletes; Damien 164k, British Finance with J did the same UK twist at 47k (Apr 2026). No duplicate on our channel. RISK: UK has no public layer-by-layer table like the Fed SCF; Stage 3 must source each layer (ONS WAS Round 8, UBS GWR 2026) or label estimates.
+
+## (was QUEUED NEXT, now started above)
 - Wealth Logic `aseZpZLhBAM` "How Many Americans Are Actually Millionaires Without Counting Their Home? (New Fed Data)" — 23,823 views (~2x their median), 17:16, 25 Nov 2026. Sham: "This will be the next video!!!" UK twist: how many Brits are millionaires excluding their home (ONS Wealth and Assets Survey). Not started.
