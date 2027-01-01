@@ -162,15 +162,14 @@ Target 1,000–1,500 characters INCLUDING the chapters that `upload_youtube.py` 
 [ONE-line source caveat, e.g. "Figures from ONS and Moneyfacts; the families are illustrations."]
 Watch next: [title of ONE related video of ours, same topic playlist]: [URL]
 
-👉 I invest through a Trading 212 ISA (no account fee). Join with my link and we both get a free share worth up to £100 after a £1 deposit: https://www.trading212.com/invite/4DuUBHsi26P
-(Referral link: I may get a free share, at no cost to you.)
+👉 I use a Trading 212 ISA (no account fee). Sign up with my referral link and we both get a free share worth up to £100 after a £1 deposit: https://www.trading212.com/invite/4DuUBHsi26P
 Educational, not financial advice.
 ```
 `[CHAPTERS]` and `[HASHTAGS]` are SEPARATE sections in `06-seo-metadata.txt` — never put them inside `[DESCRIPTION]`. `upload_youtube.py` appends the chapters (a literal `Chapters:` line + ~8 timestamps from the REAL aeneas CSV) and then the hashtags line, so writing hashtags in the description prints them twice (caught 1 Jan 2027).
 
 **What changed and why (1 Jan 2027):**
 - **No subscribe line.** The Subscribe button is already under every video; the line was dead words (Sham).
-- **Trading 212 block cut from ~420 to ~250 characters** (Sham: "too long and repeats itself"). The £1-deposit condition and the referral disclosure stay — they are what make it honest and ASA-compliant.
+- **Trading 212 block is now ONE line, ~190 characters** (Sham: "too long and repeats itself", then again on the two-line version). "my referral link" + "we both get a free share" IS the disclosure — it says plainly that I benefit — so no separate disclosure line is needed. The £1-deposit condition stays.
 - **Disclosure shortened** to "Educational, not financial advice."
 - **Line 1 under ~140 characters** so the exact phrase AND the hook survive mobile truncation.
 - **The FIRST hashtag is the exact search phrase.** YouTube shows the first three hashtags above the title and links them to a search page, so the first one should be the phrase we want to rank for.

@@ -161,8 +161,7 @@ Output the complete Click Package in clean, labelled sections. Then automaticall
 > **Trading 212 referral block — MANDATORY in every LONG-FORM description (standing rule, Sham 22 Oct 2026):**
 > Every long-form episode description must include this exact block (SHORTENED by Sham, 1 Jan 2027 — the old one was too long and repeated itself), placed just before the disclosure line:
 > ```
-> 👉 I invest through a Trading 212 ISA (no account fee). Join with my link and we both get a free share worth up to £100 after a £1 deposit: https://www.trading212.com/invite/4DuUBHsi26P
-> (Referral link: I may get a free share, at no cost to you.)
+> 👉 I use a Trading 212 ISA (no account fee). Sign up with my referral link and we both get a free share worth up to £100 after a £1 deposit: https://www.trading212.com/invite/4DuUBHsi26P
 > ```
 > This is Sham's own referral link. Keep the referral-disclosure line — it's required by YouTube/ASA. Shorts do NOT get this block (long-form only). If Sham ever supplies a branded Bitly short link, swap the raw invite URL for it.
 
@@ -194,7 +193,7 @@ Before delivering, verify:
 - [ ] Thumbnail brief and AI prompt are specific enough to produce a distinctive, clickable image
 - [ ] All 3 title variants use different emotional hooks — not just word swaps
 - [ ] Everything is UK-first — no American products, platforms, or terminology
-- [ ] **Description has NO subscribe link** (Sham, 1 Jan 2027) and uses the SHORT Trading 212 block, word for word
+- [ ] **Description has NO subscribe link** (Sham, 1 Jan 2027) and uses the ONE-line Trading 212 referral, word for word
 - [ ] **No competitor channel links** — never copy subscribe links or URLs from reference videos into the description. Strip them out before saving.
 
 ---
@@ -205,7 +204,7 @@ Before delivering, verify:
 
 ## ⚠️ Binding guardrails — these override anything above
 
-**DESCRIPTION LENGTH: target ~1,000-1,500 chars INCLUDING appended chapters, 1,800 hard ceiling (tightened by Sham 30 Dec 2026; was 1,800-2,500).** One-line hook (exact phrase first), 3 bullets, 1-line caveat, 1 watch-next link, ~8 chapters, then the fixed two-line T212 block and the one-line disclosure (no subscribe line). YouTube's 5,000 limit is NOT the target. Keyword-first line 1, a 2-3 line hook that lands before "Show more", headline numbers, 4-6 bullets max, caveat, links, T212, disclosure. Cut anything that re-tells the video or repeats figures. Report the character count.
+**DESCRIPTION LENGTH: target ~1,000-1,500 chars INCLUDING appended chapters, 1,800 hard ceiling (tightened by Sham 30 Dec 2026; was 1,800-2,500).** One-line hook (exact phrase first), 3 bullets, 1-line caveat, 1 watch-next link, ~8 chapters, then the one-line T212 referral and the one-line disclosure (no subscribe line). YouTube's 5,000 limit is NOT the target. Keyword-first line 1, a 2-3 line hook that lands before "Show more", headline numbers, 4-6 bullets max, caveat, links, T212, disclosure. Cut anything that re-tells the video or repeats figures. Report the character count.
 Take chapter timestamps from the REAL `audio_timings_new.csv`, never estimated.
 **The `[CHAPTERS]` section ALWAYS starts with a literal `Chapters:` line, then the timestamps**
 (Sham, 17 Dec 2026 — "keep the format consistent for all descriptions"). `upload_youtube.py`
