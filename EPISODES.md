@@ -648,6 +648,8 @@ Folder `1WWVaA5kpKCR3i7oG34-UxSixM2a5-jMP` · `01-trend-report.md` `1x1Rq468vyqt
 - **Stage 4 done 1 Jan, AWAITING APPROVAL.** `narration.mp3` `1kaBJHEAFUF6ive0wuLnPTrwcYXawgHDz`, 14 chunks, no retries, raw 172–200 wpm pace-locked to 170. **11:37, 168.3 wpm absolute.** Last chunk 62 words / 21.9s (not truncated).
 - Stage 4 **APPROVED** 1 Jan.
 - **Stage 5 done 1 Jan, AWAITING APPROVAL.** `audio_timings_new.csv` `1Aq80IAhi_9eSmaD7uiglffVNX0bKdNHK` — **134 rows == 134 paragraphs**, 697.16s vs 697.22s. `06-seo-metadata.txt` `1As3ExfQPBlJAjNvHGkxckCLmQQBmspGb` — description 1,508 chars incl. 9 chapters, parser returns the locked title. Watch-next = ISA vs Pension `5VBrrgEGkWI` (cross-link). Upload `--topic=invest --publish=2027-01-16`.
+- Stage 5 **APPROVED** 1 Jan.
+- **Stage 6 done 1 Jan, AWAITING APPROVAL.** `04-image-prompts.txt` `1qgZhnPallTfwHTo-9P4DJRQ05T-41ONo` — 134 prompts, `check_prompt_alignment.py` 0 failures / 0 warnings, anchors One–Three pass, side-by-side read. Monkey 83/134 = 61.9%. Only named character James; his clothing (grey hoodie, blue jeans) written into every James prompt; 'the other James' scenes use name tags REAL JAMES / OTHER JAMES. Policy sweep clean (treasure 'chest' reworded). Images folder `1Hn7CqPV-nW2-J_HvqdVa9QZejXDs-Jaz`.
 
 ## (was QUEUED NEXT, now started above)
 - Wealth Logic `aseZpZLhBAM` "How Many Americans Are Actually Millionaires Without Counting Their Home? (New Fed Data)" — 23,823 views (~2x their median), 17:16, 25 Nov 2026. Sham: "This will be the next video!!!" UK twist: how many Brits are millionaires excluding their home (ONS Wealth and Assets Survey). Not started.
