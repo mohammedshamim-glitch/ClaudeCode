@@ -244,6 +244,8 @@ A pinned comment posted within the first hour of publishing is one of the most u
 
 **Post a pinned comment immediately after publishing. Every video. No exceptions.**
 
+**✂️ LENGTH — BINDING (Sham, 1 Jan 2027: "your comments are too long"): ONE line, under ~150 characters — one surprising £ fact + one question. No paragraphs, no second fact, no emoji.** Example: *"Wandsworth has England's lowest council tax: £1,028 a year vs £2,591 in Cornwall. Did you move, stay or move back?"* The longer examples below are for the TYPE of comment only, not the length.
+
 ### What makes a great pinned comment
 
 **Option A — The engagement question** (best for growing a new channel)
