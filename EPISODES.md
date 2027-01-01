@@ -671,3 +671,5 @@ Sham wants it **thoroughly tested on the next full render before it is confirmed
 4. Check the final length gate passes and audio is untouched.
 5. Show Sham 3 frames next to the same moments from a `--pil-subs` render of 10s.
 If anything is off, render with `--pil-subs` (the old method) and report. Only after Sham confirms, drop the probation note.
+
+- **1 Jan 2027:** Monday weekly-review task `trig_01M7LBCSZNm994FEigiwH3Es` DISABLED (Sham). Root cause of its silent failure: no repository attached to the routine, so nothing could be committed. Stage 11 per episode replaces it. Daily pinned-comment task `trig_01Rd6MCtqSHWvK5CgfTuhRW1` checked: works without the repo, posted the investing comment on `Wt9MNzCkdM8` at 17:13 UK (`Ugxs8RrH3HOzrw85cJl4AaABAg`) — Sham to pin.
